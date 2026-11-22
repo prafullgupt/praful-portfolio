@@ -9,8 +9,7 @@ import Contact from "./sections/Contact"
 import Footer from "./sections/Footer"
 import { Whatsapp } from "./components/whatsapp_component"
 import AIChatbot from "./components/AIChatbot"
-import FlyingBird from "./components/FlyingBird"
-import SmartBirds from "./components/SmartBirds"
+import TechCursor from "./components/TechCursor"
 import GoogleAd from "./components/GoogleAd"
 
 export default function Home() {
@@ -27,14 +26,13 @@ export default function Home() {
       <Footer />
       {/* <Whatsapp/> */}
       <AIChatbot />
-      <FlyingBird />
+      <TechCursor />
        <GoogleAd
         slot="2435282524"
         format="auto"
         responsive={true}
         className="my-8 background-gray-100 dark:bg-gray-800 rounded-lg p-4"
       />
-      {/* <SmartBirds /> */}
     </main>
   )
 }
