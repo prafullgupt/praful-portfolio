@@ -35,22 +35,26 @@ export const CONTACT_INFO: ContactInfo = {
 export const PORTFOLIO_KNOWLEDGE: Record<string, KnowledgeEntry> = {
   intro: {
     keywords: ["hello", "hi", "hey", "namaste", "who are you", "name", "introduce", "about you"],
-    response: `👋 Hi! I'm **Praful Gupta** — a **Team Leader (Senior Application & Web Developer)** with **8+ years** of experience building scalable mobile and web solutions. I specialize in React Native, Next.js, React JS, and AI integration. Currently leading the development team at **Harshit Infosolutions Pvt. Ltd.** in Noida, India. How can I help you today?`,
+    response: `👋 Hi! I'm **Praful Gupta** — a **Senior Software Engineer & Team Leader** with **8+ years** of experience building scalable mobile and web solutions. I specialize in React Native, Android (Kotlin/Java), Next.js, and FinTech & AI systems. Currently working as a **Senior Software Engineer** at **Samcint Solutions Private Limited**, leading the engineering of **CreditMitra** (Instant Personal Loan Platform). How can I help you today?`,
   },
   experience: {
     keywords: ["experience", "years", "career", "journey", "work history", "professional"],
     response: `I have **8+ years** of professional experience in software development. Here's my journey:
 
-• **2023 – Present**: Team Leader (Senior Application Developer) at **Harshit Infosolutions Pvt. Ltd.**, Noida
+• **2024 – Present**: Senior Software Engineer at **Samcint Solutions Private Limited** (CreditMitra)
+• **2023 – 2024**: Team Leader (Senior Application Developer) at **Harshit Infosolutions Pvt. Ltd.**, Noida
 • **2022 – 2023**: Android Developer at **NSSPL - Ondot Systems (Fiserv)**, Delhi
 • **2021 – 2022**: Android Developer / Lead Developer at **CRKB IT Solutions Pvt. Ltd.**, Noida
 • **2018 – 2021**: Head of Development at **Lotusamaze IT Solutions**, Meerut`,
   },
   currentJob: {
-    keywords: ["current job", "current work", "present", "now working", "harshit", "company", "where do you work"],
-    response: `Currently, I'm serving as a **Team Leader (Senior Application Developer)** at **Harshit Infosolutions Pvt. Ltd.** in Noida, India.
+    keywords: ["current job", "current work", "present", "now working", "samcint", "creditmitra", "company", "where do you work", "harshit"],
+    response: `Currently, I'm serving as a **Senior Software Engineer** at **Samcint Solutions Private Limited**, leading the mobile and web engineering for **CreditMitra** — an instant personal loan & credit services digital platform.
 
-I lead the development of multiple fitness and wellness apps including:
+• **CreditMitra App**: [Play Store](https://play.google.com/store/apps/details?id=com.creditmitra)
+• **CreditMitra Website**: [creditmitra.in](https://www.creditmitra.in/)
+
+Previously, I served as **Team Leader** at **Harshit Infosolutions Pvt. Ltd.** leading multiple fitness and AI apps:
 • **Calmate AI** – AI-powered calorie tracker
 • **KetoBalanced** – Keto diet planning app
 • **YogaRise** – Yoga & mindfulness app
@@ -77,10 +81,15 @@ I lead the development of multiple fitness and wellness apps including:
 • English, Hindi`,
   },
   projects: {
-    keywords: ["projects", "apps", "applications", "portfolio", "built", "developed", "calmate", "ketobalanced", "yogarise", "fastbetter", "fastmate"],
+    keywords: ["projects", "apps", "applications", "portfolio", "built", "developed", "creditmitra", "calmate", "ketobalanced", "yogarise", "fastbetter", "fastmate"],
     response: `I've built and led **35+ projects** across various domains. Here are some highlights:
 
-**At Harshit Infosolutions (Current):**
+**At Samcint Solutions Private Limited (Current):**
+• **CreditMitra** – Instant personal loan & credit services mobile platform and web portal offering quick, paperless loans and financial solutions for salaried individuals.
+  - [Google Play Store](https://play.google.com/store/apps/details?id=com.creditmitra)
+  - [Official Website](https://www.creditmitra.in/)
+
+**At Harshit Infosolutions:**
 • **Calmate AI** – AI analyzes food intake & calorie counts
 • **KetoBalanced** – Custom keto diet plans with workout videos
 • **YogaRise** – Guided yoga sessions & mindfulness exercises

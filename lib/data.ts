@@ -4,7 +4,7 @@ import { Code2, Wrench, Layers, Languages } from "lucide-react"
 
 export const personalInfo = {
   name: "Praful Gupta",
-  title: "Team Leader (Senior Application & Web Developer)",
+  title: "Senior Software Engineer (Mobile & Full Stack Developer)",
   tagline: `Building Scalable Mobile & Web Solutions with ${new Date().getFullYear() - experienceStartYear}+ Years of Experience`,
   email: "prafullgoel7@gmail.com",
   phone: process.env.NEXT_PUBLIC_OWNER_PHONE || "+91-7417319939",
@@ -16,7 +16,7 @@ export const personalInfo = {
   key: 'praful-gupta-portfolio',
   Live: "https://praful-gupta-portfolio.vercel.app/",
   contactUrl: "/#contact",
-  about: `Dedicated and results-oriented Mobile Application Developer with over ${new Date().getFullYear() - experienceStartYear}+ years of experience in software engineering. Currently serving as a Team Leader and React Native Developer at Harshit Infosolutions Pvt. Ltd. Proven track record in the complete software development life cycle, with expertise in development, release, and maintenance. Additionally skilled in integrating AI (Artificial Intelligence) solutions into mobile applications to enhance user experience and performance. Possess excellent communication skills, self-motivation, and strong organizational abilities, along with leadership capabilities. A highly effective team player, consistently contributing to the achievement of project goals.`,
+  about: `Dedicated and results-oriented Senior Software Engineer and Mobile Application Developer with over ${new Date().getFullYear() - experienceStartYear}+ years of experience in software engineering. Currently serving as a Senior Software Engineer at Samcint Solutions Private Limited, leading mobile and web engineering for CreditMitra (Instant Personal Loan Platform). Previously served as Team Leader at Harshit Infosolutions Pvt. Ltd. Proven track record in the complete software development life cycle, from architecture to Google Play Store releases, FinTech integrations, and AI-enabled digital products. Possess strong leadership, communication, and organizational abilities, consistently driving engineering excellence and scalable solutions.`,
 }
 
 export const navLinks = [
@@ -82,11 +82,36 @@ export const skills = {
 export const experiences = [
   {
     id: 1,
+    company: "Samcint Solutions Private Limited",
+    role: "Senior Software Engineer",
+    period: "2024 - Present",
+    location: "Noida / Bengaluru, India",
+    description: "Spearheading mobile and web application engineering for CreditMitra, an instant personal loan and financial services digital platform. Driving end-to-end architecture, secure API integrations, loan lifecycle flows, and Play Store release cycles.",
+    responsibilities: [
+      "Architecting and developing CreditMitra Android application with React Native, Core Java, and secure FinTech protocols",
+      "Building seamless digital loan application workflows, instant paperless KYC verification, and payment gateway integrations",
+      "Collaborating with backend and product teams to optimize API response times and ensure compliance with RBI and NBFC lending standards",
+      "Monitoring production app health, crashlytics, and maintaining 99.9% crash-free user sessions with rapid release cycles",
+      "Contributing to web platform features and API integrations on CreditMitra.in for unified cross-platform experience",
+    ],
+    technologies: ["React Native", "Android", "JavaScript", "TypeScript", "REST APIs", "Payment Gateway", "Firebase", "App Security", "Git"],
+    projects: [
+      {
+        name: "CreditMitra",
+        description: "Instant personal loan & credit services mobile platform and web portal offering quick, paperless loans and tailored financial solutions for salaried individuals.",
+        link: "https://play.google.com/store/apps/details?id=com.creditmitra",
+        webLink: "https://www.creditmitra.in/",
+      },
+    ],
+    image: "/images/office_icon.png",
+  },
+  {
+    id: 2,
     company: "Harshit Infosolutions Pvt. Ltd.",
     role: "Team Leader (Senior Application Developer)",
-    period: "2023 - Present",
+    period: "2023 - 2024",
     location: "Noida, India",
-    description: `Currently serving as the Team Leader for KetoBalanced, FastBetter, YogaRise, and Calmate fitness apps, leading a dynamic team in delivering personalized and innovative health and wellness solutions. Each app addresses different aspects of fitness and well-being.`,
+    description: `Served as the Team Leader for KetoBalanced, FastBetter, YogaRise, and Calmate fitness apps, leading a dynamic team in delivering personalized and innovative health and wellness solutions. Each app addresses different aspects of fitness and well-being.`,
     responsibilities: [
       "Leading mobile and web application development for all fitness products",
       "Resolving technical issues and ensuring timely delivery of high-quality products",
@@ -126,7 +151,7 @@ export const experiences = [
     image: "/images/office_icon.png",
   },
   {
-    id: 2,
+    id: 3,
     company: "NSSPL - Ondot Systems (Fiserv)",
     role: "Android Developer - SUST Team",
     period: "2022 - 2023",
@@ -142,7 +167,7 @@ export const experiences = [
     image: "/images/office_icon.png",
   },
   {
-    id: 3,
+    id: 4,
     company: "CRKB IT Solutions Pvt. Ltd.",
     role: "Android Developer / Lead Developer",
     period: "2021 - 2022",
@@ -180,7 +205,7 @@ export const experiences = [
     image: "/images/office_icon.png",
   },
   {
-    id: 4,
+    id: 5,
     company: "Lotusamaze IT Solutions",
     role: "Head of Development",
     period: "2018 - 2021",

@@ -299,17 +299,30 @@ export default function Experience() {
                               {proj.description}
                             </p>
                           </div>
-                          {proj.link && (
-                            <a
-                              href={proj.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline mt-3"
-                            >
-                              <span>Explore Project</span>
-                              <ArrowRight size={13} />
-                            </a>
-                          )}
+                          <div className="flex flex-wrap items-center gap-3 mt-3">
+                            {proj.link && (
+                              <a
+                                href={proj.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                              >
+                                <span>{proj.link.includes("play.google.com") ? "Play Store App" : "Explore Project"}</span>
+                                <ArrowRight size={13} />
+                              </a>
+                            )}
+                            {(proj as any).webLink && (
+                              <a
+                                href={(proj as any).webLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                              >
+                                <span>Official Website</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       ))}
                     </div>

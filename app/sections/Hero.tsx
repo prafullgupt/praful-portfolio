@@ -241,11 +241,11 @@ export default function Hero() {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 mb-6"
             >
               <span className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                Team Leader
+                Senior Software Engineer
               </span>
               <span className="text-slate-400 dark:text-slate-600 font-light text-xl">•</span>
               <span className="text-base sm:text-xl font-semibold text-slate-700 dark:text-slate-200">
-                Senior Mobile & Web Architect
+                Team Leader & Architect
               </span>
             </motion.div>
 
@@ -276,7 +276,7 @@ export default function Hero() {
 
             {/* Elevator Value Statement - Static Render for Instant LCP & 100% Core Web Vitals */}
             <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl text-center lg:text-left">
-              Building scalable, high-velocity mobile products and enterprise web ecosystems with <span className="font-semibold text-slate-900 dark:text-white">8+ years of production excellence</span>. Proven track record leading multidisciplinary teams at <span className="text-blue-600 dark:text-blue-400 font-medium">Harshit Infosolutions</span>, architecting 60fps native apps with zero-rejection store approvals, and fusing cutting-edge AI vision engines into seamless user journeys.
+              Building scalable, high-velocity mobile products and enterprise FinTech ecosystems with <span className="font-semibold text-slate-900 dark:text-white">8+ years of production excellence</span>. Senior Software Engineer at <span className="text-blue-600 dark:text-blue-400 font-medium">Samcint Solutions</span> (powering <span className="text-cyan-600 dark:text-cyan-400 font-medium">CreditMitra</span>) with proven track record leading engineering teams at <span className="text-blue-600 dark:text-blue-400 font-medium">Harshit Infosolutions</span>, architecting 60fps native apps with zero-rejection store approvals, and fusing cutting-edge AI engines into seamless user journeys.
             </p>
 
             {/* 3D Interactive Launchpad Actions */}

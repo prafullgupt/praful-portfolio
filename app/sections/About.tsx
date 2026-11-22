@@ -262,7 +262,7 @@ export default function About() {
                         <div className="flex items-center gap-2">
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
-                            Team Leader @ Harshit Infosolutions
+                            Senior Software Engineer @ Samcint Solutions
                           </span>
                         </div>
                         <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -301,9 +301,9 @@ export default function About() {
 
                   <div className="space-y-1.5 text-[11px] sm:text-xs">
                     <p><span className="text-purple-400">const</span> <span className="text-blue-400">engineer</span> = &#123;</p>
-                    <p className="pl-4"><span className="text-slate-400">role:</span> <span className="text-emerald-400">&quot;Senior Application & Web Developer&quot;</span>,</p>
+                    <p className="pl-4"><span className="text-slate-400">role:</span> <span className="text-emerald-400">&quot;Senior Software Engineer (Mobile &amp; Full Stack)&quot;</span>,</p>
                     <p className="pl-4"><span className="text-slate-400">coreStack:</span> [<span className="text-amber-300">&quot;React Native&quot;</span>, <span className="text-amber-300">&quot;Next.js 15&quot;</span>, <span className="text-amber-300">&quot;Android Kotlin&quot;</span>, <span className="text-amber-300">&quot;AI Vision&quot;</span>],</p>
-                    <p className="pl-4"><span className="text-slate-400">leadProducts:</span> [<span className="text-teal-300">&quot;Calmate AI&quot;</span>, <span className="text-teal-300">&quot;FastMate AI&quot;</span>, <span className="text-teal-300">&quot;Ayuryog&quot;</span>],</p>
+                    <p className="pl-4"><span className="text-slate-400">leadProducts:</span> [<span className="text-teal-300">&quot;CreditMitra&quot;</span>, <span className="text-teal-300">&quot;Calmate AI&quot;</span>, <span className="text-teal-300">&quot;Ayuryog&quot;</span>],</p>
                     <p className="pl-4"><span className="text-slate-400">status:</span> <span className="text-emerald-400">&quot;Building Scalable Next-Gen Software&quot;</span></p>
                     <p>&#125;;</p>
                   </div>

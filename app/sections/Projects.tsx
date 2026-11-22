@@ -53,6 +53,31 @@ interface ProjectItem {
 
 const ALL_PROJECTS: ProjectItem[] = [
   {
+    id: "creditmitra-fintech",
+    name: "CreditMitra - Instant Personal Loan",
+    category: "mobile",
+    badge: "Live FinTech App",
+    company: "Samcint Solutions Pvt. Ltd.",
+    period: "2024 - Present",
+    rating: "4.8 ★",
+    status: "Live on Google Play & Web",
+    isLive: true,
+    isFlagship: true,
+    description: "Instant personal loan and digital financial services platform delivering quick, paperless loans up to ₹5,00,000 to salaried professionals with instant digital KYC, automated eligibility verification, and secure disbursements.",
+    highlights: [
+      "Complete digital loan application journey with instant approval engine",
+      "Secure paperless KYC verification & credit score integration",
+      "Seamless payment gateway & automated repayment schedule",
+      "High-performance native Android experience with 99.9% crash-free sessions"
+    ],
+    technologies: ["React Native", "Android", "Core Java", "TypeScript", "REST APIs", "Payment Gateway", "Firebase", "FinTech Security"],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.creditmitra",
+    webUrl: "https://www.creditmitra.in/",
+    accentColor: "#2563eb",
+    glowColor: "rgba(37, 99, 235, 0.4)",
+    gradient: "from-blue-600 via-indigo-600 to-sky-500"
+  },
+  {
     id: "calmate-ai",
     name: "Calmate AI",
     category: "mobile",

@@ -45,6 +45,10 @@ export const MetaInfo = {
     "Praful Gupta Noida",
     "Praful Gupta Delhi NCR",
     "Praful Gupta Harshit Infosolutions",
+    "Praful Gupta Samcint Solutions",
+    "Praful Gupta CreditMitra",
+    "CreditMitra Developer Praful Gupta",
+    "Senior Software Engineer Praful Gupta",
     "prafulgupt",
     "prafullgoel7",
     "Praful Gupta AI Developer",
@@ -62,6 +66,8 @@ export const MetaInfo = {
     "प्रफुल गुप्ता मेरठ",
     "प्रफुल गुप्ता नोएडा",
     "प्रफुल गुप्ता हर्षित इन्फोसोल्यूशंस",
+    "प्रफुल गुप्ता सैमसिंट सॉल्यूशंस",
+    "प्रफुल गुप्ता क्रेडिटमित्र",
 
     // Image Search specific keywords
     "Praful Gupta photo",
@@ -246,27 +252,27 @@ export function StructuredData() {
           "@id": `${siteUrl}/#profile-photo`
         },
         photo: `${siteUrl}/images/PrafulGupta.png`,
-        jobTitle: "Team Leader & Senior Application Developer",
+        jobTitle: "Senior Software Engineer & Team Leader",
         worksFor: {
           "@type": "Organization",
-          name: "Harshit Infosolutions Pvt. Ltd.",
-          url: "https://harshitinfosolutions.com/",
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Meerut",
-          addressRegion: "Uttar Pradesh",
-          postalCode: "250342",
-          addressCountry: "IN",
+          name: "Samcint Solutions Private Limited",
+          url: "https://www.creditmitra.in/",
         },
         homeLocation: {
           "@type": "Place",
           name: "Meerut, Uttar Pradesh, India"
         },
-        alumniOf: {
-          "@type": "EducationalOrganization",
-          name: "Chaudhary Charan Singh University (CCSU), Meerut"
-        },
+        alumniOf: [
+          {
+            "@type": "EducationalOrganization",
+            name: "Chaudhary Charan Singh University (CCSU), Meerut"
+          },
+          {
+            "@type": "Organization",
+            name: "Harshit Infosolutions Pvt. Ltd.",
+            url: "https://harshitinfosolutions.com/",
+          }
+        ],
         email: "mailto:prafullgoel7@gmail.com",
         telephone: process.env.NEXT_PUBLIC_OWNER_PHONE || "+91-7417319939",
         knowsLanguage: ["en", "hi"],
@@ -276,10 +282,10 @@ export function StructuredData() {
           "https://twitter.com/prafullgoel7",
           `${siteUrl}/`
         ],
-        description: "Praful Gupta (प्रफुल गुप्ता) is a Senior Application Developer & Team Leader with 8+ years of software engineering experience specializing in React Native, Android, iOS, Next.js, and AI integration.",
+        description: "Praful Gupta (प्रफुल गुप्ता) is a Senior Software Engineer & Team Leader with 8+ years of software engineering experience specializing in React Native, Android, iOS, Next.js, and FinTech & AI solutions.",
         hasOccupation: {
           "@type": "Occupation",
-          name: "Senior Application Developer & Team Leader",
+          name: "Senior Software Engineer & Team Leader",
           occupationalCategory: "15-1252.00 - Software Developers",
           skills: "React Native, Android Development, iOS Swift, Next.js, TypeScript, AI Solutions, Mobile App Architecture"
         },
@@ -387,7 +393,7 @@ export function StructuredData() {
             name: "Who is Praful Gupta (प्रफुल गुप्ता)?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Praful Gupta (प्रफुल गुप्ता) is a Senior Application Developer & Team Leader at Harshit Infosolutions Pvt. Ltd. with 8+ years of production experience specializing in React Native, Android (Kotlin/Java), iOS (Swift), Next.js, and Multimodal AI solutions."
+              text: "Praful Gupta (प्रफुल गुप्ता) is a Senior Software Engineer at Samcint Solutions Private Limited (driving CreditMitra) with 8+ years of production experience specializing in React Native, Android (Kotlin/Java), iOS (Swift), Next.js, and FinTech & Multimodal AI solutions."
             }
           },
           {
