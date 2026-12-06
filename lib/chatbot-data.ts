@@ -179,6 +179,15 @@ const INTENTS: IntentDefinition[] = [
     en: `Praful is available for Senior Engineering leadership roles and consulting opportunities. Reach out at ${CONTACT_INFO.email}.\n\n[CONTACT_BUTTON]`,
     hi: `प्रफुल सीनियर इंजीनियरिंग लीडरशिप रोल्स और प्रोजेक्ट्स के लिए उपलब्ध हैं। आप सीधे ${CONTACT_INFO.email} पर संपर्क कर सकते हैं।\n\n[CONTACT_BUTTON]`,
   },
+
+  // 16. Blog & Developer Tools (including React Native & Expo guide)
+  {
+    patterns: [
+      /\b(blog|article|guide|expo|react native setup|tools|json|jwt|regex|ब्लॉग|गाइड)\b/i,
+    ],
+    en: "You can read 9 technical guides—including the React Native & Expo Complete Production Setup & App Flow guide—on [Engineering Blog](/blog) and try 6 browser utilities on [Developer Tools](/tools).",
+    hi: "आप [Engineering Blog](/blog) पर 9 विस्तृत टेक्निकल गाइड्स (React Native और Expo पूरा सेटअप व ऐप फ्लो सहित) पढ़ सकते हैं और [Developer Tools](/tools) पर 6 फ्री टूल्स का उपयोग कर सकते हैं।",
+  },
 ];
 
 // Quick Suggestion Chips (Bilingual friendly)
