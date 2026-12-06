@@ -100,12 +100,12 @@ export default async function ProjectDetailPage({
           </ol>
         </nav>
 
-        <header className={`rounded-3xl p-6 sm:p-10 bg-gradient-to-br ${project.gradient} text-white shadow-xl mb-10`}>
+        <header className={`rounded-3xl p-6 sm:p-10 bg-slate-900 bg-gradient-to-br ${project.gradient} text-white shadow-xl mb-10`}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <span className="px-3 py-1 rounded-full bg-black/25 border border-white/20 text-xs font-bold uppercase tracking-wider">
               {project.badge}
             </span>
-            <span className="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold">
+            <span className="px-3 py-1 rounded-full bg-black/25 border border-white/25 text-xs font-semibold">
               {project.status} {project.rating ? `• ${project.rating}` : ""}
             </span>
           </div>

@@ -22,7 +22,7 @@ export default function Education() {
   const [activeTab, setActiveTab] = useState<"all" | "education" | "certifications" | "achievements">("all")
 
   return (
-    <section id="education" className="py-20 sm:py-28 bg-white dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+    <section id="education" className="py-14 sm:py-28 bg-white dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
       {/* Background Lighting Elements */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div 
@@ -46,7 +46,7 @@ export default function Education() {
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }} 
           transition={{ duration: 0.6, ease: "easeOut" }} 
-          className="text-center mb-12 sm:mb-16"
+          className="text-center mb-8 sm:mb-16"
         >
           <motion.div 
             initial={false} 

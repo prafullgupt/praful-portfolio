@@ -128,7 +128,7 @@ export default function Hero() {
     <section
       id="home"
       onMouseMove={handleGlobalMouseMove}
-      className={`min-h-screen flex flex-col justify-center relative overflow-hidden pt-24 pb-16 transition-colors duration-500 ${
+      className={`min-h-screen flex flex-col justify-center relative overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-16 transition-colors duration-500 ${
         darkMode 
           ? "bg-[#080d1a] text-white" 
           : "bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 text-slate-900"
@@ -193,7 +193,7 @@ export default function Hero() {
           MAIN CONTAINER: 2-Column Responsive Layout
           ========================================================================= */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-8 items-center">
           
           {/* -------------------------------------------------------------------
               LEFT COLUMN (lg:col-span-7): Executive Brand, Narrative & 3D Launchpad
@@ -387,16 +387,39 @@ export default function Hero() {
               ------------------------------------------------------------------- */}
           <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2 w-full">
             <Hero3DTiltCard className="max-w-[460px] w-full p-4 sm:p-6" glowColor="rgba(6, 182, 212, 0.35)">
-              <div className="relative w-full aspect-square flex items-center justify-center">
+              <div
+                className="relative w-full aspect-square flex items-center justify-center"
+                style={{ transformStyle: "preserve-3d" }}
+              >
 
                 {/* =============================================================
-                    ORBITAL RING SYSTEM: Dual Counter-Rotating Hologram Rings
+                    ORBITAL RING SYSTEM: 3D Tilted Gyroscope + Counter Orbits
                     ============================================================= */}
                 {/* Outer Gyro Orbit Ring */}
                 <div className="absolute inset-0 rounded-full border border-dashed border-cyan-400/25 dark:border-cyan-400/35 animate-[spin_32s_linear_infinite] pointer-events-none" />
                 
                 {/* Inner High-Speed Counter Orbit */}
                 <div className="absolute inset-6 rounded-full border border-dotted border-purple-500/30 dark:border-purple-400/30 animate-[spin_22s_linear_infinite_reverse] pointer-events-none" />
+
+                {/* True 3D Spatial Gyroscope Ring A */}
+                <div
+                  className="absolute inset-1 pointer-events-none"
+                  style={{ transform: "rotateX(70deg) rotateY(-18deg)", transformStyle: "preserve-3d" }}
+                >
+                  <div className="w-full h-full rounded-full border-2 border-cyan-400/45 dark:border-cyan-400/55 animate-[spin_11s_linear_infinite] relative">
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+                  </div>
+                </div>
+
+                {/* True 3D Spatial Gyroscope Ring B */}
+                <div
+                  className="absolute inset-3 pointer-events-none"
+                  style={{ transform: "rotateX(-66deg) rotateY(24deg)", transformStyle: "preserve-3d" }}
+                >
+                  <div className="w-full h-full rounded-full border-2 border-purple-500/40 dark:border-purple-400/50 animate-[spin_15s_linear_infinite_reverse] relative">
+                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_12px_#c084fc]" />
+                  </div>
+                </div>
 
                 {/* Cardinal HUD Orbit Ticks */}
                 <div className="absolute inset-0 pointer-events-none flex items-center justify-between px-1">
@@ -412,7 +435,7 @@ export default function Hero() {
                     CENTRAL AVATAR CORE: 3D Holographic Portal
                     ============================================================= */}
                 <div 
-                  className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full p-2 transition-transform duration-300"
+                  className="relative w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full p-2 transition-transform duration-300"
                   style={{ transform: "translateZ(50px)" }}
                 >
                   {/* Rotating Conic Shimmer Edge */}
@@ -556,7 +579,7 @@ export default function Hero() {
       <motion.div 
         animate={{ y: [0, 8, 0] }} 
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} 
-        className="relative z-10 mx-auto mt-8 flex flex-col items-center"
+        className="relative z-10 mx-auto mt-8 hidden sm:flex flex-col items-center"
       >
         <a 
           href="#about" 

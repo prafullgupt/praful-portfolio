@@ -182,7 +182,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-slate-900 dark:bg-gray-950 text-white transition-colors duration-500 relative overflow-hidden">
+    <section id="contact" className="py-14 sm:py-28 bg-slate-900 dark:bg-gray-950 text-white transition-colors duration-500 relative overflow-hidden">
       {/* 3D Geometric Matrix Mesh */}
       <div className="absolute inset-0 opacity-15 pointer-events-none">
         <div
@@ -209,7 +209,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14 sm:mb-20"
+          className="text-center mb-10 sm:mb-20"
         >
           <motion.div
             initial={false}

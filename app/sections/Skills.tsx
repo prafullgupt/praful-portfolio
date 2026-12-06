@@ -206,7 +206,7 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-20 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+    <section id="skills" className="py-14 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
       {/* 3D Background Geometric Mesh */}
       <div className="absolute inset-0 opacity-15 pointer-events-none">
         <div 
@@ -233,7 +233,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14 sm:mb-20"
+          className="text-center mb-10 sm:mb-20"
         >
           <motion.div
             initial={false}
@@ -275,18 +275,19 @@ export default function Skills() {
               </h3>
             </div>
             <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-              3D Interactive
+              <span className="sm:hidden text-blue-600 dark:text-blue-400">Swipe →</span>
+              <span className="hidden sm:inline">3D Interactive</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 scrollbar-none">
             {corePillars.map((pillar, idx) => {
               const Icon = pillar.icon
               return (
                 <Tilt3DCard 
                   key={pillar.title} 
                   glowColor={pillar.glow}
-                  className="group rounded-3xl"
+                  className="group rounded-3xl w-[78vw] max-w-[300px] sm:w-auto sm:max-w-none snap-start flex-shrink-0"
                 >
                   <motion.div
                     initial={false}
@@ -342,7 +343,7 @@ export default function Skills() {
         {/* ========================================================
             PART 2: INTERACTIVE CATEGORY MATRIX & 3D SKILL CHIPS
         ======================================================== */}
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-2xl shadow-slate-200/50 dark:shadow-none">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-2xl shadow-slate-200/50 dark:shadow-none">
           
           {/* Controls Bar: Search & Filter Tabs */}
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-100 dark:border-slate-700/80">
@@ -407,8 +408,8 @@ export default function Skills() {
                     </div>
                   </div>
 
-                  {/* Skills Grid with 3D Chips */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
+                  {/* Skills Grid with 3D Chips (2-col compact app tiles on mobile) */}
+                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
                     {cat.skills.map((skill, sIdx) => {
                       const isHigh = skill.level >= 90
                       return (
@@ -419,7 +420,7 @@ export default function Skills() {
                           viewport={{ once: true }}
                           transition={{ delay: sIdx * 0.03 }}
                           whileHover={{ y: -4, scale: 1.02 }}
-                          className="p-4 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 group"
+                          className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 group"
                         >
                           <div className="flex items-center justify-between gap-2 mb-2.5">
                             <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">

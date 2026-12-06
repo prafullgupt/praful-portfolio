@@ -570,13 +570,13 @@ export default function AIChatbot(): React.ReactNode {
       {/* ====================================================
           FIXED CONTAINER FOR CHATBOT
           ==================================================== */}
-      <div className="fixed bottom-6 right-6 z-[9990] flex flex-col items-end pointer-events-none select-none font-sans">
+      <div className="fixed bottom-[88px] right-3 sm:right-4 lg:bottom-6 lg:right-6 z-[9990] flex flex-col items-end pointer-events-none select-none font-sans">
         {/* ====================================================
             1. EXPANDED CHAT PANEL
             ==================================================== */}
         {isOpen && (
           <div
-            className="chat-open-anim pointer-events-auto w-[390px] max-w-[calc(100vw-32px)] h-[590px] max-h-[calc(100vh-90px)] flex flex-col rounded-3xl overflow-hidden backdrop-blur-2xl bg-slate-950/92 dark:bg-slate-950/95 border border-cyan-500/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(56,189,248,0.2)] mb-3 transition-all duration-300"
+            className="chat-open-anim pointer-events-auto w-[390px] max-w-[calc(100vw-32px)] h-[540px] lg:h-[590px] max-h-[calc(100vh-165px)] lg:max-h-[calc(100vh-90px)] flex flex-col rounded-3xl overflow-hidden backdrop-blur-2xl bg-slate-950/92 dark:bg-slate-950/95 border border-cyan-500/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(56,189,248,0.2)] mb-3 transition-all duration-300"
             style={{
               backgroundImage: `
                 radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),

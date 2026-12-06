@@ -2,6 +2,7 @@ import Hero from "./sections/Hero"
 import About from "./sections/About"
 import Experience from "./sections/Experience"
 import Skills from "./sections/Skills"
+import Engineering3DStage from "./components/Engineering3DStage"
 import Projects from "./sections/Projects"
 import FeaturedArticles from "./sections/FeaturedArticles"
 import FeaturedTools from "./sections/FeaturedTools"
@@ -17,6 +18,7 @@ export default function Home() {
       <About />
       <Experience />
       <Skills />
+      <Engineering3DStage />
       <Projects />
       <FeaturedArticles />
       <FeaturedTools />

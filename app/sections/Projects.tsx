@@ -115,7 +115,7 @@ function Project3DCard({
         >
           {/* Top 3D Header Window Frame */}
           <div
-            className={`relative p-5 sm:p-6 bg-gradient-to-br ${project.gradient} text-white overflow-hidden`}
+            className={`relative p-5 sm:p-6 bg-slate-900 bg-gradient-to-br ${project.gradient} text-white overflow-hidden`}
             style={{ transform: "translateZ(20px)" }}
           >
             {/* Geometric Pattern Overlay */}
@@ -142,12 +142,12 @@ function Project3DCard({
                 </span>
 
                 {project.isLive ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/30 backdrop-blur-md text-emerald-200 text-[10px] font-extrabold border border-emerald-400/30">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md text-emerald-200 text-[10px] font-extrabold border border-emerald-400/40">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     LIVE
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-white/80 text-[10px] font-bold border border-white/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 backdrop-blur-md text-white/95 text-[10px] font-bold border border-white/25">
                     Enterprise
                   </span>
                 )}
@@ -164,7 +164,7 @@ function Project3DCard({
                       {project.name}
                     </h3>
                     {project.rating && (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-400/25 text-amber-200 border border-amber-300/30 flex-shrink-0">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-black/35 text-amber-200 border border-amber-300/35 flex-shrink-0">
                         {project.rating}
                       </span>
                     )}
@@ -312,7 +312,7 @@ export default function Projects() {
   const flagshipWeb = ALL_PROJECTS.find((p) => p.id === "ayuryog-wellness")
 
   return (
-    <section id="projects" className="py-20 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+    <section id="projects" className="py-14 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
       {/* 3D Geometric Mesh Pattern */}
       <div className="absolute inset-0 opacity-15 pointer-events-none">
         <div
@@ -339,7 +339,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14 sm:mb-20"
+          className="text-center mb-10 sm:mb-20"
         >
           <motion.div
             initial={false}
@@ -372,7 +372,7 @@ export default function Projects() {
         {/* ========================================================
             PART 1: 3D DUAL FLAGSHIP SPOTLIGHT (TOP HERO CARDS)
         ======================================================== */}
-        <div className="mb-14 sm:mb-18">
+        <div className="mb-10 sm:mb-18">
           <div className="flex items-center gap-2 mb-6 px-1">
             <Flame className="w-5 h-5 text-amber-500" />
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
@@ -391,7 +391,7 @@ export default function Projects() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-950/40 via-slate-900/90 to-slate-900 border border-emerald-500/30 shadow-2xl shadow-emerald-500/10 overflow-hidden text-white flex flex-col justify-between"
+                className="relative rounded-3xl p-6 sm:p-8 bg-slate-900 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 border border-emerald-500/30 shadow-2xl shadow-emerald-500/10 overflow-hidden text-white flex flex-col justify-between"
               >
                 {/* 3D Ambient Glow Sphere */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -458,7 +458,7 @@ export default function Projects() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-purple-950/40 via-slate-900/90 to-slate-900 border border-purple-500/30 shadow-2xl shadow-purple-500/10 overflow-hidden text-white flex flex-col justify-between"
+                className="relative rounded-3xl p-6 sm:p-8 bg-slate-900 bg-gradient-to-br from-purple-950/80 via-slate-900 to-slate-950 border border-purple-500/30 shadow-2xl shadow-purple-500/10 overflow-hidden text-white flex flex-col justify-between"
               >
                 {/* 3D Ambient Glow Sphere */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -536,7 +536,7 @@ export default function Projects() {
         {/* ========================================================
             PART 2: INTERACTIVE CONTROLS (SEARCH & CATEGORY TABS)
         ======================================================== */}
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none mb-10">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-8 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none mb-6 sm:mb-10">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
             
             {/* Category Filter Pills */}
@@ -615,15 +615,29 @@ export default function Projects() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProjects.map((project, index) => (
-              <Project3DCard
-                key={project.id}
-                project={project}
-                index={index}
-                onOpenDetails={(p) => setSelectedProject(p)}
-              />
-            ))}
+          <div>
+            <div className="flex items-center justify-between mb-3 px-1 md:hidden">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                {filteredProjects.length} Projects
+              </span>
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+                Swipe cards →
+              </span>
+            </div>
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8 scrollbar-none">
+              {filteredProjects.map((project, index) => (
+                <div
+                  key={project.id}
+                  className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-start flex-shrink-0"
+                >
+                  <Project3DCard
+                    project={project}
+                    index={index}
+                    onOpenDetails={(p) => setSelectedProject(p)}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -653,7 +667,7 @@ export default function Projects() {
               className="relative w-full max-w-2xl bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-10"
             >
               {/* Header */}
-              <div className={`p-6 sm:p-8 bg-gradient-to-br ${selectedProject.gradient} text-white relative`}>
+              <div className={`p-6 sm:p-8 bg-slate-900 bg-gradient-to-br ${selectedProject.gradient} text-white relative`}>
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}

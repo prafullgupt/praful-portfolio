@@ -68,14 +68,14 @@ export default function ProjectsPage() {
               className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className={`p-5 bg-gradient-to-br ${project.gradient} text-white`}>
+                <div className={`p-5 bg-slate-900 bg-gradient-to-br ${project.gradient} text-white`}>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 text-[11px] font-bold uppercase tracking-wide border border-white/20">
                       <Sparkles size={11} />
                       {project.badge}
                     </span>
                     {project.rating && (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-400/25 text-amber-100">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-black/35 text-amber-200 border border-amber-300/35">
                         {project.rating}
                       </span>
                     )}

@@ -166,7 +166,7 @@ export default function About() {
   ]
 
   return (
-    <section id="about" className="py-20 sm:py-28 bg-white dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+    <section id="about" className="py-14 sm:py-28 bg-white dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
       {/* 3D Geometric Mesh */}
       <div className="absolute inset-0 opacity-15 pointer-events-none">
         <div
@@ -193,7 +193,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14 sm:mb-20"
+          className="text-center mb-10 sm:mb-20"
         >
           <motion.div
             initial={false}
@@ -226,7 +226,7 @@ export default function About() {
         {/* ========================================================
             PART 1: 3D HERO SPOTLIGHT & INTERACTIVE DEVELOPER CONSOLE
         ======================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch mb-12 sm:mb-20">
           
           {/* Left Column: Interactive 3D Bio & Perspective Console (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col justify-between">
@@ -235,7 +235,7 @@ export default function About() {
               className="group h-full rounded-3xl"
             >
               <div
-                className="h-full bg-slate-50/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col justify-between"
+                className="h-full bg-slate-50/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col justify-between"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <div>
@@ -312,30 +312,30 @@ export default function About() {
             </About3DTiltCard>
           </div>
 
-          {/* Right Column: 4 Dynamic 3D Stat Cubes (5 Cols) */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          {/* Right Column: 4 Dynamic 3D Stat Cubes (2x2 App Dashboard Grid on Mobile) */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-6">
             {metrics.map((stat, idx) => {
               const Icon = stat.icon
               return (
                 <About3DTiltCard
                   key={stat.label}
                   glowColor="rgba(59, 130, 246, 0.3)"
-                  className="group rounded-3xl"
+                  className="group rounded-2xl sm:rounded-3xl"
                 >
                   <div
-                    className="h-full bg-slate-50/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 dark:border-slate-700/80 shadow-lg shadow-slate-200/40 dark:shadow-none flex flex-col justify-between transition-all duration-300"
+                    className="h-full bg-slate-50/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-700/80 shadow-lg shadow-slate-200/40 dark:shadow-none flex flex-col justify-between transition-all duration-300"
                     style={{ transformStyle: "preserve-3d" }}
                   >
                     <div>
                       <div
-                        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center text-white mb-4 shadow-md group-hover:scale-110 transition-transform`}
+                        className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center text-white mb-3 sm:mb-4 shadow-md group-hover:scale-110 transition-transform`}
                         style={{ transform: "translateZ(25px)" }}
                       >
-                        <Icon size={24} />
+                        <Icon size={20} className="sm:w-6 sm:h-6" />
                       </div>
 
                       <div style={{ transform: "translateZ(30px)" }}>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        <div className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                           {stat.value}
                         </div>
                         <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mt-1">
@@ -363,7 +363,7 @@ export default function About() {
         {/* ========================================================
             PART 2: INTERACTIVE TABS (CAREER PILLARS & ACHIEVEMENTS)
         ======================================================== */}
-        <div className="bg-slate-50/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none">
+        <div className="bg-slate-50/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none">
           
           {/* Tab Selector Bar */}
           <div className="flex items-center justify-center sm:justify-start gap-2 overflow-x-auto pb-4 mb-8 border-b border-slate-200 dark:border-slate-700/80 scrollbar-none">

@@ -23,7 +23,7 @@ export default function Experience() {
   const activeExp = experiences.find((e) => e.id === activeId) || experiences[0]
 
   return (
-    <section id="experience" className="py-20 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+    <section id="experience" className="py-14 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
       {/* Background Decorative Mesh & Glows */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div 
@@ -48,7 +48,7 @@ export default function Experience() {
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }} 
           transition={{ duration: 0.6, ease: "easeOut" }} 
-          className="text-center mb-12 sm:mb-16"
+          className="text-center mb-8 sm:mb-16"
         >
           <motion.div 
             initial={false} 
@@ -93,7 +93,7 @@ export default function Experience() {
             </div>
 
             {/* Role / Company Selectors */}
-            <div className="flex flex-row lg:flex-col gap-3 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
+            <div className="flex flex-row lg:flex-col gap-3 overflow-x-auto snap-x snap-mandatory pb-2 lg:pb-0 scrollbar-none">
               {experiences.map((exp, idx) => {
                 const isActive = exp.id === activeId
                 return (
@@ -102,7 +102,7 @@ export default function Experience() {
                     onClick={() => setActiveId(exp.id)}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
-                    className={`text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 relative border flex-shrink-0 w-[280px] sm:w-[320px] lg:w-full ${
+                    className={`text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 relative border flex-shrink-0 snap-start w-[260px] sm:w-[320px] lg:w-full ${
                       isActive
                         ? "bg-white dark:bg-slate-800/90 border-blue-500 dark:border-blue-500 shadow-xl shadow-blue-500/10 dark:shadow-blue-500/5"
                         : "bg-white/60 dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 shadow-sm"

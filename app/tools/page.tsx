@@ -77,12 +77,12 @@ export default function ToolsIndexPage() {
               className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className={`p-5 bg-gradient-to-br ${tool.accentGradient} text-white`}>
+                <div className={`p-5 bg-slate-900 bg-gradient-to-br ${tool.accentGradient} text-white`}>
                   <div className="flex items-center justify-between gap-2 text-xs font-bold mb-3">
                     <span className="px-2.5 py-1 rounded-full bg-black/25 border border-white/20">
                       {tool.category}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/15 border border-white/20">
+                    <span className="px-2.5 py-1 rounded-full bg-black/25 border border-white/25">
                       {tool.badge}
                     </span>
                   </div>

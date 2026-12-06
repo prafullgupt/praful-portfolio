@@ -6,10 +6,10 @@ export default function FeaturedTools() {
   return (
     <section
       id="tools"
-      className="py-20 sm:py-24 bg-slate-50 dark:bg-gray-900/95 border-t border-slate-200/70 dark:border-slate-800/80 transition-colors"
+      className="py-14 sm:py-24 bg-slate-50 dark:bg-gray-900/95 border-t border-slate-200/70 dark:border-slate-800/80 transition-colors overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 text-xs font-bold mb-3">
               <Wrench size={14} />
@@ -35,12 +35,21 @@ export default function FeaturedTools() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex items-center justify-between mb-3 md:hidden">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Quick Utilities
+          </span>
+          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            Swipe tools →
+          </span>
+        </div>
+
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 scrollbar-none">
           {DEVELOPER_TOOLS.map((tool) => (
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 p-6 shadow-sm hover:shadow-xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between"
+              className="group w-[82vw] max-w-[330px] md:w-auto md:max-w-none snap-start flex-shrink-0 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">

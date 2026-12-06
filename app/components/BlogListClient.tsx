@@ -51,7 +51,7 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
                 className="group flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/70 overflow-hidden shadow-lg shadow-slate-200/40 dark:shadow-none hover:border-blue-500/60 transition-all duration-300"
               >
                 <div>
-                  <div className={`p-5 bg-gradient-to-br ${post.gradient} text-white`}>
+                  <div className={`p-5 bg-slate-900 bg-gradient-to-br ${post.gradient} text-white`}>
                     <div className="flex items-center justify-between gap-2 text-xs font-semibold mb-3">
                       <span className="px-2.5 py-1 rounded-full bg-black/25 border border-white/20">
                         {post.category}
