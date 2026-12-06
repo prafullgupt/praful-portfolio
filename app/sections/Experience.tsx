@@ -44,14 +44,14 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }} 
+          initial={false} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }} 
           transition={{ duration: 0.6, ease: "easeOut" }} 
           className="text-center mb-12 sm:mb-16"
         >
           <motion.div 
-            initial={{ scale: 0 }} 
+            initial={false} 
             whileInView={{ scale: 1 }} 
             viewport={{ once: true }} 
             transition={{ delay: 0.1, type: "spring", stiffness: 220 }}
@@ -176,7 +176,7 @@ export default function Experience() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeExp.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
@@ -231,7 +231,7 @@ export default function Experience() {
                       {activeExp.responsibilities.map((resp, i) => (
                         <motion.div
                           key={i}
-                          initial={{ opacity: 0, x: -10 }}
+                          initial={false}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: i * 0.05 }}
                           className="flex items-start gap-3 p-3.5 rounded-xl bg-white/60 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-blue-200 dark:hover:border-blue-900/50 transition-colors"

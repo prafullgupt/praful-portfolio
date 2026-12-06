@@ -22,7 +22,7 @@ export const CONTACT_INFO: ContactInfo = {
   email: personalInfo.email || "prafullgoel7@gmail.com",
   phone: personalInfo.phone || "+91 7417319939",
   location: "Meerut / Noida (Delhi NCR), India",
-  contactUrl: "/#contact",
+  contactUrl: "/contact",
 };
 
 // Common Hindi / Hinglish Words & Devanagari detection

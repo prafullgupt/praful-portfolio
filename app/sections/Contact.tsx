@@ -205,14 +205,14 @@ export default function Contact() {
 
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-14 sm:mb-20"
         >
           <motion.div
-            initial={{ scale: 0 }}
+            initial={false}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}

@@ -1,8 +1,57 @@
 import { createElement } from "react";
 
 const experienceStartYear = 2018;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://praful-gupta-portfolio.vercel.app";
-const adsenseClientId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID || "ca-pub-6386302858967654";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://praful-gupta-portfolio.vercel.app";
+export const adsenseClientId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID || "ca-pub-6386302858967654";
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords = [],
+  type = "website",
+}: {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  type?: "website" | "article" | "profile";
+}) {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `${siteUrl}${normalizedPath === "/" ? "/" : normalizedPath}`;
+
+  return {
+    title,
+    description,
+    keywords: [...keywords, "Praful Gupta", "Senior Software Engineer", "React Native", "Next.js"],
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: "Praful Gupta Official Portfolio",
+      locale: "en_US",
+      type,
+      images: [
+        {
+          url: `${siteUrl}/images/PrafulGupta.png`,
+          width: 1200,
+          height: 630,
+          alt: title,
+          type: "image/png",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [`${siteUrl}/images/PrafulGupta.png`],
+    },
+  };
+}
 
 export const MetaInfo = {
   // Comprehensive SEO Optimized for "Praful Gupta" & "प्रफुल गुप्ता" #1 Google Ranking

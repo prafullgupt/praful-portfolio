@@ -229,14 +229,14 @@ export default function Skills() {
         
         {/* Header with 3D Depth */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-14 sm:mb-20"
         >
           <motion.div
-            initial={{ scale: 0 }}
+            initial={false}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -289,7 +289,7 @@ export default function Skills() {
                   className="group rounded-3xl"
                 >
                   <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1, duration: 0.5 }}
@@ -414,7 +414,7 @@ export default function Skills() {
                       return (
                         <motion.div
                           key={skill.name}
-                          initial={{ opacity: 0, scale: 0.95 }}
+                          initial={false}
                           whileInView={{ opacity: 1, scale: 1 }}
                           viewport={{ once: true }}
                           transition={{ delay: sIdx * 0.03 }}
@@ -473,7 +473,7 @@ export default function Skills() {
             PART 3: 3D TECH CLUSTER / MARQUEE OF EXCELLENCE
         ======================================================== */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-14 sm:mt-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 text-white shadow-2xl shadow-blue-600/20 relative overflow-hidden text-center"

@@ -15,18 +15,17 @@ export const personalInfo = {
   github: "https://github.com/prafullgupt",
   key: 'praful-gupta-portfolio',
   Live: "https://praful-gupta-portfolio.vercel.app/",
-  contactUrl: "/#contact",
+  contactUrl: "/contact",
   about: `Dedicated and results-oriented Senior Software Engineer and Mobile Application Developer with over ${new Date().getFullYear() - experienceStartYear}+ years of experience in software engineering. Currently serving as a Senior Software Engineer at Samcint Solutions Private Limited, leading mobile and web engineering for CreditMitra (Instant Personal Loan Platform). Previously served as Team Leader at Harshit Infosolutions Pvt. Ltd. Proven track record in the complete software development life cycle, from architecture to Google Play Store releases, FinTech integrations, and AI-enabled digital products. Possess strong leadership, communication, and organizational abilities, consistently driving engineering excellence and scalable solutions.`,
 }
 
 export const navLinks = [
   { name: "Home", href: "/" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/about" },
+  { name: "Projects", href: "/projects" },
+  { name: "Blog", href: "/blog" },
+  { name: "Tools", href: "/tools" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export const stats = [

@@ -201,9 +201,9 @@ export default function Hero() {
           <div className="lg:col-span-7 flex flex-col text-center lg:text-left order-2 lg:order-1 items-center lg:items-start w-full">
             {/* Live Availability Radar Pill */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border mb-6 shadow-sm backdrop-blur-md transition-all duration-300 bg-white/70 dark:bg-slate-900/80 border-emerald-500/30 text-emerald-700 dark:text-emerald-400"
             >
               <span className="relative flex h-2.5 w-2.5">
@@ -222,7 +222,7 @@ export default function Hero() {
             {/* Main Hero Headline */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 leading-tight">
               <span className="block text-slate-800 dark:text-slate-100">
-                Hi, I'm
+                Hi, I&apos;m
               </span>
               <span className="inline-block mt-1">
                 <AnimatedNameWave name={personalInfo.name} />
@@ -235,9 +235,9 @@ export default function Hero() {
 
             {/* Subtitle & Role Badges */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 mb-6"
             >
               <span className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
@@ -251,9 +251,9 @@ export default function Hero() {
 
             {/* Key Engineering Pillars Chips */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6"
             >
               <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 flex items-center gap-1.5 shadow-sm">
@@ -281,9 +281,9 @@ export default function Hero() {
 
             {/* 3D Interactive Launchpad Actions */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center lg:justify-start mb-8"
             >
               {/* Primary: View Flagship Work */}
@@ -320,9 +320,9 @@ export default function Hero() {
 
             {/* Direct Channel Connect HUD */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 w-full"
             >
               <span className="text-xs uppercase tracking-wider font-mono text-slate-400 dark:text-slate-500">

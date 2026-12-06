@@ -1,8 +1,10 @@
 "use client"
 
-import { useState, useRef, useId } from "react"
+import { useState, useRef } from "react"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme } from "@/app/context/ThemeContext"
+import { ALL_PROJECTS, type ProjectItem } from "@/lib/projects-data"
 import {
   Smartphone,
   Globe,
@@ -26,339 +28,7 @@ import {
   Award
 } from "lucide-react"
 
-// ============================================
-// PROJECT DATA DEFINITION
-// ============================================
-interface ProjectItem {
-  id: string
-  name: string
-  category: "mobile" | "web" | "enterprise"
-  badge: string
-  company: string
-  period?: string
-  rating?: string
-  status: string
-  isLive: boolean
-  isFlagship?: boolean
-  description: string
-  highlights: string[]
-  technologies: string[]
-  playStoreUrl?: string
-  webUrl?: string
-  githubUrl?: string
-  accentColor: string
-  glowColor: string
-  gradient: string
-}
-
-const ALL_PROJECTS: ProjectItem[] = [
-  {
-    id: "creditmitra-fintech",
-    name: "CreditMitra - Instant Personal Loan",
-    category: "mobile",
-    badge: "Live FinTech App",
-    company: "Samcint Solutions Pvt. Ltd.",
-    period: "2024 - Present",
-    rating: "4.8 ★",
-    status: "Live on Google Play & Web",
-    isLive: true,
-    isFlagship: true,
-    description: "Instant personal loan and digital financial services platform delivering quick, paperless loans up to ₹5,00,000 to salaried professionals with instant digital KYC, automated eligibility verification, and secure disbursements.",
-    highlights: [
-      "Complete digital loan application journey with instant approval engine",
-      "Secure paperless KYC verification & credit score integration",
-      "Seamless payment gateway & automated repayment schedule",
-      "High-performance native Android experience with 99.9% crash-free sessions"
-    ],
-    technologies: ["React Native", "Android", "Core Java", "TypeScript", "REST APIs", "Payment Gateway", "Firebase", "FinTech Security"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.creditmitra",
-    webUrl: "https://www.creditmitra.in/",
-    accentColor: "#2563eb",
-    glowColor: "rgba(37, 99, 235, 0.4)",
-    gradient: "from-blue-600 via-indigo-600 to-sky-500"
-  },
-  {
-    id: "calmate-ai",
-    name: "Calmate AI",
-    category: "mobile",
-    badge: "Flagship AI App",
-    company: "Harshit Infosolutions",
-    period: "2023 - Present",
-    rating: "4.8 ★",
-    status: "Live on Google Play",
-    isLive: true,
-    isFlagship: true,
-    description: "AI-driven nutrition & fitness intelligence app. Analyzes meal photos with computer vision to calculate real-time calorie counts, macro breakdowns, and generates predictive health insights.",
-    highlights: [
-      "Real-time food photo analysis with AI Vision",
-      "Automated macro nutrient calculator & logging",
-      "Personalized daily metabolic reports",
-      "Smooth 60fps animations with React Native"
-    ],
-    technologies: ["React Native", "AI Vision", "Node.js", "Firebase", "Redux", "TypeScript"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.calmate.ai&hl=en_IN",
-    accentColor: "#10b981",
-    glowColor: "rgba(16, 185, 129, 0.4)",
-    gradient: "from-emerald-500 via-teal-600 to-cyan-600"
-  },
-  {
-    id: "ayuryog-wellness",
-    name: "Ayuryog - Wellness Platform",
-    category: "web",
-    badge: "Flagship Web App",
-    company: "Personal Project",
-    period: "2024",
-    rating: "Top SEO Rank",
-    status: "Live Web Platform",
-    isLive: true,
-    isFlagship: true,
-    description: "High-performance full-stack Ayurvedic wellness web platform built with Next.js 14 App Router, dynamic blog engine, reusable component architecture, and Cloudflare Edge caching.",
-    highlights: [
-      "Next.js 14 App Router with Server-Side Rendering (SSR)",
-      "7+ dynamic routes with dynamic markdown/CMS blog routing",
-      "SEO #1 targeted metadata & Schema.org integration",
-      "Edge-cached assets delivering sub-second TTFB"
-    ],
-    technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Cloudflare", "GoDaddy", "Git"],
-    webUrl: "https://ayuryog.life/",
-    githubUrl: "https://github.com/prafullgupt/ayuryog-nextjs",
-    accentColor: "#8b5cf6",
-    glowColor: "rgba(139, 92, 246, 0.4)",
-    gradient: "from-purple-600 via-indigo-600 to-violet-500"
-  },
-  {
-    id: "fastmate-ai",
-    name: "FastMate AI",
-    category: "mobile",
-    badge: "AI Health Assistant",
-    company: "Harshit Infosolutions",
-    period: "2023 - Present",
-    rating: "4.9 ★",
-    status: "Live on Google Play",
-    isLive: true,
-    isFlagship: false,
-    description: "AI-powered intermittent fasting assistant providing hyper-personalized fasting schedules, circadian rhythm insights, and adaptive health coaching tailored to metabolic stages.",
-    highlights: [
-      "Circadian rhythm adaptive fasting timer",
-      "LLM-backed daily hydration & fasting coaching",
-      "Biometric tracking and custom goal milestones",
-      "Native push notifications for fasting intervals"
-    ],
-    technologies: ["React Native", "OpenAI / Claude API", "TypeScript", "Tailwind", "AsyncStorage"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=app.fastmate.ai",
-    accentColor: "#06b6d4",
-    glowColor: "rgba(6, 182, 212, 0.4)",
-    gradient: "from-cyan-500 via-blue-600 to-indigo-600"
-  },
-  {
-    id: "ketobalanced",
-    name: "KetoBalanced",
-    category: "mobile",
-    badge: "Diet & Fitness Tracker",
-    company: "Harshit Infosolutions",
-    period: "2023 - Present",
-    rating: "4.7 ★",
-    status: "Live on Google Play",
-    isLive: true,
-    isFlagship: false,
-    description: "Specialized low-carb keto diet tracking app featuring customized meal plans, curated video workout sessions, and interactive recipe libraries with micro/macro accounting.",
-    highlights: [
-      "Custom keto meal planner algorithm",
-      "High-definition video workout player integration",
-      "Over 500+ verified low-carb recipes",
-      "In-app subscriptions and member gating"
-    ],
-    technologies: ["React Native", "Android Studio", "Xcode", "ExoPlayer", "Firebase"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.ketoplan.lowcarb.tracker",
-    accentColor: "#f59e0b",
-    glowColor: "rgba(245, 158, 11, 0.4)",
-    gradient: "from-amber-500 via-orange-600 to-rose-500"
-  },
-  {
-    id: "fastbetter",
-    name: "FastBetter",
-    category: "mobile",
-    badge: "Fasting & Habit Coach",
-    company: "Harshit Infosolutions",
-    period: "2023 - Present",
-    rating: "4.8 ★",
-    status: "Live on Google Play",
-    isLive: true,
-    isFlagship: false,
-    description: "Comprehensive fasting tracker built to help users achieve sustainable weight loss through goal milestones, hydration tracking, and fasting stage visualizations.",
-    highlights: [
-      "Visual timeline of metabolic fasting stages",
-      "Interactive hydration & streak logger",
-      "Zero-lag local state persistence",
-      "Multi-timezone automated notification alarms"
-    ],
-    technologies: ["React Native", "Redux Toolkit", "Local Notifications", "SVG Charts"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=fastbetter.fastingtracker.weightloss",
-    accentColor: "#3b82f6",
-    glowColor: "rgba(59, 130, 246, 0.4)",
-    gradient: "from-blue-600 via-indigo-600 to-cyan-500"
-  },
-  {
-    id: "yogarise",
-    name: "YogaRise",
-    category: "mobile",
-    badge: "Mindfulness & Yoga",
-    company: "Harshit Infosolutions",
-    period: "2023 - Present",
-    rating: "4.7 ★",
-    status: "Live on Google Play",
-    isLive: true,
-    isFlagship: false,
-    description: "Holistic yoga & mindfulness app offering guided video routines, breathing exercises, and customized wellness habits tailored to daily energy levels.",
-    highlights: [
-      "HD guided yoga class video playback",
-      "Custom interval breathing timer",
-      "Offline routine caching for travel",
-      "Clean MVVM architecture with background audio"
-    ],
-    technologies: ["React Native", "ExoPlayer", "Clean MVVM", "Reanimated 3"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=yogarise.wellness.yoga",
-    accentColor: "#ec4899",
-    glowColor: "rgba(236, 72, 153, 0.4)",
-    gradient: "from-pink-500 via-rose-600 to-purple-600"
-  },
-  {
-    id: "next-door-hub",
-    name: "Next Door Hub",
-    category: "mobile",
-    badge: "PG & Living Booking",
-    company: "CRKB IT Solutions",
-    period: "2021 - 2022",
-    rating: "4.6 ★",
-    status: "Live on Google Play",
-    isLive: true,
-    isFlagship: false,
-    description: "Full-featured PG and hostel room discovery & booking app. Allows college students and young professionals to explore verified accommodations, chat with owners, and pay deposits online.",
-    highlights: [
-      "Geo-location based PG room discovery with Google Maps",
-      "Direct chat & calling with verified property owners",
-      "Integrated online booking & deposit payment gateway",
-      "Real-time room availability matrix"
-    ],
-    technologies: ["Android Java/Kotlin", "Payment Gateway", "Google Maps SDK", "Firebase"],
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.nextdoor.app",
-    accentColor: "#6366f1",
-    glowColor: "rgba(99, 102, 241, 0.4)",
-    gradient: "from-indigo-600 via-blue-600 to-purple-600"
-  },
-  {
-    id: "humble-info-tech",
-    name: "Humble Info Tech",
-    category: "web",
-    badge: "Corporate Showcase",
-    company: "Personal Project",
-    period: "2024",
-    status: "Live Web Platform",
-    isLive: true,
-    isFlagship: false,
-    description: "Modern corporate platform built using Next.js 14 App Router, dynamic services presentation, lead generation contact pipeline, and high-conversion landing page layouts.",
-    highlights: [
-      "Full Next.js 14 dynamic pages & components",
-      "Interactive service showcase with smooth animations",
-      "Integrated EmailJS inquiry dispatch system",
-      "Ultra-responsive CSS grid system"
-    ],
-    technologies: ["Next.js 14", "React.js", "Tailwind CSS", "Framer Motion", "Cloudflare"],
-    webUrl: "https://www.humbleinfotech.com/",
-    accentColor: "#0284c7",
-    glowColor: "rgba(2, 132, 199, 0.4)",
-    gradient: "from-sky-500 via-blue-600 to-indigo-600"
-  },
-  {
-    id: "lead-management-crm",
-    name: "Lead Management CRM",
-    category: "web",
-    badge: "Enterprise CRM",
-    company: "Personal Project",
-    period: "2024",
-    status: "Enterprise System",
-    isLive: false,
-    isFlagship: false,
-    description: "Full-stack enterprise CRM platform with 15+ dynamic views, role-based access control (RBAC), multi-stage sales pipeline tracking, and RESTful microservices integration.",
-    highlights: [
-      "15+ dynamic views with role-based access control (RBAC)",
-      "Real-time lead scoring & Kanban pipeline boards",
-      "JWT-authenticated secure REST APIs",
-      "Analytics dashboards with conversion reporting"
-    ],
-    technologies: ["Next.js 14", "Node.js", "PostgreSQL", "REST APIs", "Tailwind CSS"],
-    accentColor: "#14b8a6",
-    glowColor: "rgba(20, 184, 166, 0.4)",
-    gradient: "from-teal-500 via-emerald-600 to-cyan-600"
-  },
-  {
-    id: "rptech-service",
-    name: "RPTECH Study & Exam App",
-    category: "enterprise",
-    badge: "EdTech Platform",
-    company: "CRKB IT Solutions",
-    period: "2021 - 2022",
-    status: "Educational Platform",
-    isLive: false,
-    isFlagship: false,
-    description: "Comprehensive educational app providing students with encrypted eBooks, timed practice tests, instant answer grading, and study progress analytics.",
-    highlights: [
-      "Encrypted eBook reader with offline download capability",
-      "Timed online examination system with real-time timers",
-      "Automated result computation and rank generation",
-      "Payment integration for premium test series"
-    ],
-    technologies: ["Android Java", "PHP REST API", "MySQL", "In-App Payments"],
-    accentColor: "#f97316",
-    glowColor: "rgba(249, 115, 22, 0.4)",
-    gradient: "from-orange-500 via-amber-600 to-red-500"
-  },
-  {
-    id: "jmj-sports",
-    name: "JMJ Sports Marketplace",
-    category: "enterprise",
-    badge: "E-Commerce App",
-    company: "CRKB IT Solutions",
-    period: "2021 - 2022",
-    status: "E-Commerce System",
-    isLive: false,
-    isFlagship: false,
-    description: "Online sports equipment marketplace app supporting doorstep delivery, real-time inventory management, cart workflows, and multiple payment methods.",
-    highlights: [
-      "Categorized sports catalog with instant search",
-      "Dual payment gateway (Online UPI/Cards + COD)",
-      "Order lifecycle tracking with push notifications",
-      "Admin order dispatch dashboard"
-    ],
-    technologies: ["Android Native", "PHP API", "MySQL", "Razorpay / UPI"],
-    accentColor: "#ef4444",
-    glowColor: "rgba(239, 68, 68, 0.4)",
-    gradient: "from-red-500 via-rose-600 to-amber-600"
-  },
-  {
-    id: "mytutorsonline",
-    name: "Mytutorsonline & Lotusamaze",
-    category: "web",
-    badge: "E-Learning Portals",
-    company: "Lotusamaze IT Solutions",
-    period: "2018 - 2021",
-    status: "Live Web Portals",
-    isLive: true,
-    isFlagship: false,
-    description: "Live interactive tutoring and corporate study portals enabling students to book online 1-on-1 video lessons, take mock exams, and access IT technical training courses.",
-    highlights: [
-      "Tutor booking and session scheduling calendar",
-      "Interactive assessment tests with scorecards",
-      "Course catalogs with student dashboards",
-      "Secure payment checkout for study materials"
-    ],
-    technologies: ["PHP Laravel", "MySQL", "JavaScript", "HTML5", "CSS3"],
-    webUrl: "https://www.mytutorsonline.com/",
-    accentColor: "#8b5cf6",
-    glowColor: "rgba(139, 92, 246, 0.4)",
-    gradient: "from-purple-600 via-indigo-600 to-blue-600"
-  }
-]
+// Project data imported from @/lib/projects-data
 
 // ============================================
 // REAL 3D TILT PROJECT CARD WITH SPECULAR LIGHT
@@ -409,7 +79,7 @@ function Project3DCard({
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 30 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
@@ -545,14 +215,22 @@ function Project3DCard({
 
               {/* Bottom Action Bar */}
               <div className="pt-4 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenDetails(project)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors py-1.5 px-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50"
-                >
-                  <Info size={14} />
-                  <span>Specs & Details</span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onOpenDetails(project)}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors py-1.5 px-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50"
+                  >
+                    <Info size={14} />
+                    <span>Quick Specs</span>
+                  </button>
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline px-1.5"
+                  >
+                    Case Study
+                  </Link>
+                </div>
 
                 <div className="flex items-center gap-2">
                   {project.githubUrl && (
@@ -657,14 +335,14 @@ export default function Projects() {
 
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-14 sm:mb-20"
         >
           <motion.div
-            initial={{ scale: 0 }}
+            initial={false}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -709,7 +387,7 @@ export default function Projects() {
             {/* Flagship 1: Calmate AI */}
             {flagshipMobile && (
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -776,7 +454,7 @@ export default function Projects() {
             {/* Flagship 2: Ayuryog Wellness Platform */}
             {flagshipWeb && (
               <motion.div
-                initial={{ opacity: 0, x: 30 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -1037,6 +715,14 @@ export default function Projects() {
                   >
                     Close Specs
                   </button>
+
+                  <Link
+                    href={`/projects/${selectedProject.id}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-600 text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                  >
+                    <span>Full Case Study</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
 
                   {selectedProject.playStoreUrl && (
                     <a

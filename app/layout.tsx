@@ -7,9 +7,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import { ThemeProvider } from "@/app/context/ThemeContext"
 import AnalyticsProvider from "@/app/components/AnalyticsProvider"
-import { MetaInfo, StructuredData } from "@/lib/MetaInfo"
-
-import Script from "next/script"
+import Navbar from "@/app/components/Navbar"
+import Footer from "@/app/sections/Footer"
+import AIChatbot from "@/app/components/AIChatbot"
+import { MetaInfo, StructuredData, adsenseClientId } from "@/lib/MetaInfo"
 
 export const metadata = MetaInfo as Metadata
 
@@ -19,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth dark">
       <head>
         {/* Preconnect & DNS Prefetch to Optimize Third-Party Script Latency */}
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
@@ -48,9 +49,7 @@ export default function RootLayout({
         {/* Google AdSense Official Script */}
         <script
           async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${
-            process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID || "ca-pub-6386302858967654"
-          }`}
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
           crossOrigin="anonymous"
         ></script>
         <script
@@ -60,12 +59,17 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased bg-white dark:bg-gray-900 text-slate-900 dark:text-slate-100">
         <ThemeProvider>
           <StructuredData />
 
           <AnalyticsProvider>
-            {children}
+            <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
+              <Navbar />
+              <div className="flex-1">{children}</div>
+              <Footer />
+              <AIChatbot />
+            </div>
           </AnalyticsProvider>
         </ThemeProvider>
 

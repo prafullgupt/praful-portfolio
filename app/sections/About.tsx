@@ -189,14 +189,14 @@ export default function About() {
 
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-14 sm:mb-20"
         >
           <motion.div
-            initial={{ scale: 0 }}
+            initial={false}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -395,7 +395,7 @@ export default function About() {
           {/* Tab 1: Executive Journey & Impact */}
           {activeTab === "story" && (
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               className="grid grid-cols-1 md:grid-cols-3 gap-6"

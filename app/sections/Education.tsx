@@ -42,14 +42,14 @@ export default function Education() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }} 
+          initial={false} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }} 
           transition={{ duration: 0.6, ease: "easeOut" }} 
           className="text-center mb-12 sm:mb-16"
         >
           <motion.div 
-            initial={{ scale: 0 }} 
+            initial={false} 
             whileInView={{ scale: 1 }} 
             viewport={{ once: true }} 
             transition={{ delay: 0.1, type: "spring", stiffness: 220 }}
@@ -106,7 +106,7 @@ export default function Education() {
         {/* Golden Record Special Spotlight Banner */}
         {(activeTab === "all" || activeTab === "achievements") && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-12 p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-blue-500/10 dark:from-amber-500/15 dark:via-purple-500/15 dark:to-blue-500/15 border border-amber-300/40 dark:border-amber-500/30 relative overflow-hidden shadow-lg backdrop-blur-xl"
@@ -142,7 +142,7 @@ export default function Education() {
           {/* Education Column */}
           {(activeTab === "all" || activeTab === "education") && (
             <motion.div 
-              initial={{ opacity: 0, x: -20 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -165,7 +165,7 @@ export default function Education() {
                 {education.map((edu, idx) => (
                   <motion.div
                     key={edu.degree}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1 }}
@@ -199,7 +199,7 @@ export default function Education() {
           {/* Certifications Column */}
           {(activeTab === "all" || activeTab === "certifications") && (
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -226,7 +226,7 @@ export default function Education() {
                 {certifications.map((cert, idx) => (
                   <motion.div
                     key={cert.name}
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.05 }}

@@ -333,7 +333,7 @@ export default function AIChatbot(): React.ReactNode {
         nodes.push(
           <div key={`contact-btn-${lineIndex}`} className="mt-3 mb-1">
             <a
-              href="/#contact"
+              href="/contact"
               onClick={() => {
                 stopSpeech();
                 setIsOpen(false);
@@ -936,7 +936,7 @@ export default function AIChatbot(): React.ReactNode {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span>🎙️ Talk with Praful's AI</span>
+                <span>🎙️ Talk with Praful&apos;s AI</span>
                 <Sparkles size={13} className="text-amber-400" />
               </div>
             )}
