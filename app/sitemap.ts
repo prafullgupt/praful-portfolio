@@ -1,16 +1,98 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
+import { BLOG_POSTS } from "@/lib/blog-data"
+import { DEVELOPER_TOOLS } from "@/lib/tools-data"
+import { ALL_PROJECTS } from "@/lib/projects-data"
+import { siteUrl } from "@/lib/MetaInfo"
 
-export const dynamic = "force-static";
+export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://praful-gupta-portfolio.vercel.app";
+  const baseUrl = siteUrl.replace(/\/$/, "")
+  const now = new Date()
 
-  return [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
+      url: `${baseUrl}/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+      images: [
+        `${baseUrl}/images/PrafulGupta.png`,
+        `${baseUrl}/images/PrafulGupta.webp`,
+        `${baseUrl}/images/logo.png`,
+      ],
     },
-  ];
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/tools`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/projects`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: [`${baseUrl}/images/PrafulGupta.png`],
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/disclaimer`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+  ]
+
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }))
+
+  const toolRoutes: MetadataRoute.Sitemap = DEVELOPER_TOOLS.map((tool) => ({
+    url: `${baseUrl}/tools/${tool.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }))
+
+  const projectRoutes: MetadataRoute.Sitemap = ALL_PROJECTS.map((project) => ({
+    url: `${baseUrl}/projects/${project.id}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }))
+
+  return [...staticRoutes, ...blogRoutes, ...toolRoutes, ...projectRoutes]
 }
