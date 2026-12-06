@@ -8,9 +8,9 @@
   "/about/page": "app/about/page.js",
   "/privacy-policy/page": "app/privacy-policy/page.js",
   "/terms/page": "app/terms/page.js",
+  "/blog/[slug]/page": "app/blog/[slug]/page.js",
   "/projects/page": "app/projects/page.js",
   "/projects/[slug]/page": "app/projects/[slug]/page.js",
   "/tools/page": "app/tools/page.js",
-  "/blog/[slug]/page": "app/blog/[slug]/page.js",
   "/tools/[slug]/page": "app/tools/[slug]/page.js"
 }

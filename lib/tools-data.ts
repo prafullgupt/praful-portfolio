@@ -26,6 +26,150 @@ export interface DeveloperToolMeta {
 
 export const DEVELOPER_TOOLS: DeveloperToolMeta[] = [
   {
+    slug: "react-native-expo-config-generator",
+    name: "React Native & Expo Config (`app.config.ts` & `eas.json`) Generator",
+    shortName: "Expo Config Generator",
+    category: "Mobile Engineering",
+    badge: "RN & Expo",
+    tagline: "Generate multi-environment app.config.ts and EAS build profiles (dev, preview, production) in seconds.",
+    description:
+      "Interactive generator for React Native and Expo production projects. Configure app identifiers, deep-link URL schemes, environment variants, New Architecture flags, and EAS Build profiles for Android & iOS.",
+    keywords: [
+      "Expo app.config.ts generator",
+      "eas.json generator",
+      "React Native Expo setup tool",
+      "Android package name iOS bundle identifier",
+      "Expo CNG config generator",
+    ],
+    accentGradient: "from-cyan-500 via-blue-600 to-indigo-600",
+    features: [
+      "Generates typed TypeScript app.config.ts with Dev / Staging / Prod suffix logic",
+      "Generates matching eas.json profiles (development, preview APK, production AAB)",
+      "One-click plugin selection (expo-router, expo-secure-store, notifications, camera)",
+      "Includes New Architecture (newArchEnabled) and deep-link scheme config",
+    ],
+    guideSections: [
+      {
+        heading: "Why Dynamic app.config.ts Beats Static app.json in Production",
+        body: [
+          "Static app.json files force engineering teams to manually edit package names or icons whenever shipping QA/staging builds alongside production Google Play releases. Switching to app.config.ts lets a single APP_VARIANT environment variable isolate package IDs (.dev, .staging), app display names, and API keys cleanly.",
+          "Pairing app.config.ts with eas.json profiles lets QA teams install preview APKs side-by-side with live Google Play production builds without package signature conflicts.",
+        ],
+        bullets: [
+          "Development profile: builds expo-dev-client with internal distribution for daily coding",
+          "Preview profile: outputs an installable Android APK & internal iOS build for QA",
+          "Production profile: builds store-ready AAB & App Store IPA with autoIncrement versioning",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Should new React Native & Expo projects enable newArchEnabled?",
+        a: "Yes for modern SDK 52+ projects, as React Native's New Architecture (Fabric + TurboModules + JSI) improves synchronous native calls and animation consistency, provided your third-party packages support it.",
+      },
+      {
+        q: "Can I use app.config.ts and eas.json with local npx expo prebuild?",
+        a: "Yes. Running npx expo prebuild reads app.config.ts dynamically to generate native Android and iOS project files matching the active APP_VARIANT.",
+      },
+    ],
+  },
+  {
+    slug: "fintech-loan-emi-calculator",
+    name: "FinTech Loan EMI & Amortization Schedule Calculator",
+    shortName: "Loan EMI Calculator",
+    category: "Data & API",
+    badge: "FinTech Utility",
+    tagline: "Calculate monthly loan EMI, total interest, and full month-by-month reducing-balance repayment schedule.",
+    description:
+      "Interactive reducing-balance loan EMI calculator for FinTech engineers, product managers, and borrowers. Inspect exact monthly principal vs interest splits, total interest ratio, and complete amortization tables.",
+    keywords: [
+      "loan EMI calculator",
+      "reducing balance EMI formula",
+      "amortization schedule calculator",
+      "FinTech repayment calculator",
+      "personal loan EMI calculator India",
+    ],
+    accentGradient: "from-blue-600 via-indigo-600 to-violet-600",
+    features: [
+      "Exact reducing-balance EMI calculation down to ₹1 / decimal precision",
+      "Visual Principal vs Interest percentage breakdown",
+      "Complete month-by-month amortization schedule (Principal, Interest, Balance)",
+      "Quick presets for personal loans (₹1L, ₹3L, ₹5L, ₹10L)",
+    ],
+    guideSections: [
+      {
+        heading: "How the Reducing-Balance EMI Formula Works in FinTech Systems",
+        body: [
+          "Modern digital lending platforms compute Equated Monthly Installments (EMI) using the standard reducing-balance compound formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is principal, r is monthly interest rate (annual rate / 12 / 100), and n is tenure in months.",
+          "In the early months of a loan, interest accounts for a larger share of each EMI because the outstanding principal is highest. As principal declines each month, the interest component shrinks and principal repayment accelerates.",
+        ],
+        bullets: [
+          "Always compute monetary rounding deterministically (paise/cents integers or fixed decimal libraries) in backend ledgers",
+          "Display APR, total interest payable, and sample amortization clearly in Key Fact Statements (KFS) per RBI guidelines",
+          "Account for broken-period interest (first installment gap) separately when building production loan schedules",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between flat-rate and reducing-balance interest?",
+        a: "Flat-rate interest charges interest on the entire original principal throughout the tenure, resulting in a much higher effective APR. Reducing-balance interest charges interest only on the remaining unpaid principal each month.",
+      },
+      {
+        q: "Does prepayment reduce my total interest?",
+        a: "Yes. Making extra principal prepayments early in the loan tenure immediately lowers the remaining balance on which future monthly interest accrues.",
+      },
+    ],
+  },
+  {
+    slug: "base64-url-uuid-toolkit",
+    name: "Base64, URL Encoder/Decoder & UUID v4 Generator",
+    shortName: "Base64 / URL / UUID",
+    category: "Data & API",
+    badge: "3-in-1 Dev Utility",
+    tagline: "UTF-8 safe Base64/Base64Url encoding, URL query parameter parsing, and bulk crypto UUID v4 generation.",
+    description:
+      "Three essential everyday developer tools in one clean interface: UTF-8 safe Base64 and Base64Url encoder/decoder, URL encoder/decoder with query string table inspector, and cryptographically random UUID v4 generator.",
+    keywords: [
+      "Base64 encoder decoder UTF-8",
+      "Base64Url converter",
+      "URL encoder decoder query parser",
+      "UUID v4 generator online",
+      "developer encoding tools",
+    ],
+    accentGradient: "from-teal-500 via-emerald-600 to-green-600",
+    features: [
+      "UTF-8 safe Base64 encoding/decoding (handles Hindi, emojis & Unicode cleanly)",
+      "Optional RFC 4648 URL-safe Base64Url mode (for JWTs and OAuth PKCE)",
+      "Automatic URL query parameter extraction table (?key=value)",
+      "Cryptographically random UUID v4 generator using Web Crypto API",
+    ],
+    guideSections: [
+      {
+        heading: "Why Standard JavaScript btoa() Fails on Unicode & How UTF-8 Encoding Fixes It",
+        body: [
+          "JavaScript's legacy window.btoa() function throws InvalidCharacterError whenever input text contains non-Latin characters such as Hindi Devanagari text, currency symbols (₹, €), or emojis. Converting strings first through TextEncoder into UTF-8 byte arrays ensures lossless Base64 encoding across all languages.",
+          "Similarly, OAuth 2.0 PKCE code challenges and JWT segments use Base64Url (+ replaced with -, / replaced with _, and trailing = padding stripped) so tokens remain safe inside URLs and HTTP headers without percent-encoding.",
+        ],
+        bullets: [
+          "Use TextEncoder / TextDecoder for all cross-platform UTF-8 Base64 conversions",
+          "Use Base64Url instead of standard Base64 whenever embedding tokens inside URL query parameters",
+          "Generate request idempotency keys and correlation IDs using crypto.randomUUID()",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Base64 encryption?",
+        a: "No. Base64 is strictly a reversible text-to-binary encoding format, not encryption. Never rely on Base64 to hide passwords, API secrets, or sensitive user identifiers.",
+      },
+      {
+        q: "How random are the UUIDs generated here?",
+        a: "They are generated locally using your browser's Web Crypto API (crypto.randomUUID), producing standard RFC 4122 version 4 UUIDs with 122 bits of cryptographic randomness.",
+      },
+    ],
+  },
+  {
     slug: "json-formatter-validator",
     name: "JSON Formatter, Validator & Minifier",
     shortName: "JSON Formatter",

@@ -39,6 +39,294 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "react-native-expo-complete-production-setup-and-app-flow-guide",
+    title:
+      "React Native & Expo Complete Production Guide: Project Setup, Folder Architecture, Auth/API Flow & Release Pipeline",
+    excerpt:
+      "A step-by-step engineering guide based on 8+ years of production mobile experience—covering Expo & React Native environment setup, clean feature architecture, Expo Router auth/navigation flow, API token refresh interceptors, and EAS Play Store / App Store releases.",
+    category: "React Native",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingTime: "12 min read",
+    featured: true,
+    gradient: "from-blue-600 via-cyan-600 to-emerald-500",
+    tags: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "Mobile Architecture",
+      "App Flow",
+      "EAS Build",
+    ],
+    keyTakeaways: [
+      "Use Expo Development Builds (expo-dev-client) instead of Expo Go for real production apps that depend on Firebase, push notifications, biometrics, or payment SDKs.",
+      "Structure your codebase by domain feature (auth, loans, profile, payments) with strict separation between Expo Router UI screens, Zustand/TanStack Query state, and API interceptors.",
+      "Design the root startup flow deterministically: hold SplashScreen → restore session from SecureStore → route cleanly to Auth or Main Tabs → initialize deep links.",
+      "Separate development, staging/preview, and production environments via app.config.ts and eas.json so test builds never collide with live Play Store installs.",
+    ],
+    sections: [
+      {
+        id: "environment-and-setup",
+        heading: "1. Environment Setup & Choosing the Right React Native Expo Workflow",
+        paragraphs: [
+          "Starting a production React Native project cleanly saves months of painful upgrades later. Modern Expo (SDK 52+ with Continuous Native Generation / Prebuild) lets teams write clean TypeScript while still generating native Android and iOS folders on demand whenever custom Kotlin, Java, or Swift SDKs are needed—combining Expo's developer velocity with full native control.",
+          "Before creating the workspace, verify Node.js LTS (20+), Watchman (on macOS), Android Studio with Android SDK Platform 35 & Java 17 JDK, and Xcode + CocoaPods (for iOS). Avoid relying solely on the Expo Go sandbox once your project integrates Firebase Crashlytics, payment gateways, or custom native modules; switch early to an Expo Development Build.",
+        ],
+        code: {
+          language: "bash",
+          filename: "setup-commands.sh",
+          snippet: `# 1. Create a new TypeScript Expo project
+npx create-expo-app@latest my-production-app --template default@latest
+cd my-production-app
+
+# 2. Install Development Client + Secure Storage + Core Navigation & State libs
+npx expo install expo-dev-client expo-secure-store expo-splash-screen
+npm install @tanstack/react-query zustand axios
+
+# 3. Verify native toolchain health (Node, Android SDK, Xcode, dependencies)
+npx expo-doctor
+
+# 4. Generate native /android and /ios folders & build local Dev Client
+npx expo prebuild --clean
+npx expo run:android`,
+        },
+        callout: {
+          type: "tip",
+          title: "Expo Go vs Development Build (expo-dev-client)",
+          text: "Expo Go is great for quick UI prototypes, but it ships a fixed set of native modules. Production apps using Razorpay, Firebase native SDKs, custom camera vision, or background services should always run a Development Build compiled once per native dependency change.",
+        },
+      },
+      {
+        id: "production-folder-structure",
+        heading: "2. Production Folder Architecture: Feature-First Organization",
+        paragraphs: [
+          "As an app grows from 5 screens to 40+ screens across onboarding, KYC, payments, and dashboards, dumping everything into flat components/ and screens/ folders creates tangled imports. Organize files around business domains while keeping Expo Router's app/ directory thin—route files should mostly compose screens exported from src/features/.",
+        ],
+        code: {
+          language: "text",
+          filename: "project-structure.txt",
+          snippet: `my-production-app/
+├── app/                         # Thin Expo Router entry points & layouts
+│   ├── _layout.tsx              # Root providers (QueryClient, Theme, Auth Guard)
+│   ├── (auth)/                  # Unauthenticated routes (login, otp, onboarding)
+│   │   ├── _layout.tsx
+│   │   └── login.tsx
+│   └── (tabs)/                  # Authenticated main app tabs
+│       ├── _layout.tsx
+│       ├── index.tsx
+│       └── profile.tsx
+├── src/
+│   ├── features/                # Domain-isolated modules
+│   │   ├── auth/                # api.ts, hooks.ts, store.ts, LoginScreen.tsx
+│   │   └── payments/            # Checkout flow, receipt state, components
+│   ├── components/              # Reusable UI primitives (Button, Input, Card)
+│   ├── services/
+│   │   └── apiClient.ts         # Axios instance + JWT refresh interceptor
+│   ├── storage/
+│   │   └── secureStorage.ts     # Encrypted Keystore/Keychain token wrapper
+│   └── config/
+│       └── env.ts               # Validated runtime API URLs & feature flags
+├── app.config.ts                # Dynamic Dev / Staging / Prod app identifiers
+└── eas.json                     # Build profiles (development, preview, production)`,
+        },
+      },
+      {
+        id: "startup-and-auth-flow",
+        heading: "3. End-to-End App Startup, Auth Guard & Navigation Flow",
+        paragraphs: [
+          "One of the most common bugs in mobile apps is a visible 'login screen flash' before the user jumps to the Home dashboard. Prevent this completely by controlling SplashScreen visibility deterministically inside your root _layout.tsx.",
+          "The production startup flow follows five clean steps: (1) Prevent SplashScreen auto-hide immediately at module load, (2) Rehydrate tokens from encrypted SecureStore (Keychain on iOS, Keystore on Android) rather than plaintext AsyncStorage, (3) Bootstrap user profile / feature flags, (4) Redirect atomically to (auth) or (tabs) via Expo Router, and (5) Hide the SplashScreen only after the initial route is settled.",
+        ],
+        bullets: [
+          "Step 1 — Boot: SplashScreen.preventAutoHideAsync() holds the native splash smoothly",
+          "Step 2 — Hydrate: Read access & refresh tokens from expo-secure-store",
+          "Step 3 — Validate: Check token validity or silently refresh session in the background",
+          "Step 4 — Route Guard: Redirect unauthenticated users to /(auth)/login and signed-in users to /(tabs)",
+          "Step 5 — Deep Links & Notifications: Process pending notification/URL intents once authenticated",
+        ],
+        code: {
+          language: "tsx",
+          filename: "app/_layout.tsx",
+          snippet: `import { useEffect } from "react";
+import { Slot, useRouter, useSegments } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useAuthStore } from "@/src/features/auth/store";
+
+SplashScreen.preventAutoHideAsync();
+const queryClient = new QueryClient();
+
+function AuthGate() {
+  const router = useRouter();
+  const segments = useSegments();
+  const { isHydrated, isAuthenticated, hydrateSession } = useAuthStore();
+
+  useEffect(() => {
+    hydrateSession();
+  }, [hydrateSession]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+
+    const inAuthGroup = segments[0] === "(auth)";
+    if (!isAuthenticated && !inAuthGroup) {
+      router.replace("/(auth)/login");
+    } else if (isAuthenticated && inAuthGroup) {
+      router.replace("/(tabs)");
+    }
+    SplashScreen.hideAsync();
+  }, [isHydrated, isAuthenticated, segments, router]);
+
+  return <Slot />;
+}
+
+export default function RootLayout() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthGate />
+    </QueryClientProvider>
+  );
+}`,
+        },
+      },
+      {
+        id: "api-and-state-flow",
+        heading: "4. API Data Flow & Concurrent 401 Refresh Token Queue",
+        paragraphs: [
+          "Separate server state from local UI state. Use TanStack Query (React Query) for caching, background refetching, pull-to-refresh, and pagination of server endpoints, and keep Zustand lightweight for ephemeral UI flags or auth session status.",
+          "When an access token expires while a Home screen fires three parallel API requests, naive interceptors fire three duplicate /refresh calls—causing the second and third calls to fail if refresh tokens rotate once per use. Solve this cleanly with a shared single-flight refresh promise queue.",
+        ],
+        code: {
+          language: "ts",
+          filename: "src/services/apiClient.ts",
+          snippet: `import axios from "axios";
+import { getTokens, saveTokens, clearTokens } from "@/src/storage/secureStorage";
+
+export const apiClient = axios.create({
+  baseURL: process.env.EXPO_PUBLIC_API_URL,
+  timeout: 15000,
+});
+
+let refreshPromise: Promise<string | null> | null = null;
+
+apiClient.interceptors.request.use(async (config) => {
+  const { accessToken } = await getTokens();
+  if (accessToken) {
+    config.headers.Authorization = \`Bearer \${accessToken}\`;
+  }
+  return config;
+});
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const original = error.config;
+    if (error.response?.status === 401 && !original._retry) {
+      original._retry = true;
+      if (!refreshPromise) {
+        refreshPromise = refreshAccessToken().finally(() => {
+          refreshPromise = null;
+        });
+      }
+      const nextToken = await refreshPromise;
+      if (nextToken) {
+        original.headers.Authorization = \`Bearer \${nextToken}\`;
+        return apiClient(original);
+      }
+      await clearTokens();
+    }
+    return Promise.reject(error);
+  }
+);
+
+async function refreshAccessToken(): Promise<string | null> {
+  try {
+    const { refreshToken } = await getTokens();
+    if (!refreshToken) return null;
+    const { data } = await axios.post(\`\${process.env.EXPO_PUBLIC_API_URL}/auth/refresh\`, {
+      refreshToken,
+    });
+    await saveTokens(data.accessToken, data.refreshToken);
+    return data.accessToken;
+  } catch {
+    return null;
+  }
+}`,
+        },
+      },
+      {
+        id: "environments-and-release-flow",
+        heading: "5. Multi-Environment Config (`app.config.ts`) & EAS Release Flow",
+        paragraphs: [
+          "QA testers and product managers frequently need development, staging, and production builds installed side-by-side on the same phone. Switching app.json to a dynamic app.config.ts lets you assign distinct Android applicationId suffixes (.dev, .staging) and app display names per build profile.",
+          "Combine this with eas.json profiles so preview builds output a direct-install Android APK for QA testing, while production builds compile signed AAB bundles for Google Play Store and App Store Connect.",
+        ],
+        code: {
+          language: "ts",
+          filename: "app.config.ts",
+          snippet: `import type { ExpoConfig } from "expo/config";
+
+const variant = process.env.APP_VARIANT ?? "production";
+const isDev = variant === "development";
+const isStaging = variant === "staging";
+
+const config: ExpoConfig = {
+  name: isDev ? "MyApp (Dev)" : isStaging ? "MyApp (QA)" : "MyApp",
+  slug: "my-production-app",
+  version: "1.0.0",
+  scheme: "myapp",
+  ios: {
+    bundleIdentifier: isDev
+      ? "com.company.myapp.dev"
+      : isStaging
+        ? "com.company.myapp.staging"
+        : "com.company.myapp",
+  },
+  android: {
+    package: isDev
+      ? "com.company.myapp.dev"
+      : isStaging
+        ? "com.company.myapp.staging"
+        : "com.company.myapp",
+  },
+  plugins: ["expo-router", "expo-secure-store"],
+};
+
+export default config;`,
+        },
+        bullets: [
+          "Preview QA APK: eas build --profile preview --platform android",
+          "Production Store AAB/IPA: eas build --profile production --platform all",
+          "Store Submission: eas submit --platform android / ios",
+          "JS-only Bug Hotfix (no native SDK changes): eas update --branch production",
+        ],
+        callout: {
+          type: "warning",
+          title: "When OTA Updates Cannot Be Used",
+          text: "eas update only ships JavaScript and asset changes matching the binary's runtimeVersion. Whenever you add or upgrade a native library, change permissions in AndroidManifest/Info.plist, or bump the Expo SDK, you must build and submit a new native binary to Google Play and Apple App Store.",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Should beginners and teams start new React Native projects with Expo or React Native CLI?",
+        a: "Expo (with Prebuild / Continuous Native Generation) is now the official React Native recommendation. You get zero-hassle setup, Expo Router, OTA updates, and EAS Build while retaining full ability to run npx expo prebuild and edit native Kotlin/Swift code whenever required.",
+      },
+      {
+        q: "Why should tokens never be stored in standard AsyncStorage?",
+        a: "AsyncStorage stores data in unencrypted SQLite/files on the device. Always store JWT access and refresh tokens inside expo-secure-store (backed by iOS Keychain and Android EncryptedSharedPreferences/Keystore).",
+      },
+      {
+        q: "How do I debug native crashes in an Expo app?",
+        a: "Integrate Firebase Crashlytics with your EAS/Gradle release build so R8 mapping files and iOS dSYMs upload automatically, and test release APKs locally via npx expo run:android --variant release.",
+      },
+      {
+        q: "How does navigation flow handle deep links cleanly?",
+        a: "With Expo Router, file paths inside app/ double as universal URL routes automatically. Combine your custom URI scheme (myapp://) and verified HTTPS App Links / Universal Links so clicking a link routes directly after AuthGate confirms the user session.",
+      },
+    ],
+  },
+  {
     slug: "react-native-60fps-performance-optimization-guide",
     title:
       "Achieving Consistent 60fps in React Native Production Apps: Bridge Elimination, Reanimated 3 & Memory Lifecycles",
