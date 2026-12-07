@@ -22,7 +22,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="pt-16">
+    <main className="pt-16 bg-white dark:bg-gray-950 transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}

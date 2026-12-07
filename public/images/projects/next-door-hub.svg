@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="ndh-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="ndh-roof" x1="50" y1="52" x2="206" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#ndh-bg)"/>
+  <circle cx="204" cy="52" r="44" fill="#FFFFFF" fill-opacity="0.1"/>
+  <circle cx="48" cy="212" r="52" fill="#000000" fill-opacity="0.12"/>
+  <path d="M128 46L44 114H66V198C66 205.732 72.268 212 80 212H176C183.732 212 190 205.732 190 198V114H212L128 46Z" fill="url(#ndh-roof)"/>
+  <rect x="106" y="138" width="44" height="74" rx="10" fill="#4338CA"/>
+  <circle cx="139" cy="176" r="4.5" fill="#FDE047"/>
+  <circle cx="128" cy="100" r="18" fill="#4F46E5"/>
+  <circle cx="128" cy="100" r="8" fill="#34D399"/>
+</svg>

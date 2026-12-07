@@ -5,6 +5,7 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme } from "@/app/context/ThemeContext"
 import { ALL_PROJECTS, type ProjectItem } from "@/lib/projects-data"
+import ProjectLogo from "@/app/components/ProjectLogo"
 import {
   Smartphone,
   Globe,
@@ -73,8 +74,6 @@ function Project3DCard({
     setRotateY(0)
     setGlare((prev) => ({ ...prev, opacity: 0 }))
   }
-
-  const Icon = project.category === "web" ? Globe : project.category === "mobile" ? Smartphone : Layers
 
   return (
     <div className="h-full">
@@ -146,11 +145,13 @@ function Project3DCard({
                 )}
               </div>
 
-              {/* Title & App Icon */}
+              {/* Title & App Logo */}
               <div className="flex items-start gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                  <Icon size={24} className="text-white" />
-                </div>
+                <ProjectLogo
+                  project={project}
+                  size="md"
+                  className="group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+                />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-lg sm:text-xl font-extrabold text-white leading-tight truncate">
@@ -401,9 +402,17 @@ export default function Projects() {
                     </span>
                   </div>
 
-                  <h4 className="text-2xl sm:text-3xl font-extrabold mb-2 text-white">
-                    {flagshipMobile.name}
-                  </h4>
+                  <div className="flex items-center gap-4 mb-3">
+                    <ProjectLogo project={flagshipMobile} size="lg" />
+                    <div className="min-w-0">
+                      <h4 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                        {flagshipMobile.name}
+                      </h4>
+                      <p className="text-xs text-emerald-200/80 font-medium mt-0.5">
+                        {flagshipMobile.company} {flagshipMobile.period && `• ${flagshipMobile.period}`}
+                      </p>
+                    </div>
+                  </div>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
                     {flagshipMobile.description}
                   </p>
@@ -468,9 +477,17 @@ export default function Projects() {
                     </span>
                   </div>
 
-                  <h4 className="text-2xl sm:text-3xl font-extrabold mb-2 text-white">
-                    {flagshipWeb.name}
-                  </h4>
+                  <div className="flex items-center gap-4 mb-3">
+                    <ProjectLogo project={flagshipWeb} size="lg" />
+                    <div className="min-w-0">
+                      <h4 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                        {flagshipWeb.name}
+                      </h4>
+                      <p className="text-xs text-purple-200/80 font-medium mt-0.5">
+                        {flagshipWeb.company} {flagshipWeb.period && `• ${flagshipWeb.period}`}
+                      </p>
+                    </div>
+                  </div>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
                     {flagshipWeb.description}
                   </p>
@@ -669,13 +686,18 @@ export default function Projects() {
                   <X size={18} />
                 </button>
 
-                <div className="inline-block px-3 py-1 rounded-full bg-black/25 text-xs font-bold uppercase tracking-wider mb-2">
+                <div className="inline-block px-3 py-1 rounded-full bg-black/25 text-xs font-bold uppercase tracking-wider mb-3">
                   {selectedProject.badge}
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold">{selectedProject.name}</h3>
-                <p className="text-xs sm:text-sm text-white/80 mt-1">
-                  {selectedProject.company} {selectedProject.period && `• ${selectedProject.period}`}
-                </p>
+                <div className="flex items-center gap-4">
+                  <ProjectLogo project={selectedProject} size="md" />
+                  <div className="min-w-0">
+                    <h3 className="text-xl sm:text-3xl font-extrabold leading-tight">{selectedProject.name}</h3>
+                    <p className="text-xs sm:text-sm text-white/80 mt-1">
+                      {selectedProject.company} {selectedProject.period && `• ${selectedProject.period}`}
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Body */}

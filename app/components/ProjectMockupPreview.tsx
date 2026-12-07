@@ -3,15 +3,14 @@ import {
   Camera,
   CheckCircle2,
   Flame,
-  Globe,
   IndianRupee,
   Layers,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   TrendingUp,
 } from "lucide-react"
 import type { ProjectItem } from "@/lib/projects-data"
+import ProjectLogo from "@/app/components/ProjectLogo"
 
 interface ProjectMockupPreviewProps {
   project: ProjectItem
@@ -155,11 +154,11 @@ export default function ProjectMockupPreview({ project }: ProjectMockupPreviewPr
               </div>
               <div className="rounded-[24px] bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-800">
                 <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-2.5">
-                  <span className="inline-flex items-center gap-1">
-                    <Smartphone size={11} className="text-blue-500" />
-                    Production UI
+                  <span className="inline-flex items-center gap-1.5 min-w-0">
+                    <ProjectLogo project={project} size="xs" className="w-5 h-5 rounded-md shadow-none" />
+                    <span className="truncate">{project.name.split(" - ")[0]}</span>
                   </span>
-                  <span className="text-emerald-600 dark:text-emerald-400">60 FPS</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 flex-shrink-0">60 FPS</span>
                 </div>
                 {renderScreenBody()}
               </div>
@@ -173,9 +172,9 @@ export default function ProjectMockupPreview({ project }: ProjectMockupPreviewPr
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                 </div>
-                <div className="flex-1 px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate flex items-center gap-1">
-                  <Globe size={10} />
-                  <span>{project.webUrl ? project.webUrl.replace(/^https?:\/\//, "") : project.id}</span>
+                <div className="flex-1 px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5">
+                  <ProjectLogo project={project} size="xs" className="w-4 h-4 rounded shadow-none" />
+                  <span className="truncate">{project.webUrl ? project.webUrl.replace(/^https?:\/\//, "") : project.id}</span>
                 </div>
               </div>
               <div className="p-3.5">{renderScreenBody()}</div>

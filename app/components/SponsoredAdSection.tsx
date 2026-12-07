@@ -41,7 +41,7 @@ export default function SponsoredAdSection({
       aria-label="Sponsored Advertisement"
       className={
         status === "filled"
-          ? `bg-slate-900 dark:bg-gray-950 border-t border-slate-800/80 py-8 ${className}`
+          ? `bg-slate-50 dark:bg-gray-950 border-t border-slate-200/80 dark:border-slate-800/80 py-8 ${className}`
           : "w-full"
       }
     >
@@ -51,7 +51,7 @@ export default function SponsoredAdSection({
           format={format}
           responsive={responsive}
           onStatusChange={setStatus}
-          className={status === "filled" ? "!bg-slate-800/60 !border-slate-700/80" : ""}
+          className={status === "filled" ? "!bg-white dark:!bg-slate-800/60 !border-slate-200 dark:!border-slate-700/80" : ""}
         />
       </div>
     </section>

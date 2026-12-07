@@ -15,6 +15,7 @@ import {
 } from "lucide-react"
 import { ALL_PROJECTS } from "@/lib/projects-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import ProjectLogo from "@/app/components/ProjectLogo"
 import ProjectMockupPreview from "@/app/components/ProjectMockupPreview"
 import ShareButtons from "@/app/components/ShareButtons"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
@@ -113,12 +114,17 @@ export default async function ProjectDetailPage({
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
-            {project.name}
-          </h1>
-          <p className="text-xs sm:text-sm text-white/85 mb-5">
-            {project.company} {project.period ? `• ${project.period}` : ""}
-          </p>
+          <div className="flex items-start gap-4 mb-4">
+            <ProjectLogo project={project} size="lg" />
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2">
+                {project.name}
+              </h1>
+              <p className="text-xs sm:text-sm text-white/85">
+                {project.company} {project.period ? `• ${project.period}` : ""}
+              </p>
+            </div>
+          </div>
           <p className="text-sm sm:text-base text-white/95 leading-relaxed mb-6">
             {project.description}
           </p>

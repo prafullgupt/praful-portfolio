@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, CheckCircle2, Github, Layers, Play, Sparkles } from "lucide-react"
 import { ALL_PROJECTS } from "@/lib/projects-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import ProjectLogo from "@/app/components/ProjectLogo"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
@@ -81,10 +82,19 @@ export default function ProjectsPage() {
                       </span>
                     )}
                   </div>
-                  <h2 className="text-xl font-extrabold">{project.name}</h2>
-                  <p className="text-xs text-white/85 mt-1">
-                    {project.company} {project.period ? `• ${project.period}` : ""}
-                  </p>
+                  <div className="flex items-start gap-3.5">
+                    <ProjectLogo
+                      project={project}
+                      size="md"
+                      className="group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-lg sm:text-xl font-extrabold leading-tight line-clamp-2">{project.name}</h2>
+                      <p className="text-xs text-white/85 mt-1 truncate">
+                        {project.company} {project.period ? `• ${project.period}` : ""}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="p-5 sm:p-6">

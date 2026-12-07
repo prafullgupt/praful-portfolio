@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="crm-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#crm-bg)"/>
+  <circle cx="208" cy="48" r="46" fill="#FFFFFF" fill-opacity="0.1"/>
+  <path d="M52 72C52 63.163 59.163 56 68 56H188C196.837 56 204 63.163 204 72V84C204 89.2 199.9 94.2 195.8 97.5L150 136V192C150 197.4 146.5 202.2 141.3 203.9L117.3 211.7C110.9 213.8 106 209.0 106 202.3V136L60.2 97.5C56.1 94.2 52 89.2 52 84V72Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <circle cx="176" cy="168" r="32" fill="#0F172A"/>
+  <path d="M161 174L172 162L180 170L192 156" stroke="#34D399" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="192" cy="156" r="4" fill="#34D399"/>
+</svg>
