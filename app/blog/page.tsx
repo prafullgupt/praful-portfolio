@@ -4,6 +4,7 @@ import { BookOpen, Code2, Cpu, Wrench } from "lucide-react"
 import { BLOG_POSTS, getBlogCategories } from "@/lib/blog-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 import BlogListClient from "@/app/components/BlogListClient"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Engineering Blog & Technical Guides",
@@ -45,13 +46,13 @@ export default function BlogPage() {
   }
 
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/60 text-blue-600 dark:text-blue-400 text-xs font-bold mb-4">
             <BookOpen size={14} />
@@ -105,6 +106,7 @@ export default function BlogPage() {
           </div>
         </section>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

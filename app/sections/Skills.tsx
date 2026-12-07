@@ -1,25 +1,59 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
-import { motion, useInView, AnimatePresence } from "framer-motion"
-import { useTheme } from "@/app/context/ThemeContext"
+import { useState, useRef } from "react"
+import { motion, useInView } from "framer-motion"
 import { 
-  Code2, 
-  Wrench, 
-  Layers, 
-  Languages, 
   Sparkles, 
   Cpu, 
   Smartphone, 
   Globe, 
   Bot, 
-  CheckCircle2, 
   Search,
   Zap,
-  TrendingUp,
-  ShieldCheck
+  X
 } from "lucide-react"
 import { skillCategories } from "@/lib/data"
+
+interface CategoryAccent {
+  iconBg: string
+  barBg: string
+  badgeBg: string
+  cardHover: string
+  dot: string
+}
+
+const CATEGORY_ACCENTS: Record<string, CategoryAccent> = {
+  "Programming & Frameworks": {
+    iconBg: "from-blue-600 to-cyan-500 shadow-blue-500/25",
+    barBg: "from-blue-500 via-indigo-500 to-cyan-500",
+    badgeBg: "bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-800/60",
+    cardHover: "hover:border-blue-400 dark:hover:border-blue-500",
+    dot: "bg-blue-500",
+  },
+  "Development Tools": {
+    iconBg: "from-purple-600 to-fuchsia-500 shadow-purple-500/25",
+    barBg: "from-purple-500 via-violet-500 to-pink-500",
+    badgeBg: "bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border-purple-200/70 dark:border-purple-800/60",
+    cardHover: "hover:border-purple-400 dark:hover:border-purple-500",
+    dot: "bg-purple-500",
+  },
+  "Other Tools & Platforms": {
+    iconBg: "from-emerald-500 to-teal-500 shadow-emerald-500/25",
+    barBg: "from-emerald-500 via-teal-500 to-cyan-500",
+    badgeBg: "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-800/60",
+    cardHover: "hover:border-emerald-400 dark:hover:border-emerald-500",
+    dot: "bg-emerald-500",
+  },
+  Languages: {
+    iconBg: "from-amber-500 to-orange-500 shadow-amber-500/25",
+    barBg: "from-amber-500 via-orange-500 to-rose-500",
+    badgeBg: "bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/60",
+    cardHover: "hover:border-amber-400 dark:hover:border-amber-500",
+    dot: "bg-amber-500",
+  },
+}
+
+const DEFAULT_ACCENT: CategoryAccent = CATEGORY_ACCENTS["Programming & Frameworks"]
 
 // ============================================
 // REAL 3D TILT CARD COMPONENT WITH SPECULAR GLARE
@@ -145,9 +179,13 @@ function Dial3D({ level, color = "#3b82f6", size = 80 }: { level: number; color?
 // MAIN TECHNICAL SKILLS SECTION
 // ============================================
 export default function Skills() {
-  const { darkMode } = useTheme()
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const [searchQuery, setSearchQuery] = useState<string>("")
+  const totalSkillsCount = skillCategories.reduce((acc, cat) => acc + cat.skills.length, 0)
+  const masteryCount = skillCategories.reduce(
+    (acc, cat) => acc + cat.skills.filter((s) => s.level >= 90).length,
+    0
+  )
 
   // Filter skills based on category and search query
   const filteredCategories = skillCategories.map((cat) => {
@@ -218,11 +256,11 @@ export default function Skills() {
         />
       </div>
 
-      {/* Floating 3D Ambient Orbs */}
+      {/* Floating Ambient Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-24 -left-24 w-[500px] h-[500px] bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-[120px]" />
-        <div className="absolute top-1/2 -right-24 w-[500px] h-[500px] bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-[120px]" />
-        <div className="absolute -bottom-24 left-1/3 w-[600px] h-[600px] bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-[140px]" />
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 left-1/3 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -280,7 +318,7 @@ export default function Skills() {
             </span>
           </div>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 scrollbar-none">
+          <div className="flex overflow-x-auto overscroll-x-contain snap-x snap-proximity gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 scrollbar-none">
             {corePillars.map((pillar, idx) => {
               const Icon = pillar.icon
               return (
@@ -341,133 +379,201 @@ export default function Skills() {
         </div>
 
         {/* ========================================================
-            PART 2: INTERACTIVE CATEGORY MATRIX & 3D SKILL CHIPS
+            PART 2: INTERACTIVE CATEGORY MATRIX & RESPONSIVE SKILL GRID
         ======================================================== */}
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-2xl shadow-slate-200/50 dark:shadow-none">
-          
-          {/* Controls Bar: Search & Filter Tabs */}
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-100 dark:border-slate-700/80">
+        <div className="bg-white/95 dark:bg-slate-800/95 rounded-3xl p-4 sm:p-7 lg:p-10 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-200/50 dark:shadow-none">
+          {/* Quick Bento Matrix Overview */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 pb-6 border-b border-slate-100 dark:border-slate-700/70">
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/60">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Production Stack
+              </p>
+              <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+                {totalSkillsCount}+ Skills
+              </p>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/60">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Expert / Mastery
+              </p>
+              <p className="text-xl sm:text-2xl font-extrabold text-blue-600 dark:text-cyan-400 mt-0.5">
+                {masteryCount} Core Tech
+              </p>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/60">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Domains Covered
+              </p>
+              <p className="text-xl sm:text-2xl font-extrabold text-purple-600 dark:text-purple-400 mt-0.5">
+                {skillCategories.length} Tracks
+              </p>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/60">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                App Store Rate
+              </p>
+              <p className="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                100% Live
+              </p>
+            </div>
+          </div>
+
+          {/* Responsive Controls Bar: Filter Pills + Clearable Search */}
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8">
             {/* Filter Pills */}
-            <div className="flex items-center gap-3 overflow-x-auto w-full lg:w-auto py-1 scrollbar-none">
+            <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 xl:pb-0 xl:flex-wrap scrollbar-none">
               <button
+                type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`min-h-[36px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap inline-flex items-center justify-center transition-all duration-300 ${
+                className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-all duration-200 flex-shrink-0 ${
                   selectedCategory === "all"
-                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 scale-105"
-                    : "bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
+                    : "bg-slate-100 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
-                All Skills
+                <span>All Skills</span>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${selectedCategory === "all" ? "bg-white/20 text-white" : "bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
+                  {totalSkillsCount}
+                </span>
               </button>
-              {skillCategories.map((c) => (
-                <button
-                  key={c.title}
-                  onClick={() => setSelectedCategory(c.title)}
-                  className={`min-h-[36px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap inline-flex items-center justify-center transition-all duration-300 ${
-                    selectedCategory === c.title
-                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 scale-105"
-                      : "bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
-                  }`}
-                >
-                  {c.title}
-                </button>
-              ))}
+              {skillCategories.map((c) => {
+                const active = selectedCategory === c.title
+                return (
+                  <button
+                    key={c.title}
+                    type="button"
+                    onClick={() => setSelectedCategory(c.title)}
+                    className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-all duration-200 flex-shrink-0 ${
+                      active
+                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
+                        : "bg-slate-100 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
+                    }`}
+                  >
+                    <span>{c.title}</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${active ? "bg-white/20 text-white" : "bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
+                      {c.skills.length}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
 
             {/* Quick Live Search Filter */}
-            <div className="relative w-full sm:w-72 flex-shrink-0">
+            <div className="relative w-full xl:w-72 flex-shrink-0">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
                 placeholder="Search skill (e.g. React, Kotlin)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                aria-label="Search technical skills"
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear skill search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                >
+                  <X size={14} />
+                </button>
+              )}
             </div>
           </div>
 
           {/* Categories Grid */}
-          <div className="space-y-10">
-            {filteredCategories.map((cat, catIdx) => {
-              const Icon = cat.icon
-              return (
-                <div key={cat.title}>
-                  {/* Category Section Title */}
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
-                      <Icon size={18} />
-                    </div>
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                        {cat.title}
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {cat.description}
-                      </p>
-                    </div>
-                  </div>
+          {filteredCategories.length === 0 ? (
+            <div className="text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                No skills matched &ldquo;{searchQuery}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("")
+                  setSelectedCategory("all")
+                }}
+                className="mt-2.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-9">
+              {filteredCategories.map((cat) => {
+                const Icon = cat.icon
+                const accent = CATEGORY_ACCENTS[cat.title] || DEFAULT_ACCENT
+                return (
+                  <div key={cat.title}>
+                    {/* Category Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-700/60">
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${accent.iconBg} flex items-center justify-center text-white shadow-md flex-shrink-0`}>
+                          <Icon size={18} />
+                        </div>
+                        <div>
+                          <h4 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                            {cat.title}
+                          </h4>
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
+                            {cat.description}
+                          </p>
+                        </div>
+                      </div>
 
-                  {/* Skills Grid with 3D Chips (2-col compact app tiles on mobile) */}
-                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
-                    {cat.skills.map((skill, sIdx) => {
-                      const isHigh = skill.level >= 90
-                      return (
-                        <motion.div
-                          key={skill.name}
-                          initial={false}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: sIdx * 0.03 }}
-                          whileHover={{ y: -4, scale: 1.02 }}
-                          className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 group"
-                        >
-                          <div className="flex items-center justify-between gap-2 mb-2.5">
-                            <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
-                              {skill.name}
-                            </span>
-                            <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-md ${
-                              isHigh 
-                                ? "bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-800/50" 
-                                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                            }`}>
-                              {skill.level}%
-                            </span>
-                          </div>
+                      <span className={`text-[11px] font-bold px-3 py-1 rounded-full border w-max ${accent.badgeBg}`}>
+                        {cat.skills.length} Production Skills
+                      </span>
+                    </div>
 
-                          {/* 3D Energy Progress Bar with Shimmer */}
-                          <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${skill.level}%` }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 1.2, delay: sIdx * 0.04, ease: "easeOut" }}
-                              className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 relative overflow-hidden"
-                            >
-                              {/* Shimmer animation */}
-                              <motion.div
-                                animate={{ x: ["-100%", "200%"] }}
-                                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut", repeatDelay: 1.5 }}
-                                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                    {/* Responsive Skills Cards Grid */}
+                    <div className="grid grid-cols-1 min-[440px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+                      {cat.skills.map((skill) => {
+                        const tier =
+                          skill.level >= 95 ? "Mastery" : skill.level >= 90 ? "Expert" : "Proficient"
+                        return (
+                          <div
+                            key={skill.name}
+                            className={`p-3.5 sm:p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 ${accent.cardHover} transition-all duration-200 group`}
+                          >
+                            <div className="flex items-start justify-between gap-2 mb-2.5">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className={`w-2 h-2 rounded-full flex-shrink-0 ${accent.dot}`} />
+                                <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm leading-snug">
+                                  {skill.name}
+                                </span>
+                              </div>
+                              <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-md border flex-shrink-0 ${accent.badgeBg}`}>
+                                {skill.level}%
+                              </span>
+                            </div>
+
+                            {/* Crisp Progress Track */}
+                            <div className="w-full h-2 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                              <div
+                                style={{ width: `${skill.level}%` }}
+                                className={`h-full rounded-full bg-gradient-to-r ${accent.barBg} transition-all duration-700`}
                               />
-                            </motion.div>
-                          </div>
+                            </div>
 
-                          {/* Level Tag */}
-                          <div className="mt-2.5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
-                            <span>{skill.level >= 95 ? "Mastery" : skill.level >= 90 ? "Expert" : "Proficient"}</span>
-                            <span className="flex items-center gap-1">
-                              <CheckCircle2 size={11} className="text-emerald-500" /> Production
-                            </span>
+                            <div className="mt-2 flex items-center justify-between text-[11px]">
+                              <span className="font-semibold text-slate-500 dark:text-slate-400">
+                                {tier}
+                              </span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                Production
+                              </span>
+                            </div>
                           </div>
-                        </motion.div>
-                      )
-                    })}
+                        )
+                      })}
+                    </div>
                   </div>
-                </div>
-              )
-            })}
-          </div>
+                )
+              })}
+            </div>
+          )}
         </div>
 
         {/* ========================================================

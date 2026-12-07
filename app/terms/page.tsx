@@ -3,6 +3,7 @@ import Link from "next/link"
 import { FileText } from "lucide-react"
 import { personalInfo } from "@/lib/data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
@@ -14,8 +15,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function TermsPage() {
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-400 text-xs font-bold mb-4">
             <FileText size={14} />
@@ -83,6 +84,7 @@ export default function TermsPage() {
           </section>
         </div>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

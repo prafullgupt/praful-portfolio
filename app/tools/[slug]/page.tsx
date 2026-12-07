@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, HelpCircle, ShieldCheck } from "lu
 import { DEVELOPER_TOOLS, getToolBySlug } from "@/lib/tools-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 import ToolWorkspace from "@/app/components/tools/ToolWorkspace"
-import GoogleAd from "@/app/components/GoogleAd"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
   return DEVELOPER_TOOLS.map((tool) => ({
@@ -101,13 +101,13 @@ export default async function ToolDetailPage({
   }
 
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -152,7 +152,7 @@ export default async function ToolDetailPage({
           <ToolWorkspace slug={tool.slug} />
         </section>
 
-        <GoogleAd slot="2435282524" className="my-10" />
+        <SponsoredAdSection variant="inline" className="my-10" />
 
         <section className="space-y-8 mb-12">
           {tool.guideSections.map((sec, idx) => (
@@ -249,6 +249,7 @@ export default async function ToolDetailPage({
           </div>
         </section>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

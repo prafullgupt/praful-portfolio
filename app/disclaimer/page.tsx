@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Info } from "lucide-react"
 import { personalInfo } from "@/lib/data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Editorial & Tool Disclaimer",
@@ -14,8 +15,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function DisclaimerPage() {
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-400 text-xs font-bold mb-4">
             <Info size={14} />
@@ -78,6 +79,7 @@ export default function DisclaimerPage() {
           </section>
         </div>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ShieldCheck } from "lucide-react"
 import { personalInfo } from "@/lib/data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -14,8 +15,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 text-xs font-bold mb-4">
             <ShieldCheck size={14} />
@@ -133,6 +134,7 @@ export default function PrivacyPolicyPage() {
           </section>
         </div>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

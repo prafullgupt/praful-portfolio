@@ -77,22 +77,17 @@ function Project3DCard({
   const Icon = project.category === "web" ? Globe : project.category === "mobile" ? Smartphone : Layers
 
   return (
-    <motion.div
-      layout
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: index * 0.05 }}
-      className="h-full"
-    >
-      <motion.div
+    <div className="h-full">
+      <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        animate={{ rotateX, rotateY }}
-        transition={{ type: "spring", stiffness: 350, damping: 25 }}
-        style={{ perspective: 1200, transformStyle: "preserve-3d" }}
-        className="relative h-full rounded-3xl group"
+        style={{
+          perspective: 1200,
+          transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+          transition: "transform 0.18s ease-out",
+        }}
+        className="relative h-full rounded-3xl group will-change-transform"
       >
         {/* Dynamic 3D Specular Light Glare */}
         <div
@@ -102,21 +97,19 @@ function Project3DCard({
           }}
         />
 
-        {/* Ambient Colored 3D Glow on Hover */}
+        {/* Ambient Colored Glow on Hover */}
         <div
-          className="absolute -inset-1 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10 pointer-events-none"
+          className="hidden lg:block absolute -inset-1 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-lg -z-10 pointer-events-none"
           style={{ background: project.glowColor }}
         />
 
         {/* Card Main Body */}
         <div
-          className="h-full bg-white/95 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col justify-between overflow-hidden transition-all duration-300"
-          style={{ transformStyle: "preserve-3d" }}
+          className="h-full bg-white dark:bg-slate-800/95 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col justify-between overflow-hidden transition-shadow duration-300"
         >
           {/* Top 3D Header Window Frame */}
           <div
             className={`relative p-5 sm:p-6 bg-slate-900 bg-gradient-to-br ${project.gradient} text-white overflow-hidden`}
-            style={{ transform: "translateZ(20px)" }}
           >
             {/* Geometric Pattern Overlay */}
             <div className="absolute inset-0 opacity-15 pointer-events-none">
@@ -129,25 +122,25 @@ function Project3DCard({
               />
             </div>
 
-            {/* Glowing Orbs */}
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl" />
-            <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-black/20 rounded-full blur-xl" />
+            {/* Ambient Orbs */}
+            <div className="absolute -top-10 -right-10 w-28 h-28 bg-white/15 rounded-full blur-xl pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-black/20 rounded-full blur-lg pointer-events-none" />
 
             <div className="relative z-10">
               {/* Upper Bar: Badge + Live Status */}
               <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 backdrop-blur-md text-[11px] font-bold tracking-wide uppercase text-white border border-white/20">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 text-[11px] font-bold tracking-wide uppercase text-white border border-white/20">
                   <Sparkles size={11} className="text-amber-300" />
                   {project.badge}
                 </span>
 
                 {project.isLive ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md text-emerald-200 text-[10px] font-extrabold border border-emerald-400/40">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 text-emerald-200 text-[10px] font-extrabold border border-emerald-400/40">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     LIVE
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 backdrop-blur-md text-white/95 text-[10px] font-bold border border-white/25">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/30 text-white/95 text-[10px] font-bold border border-white/25">
                     Enterprise
                   </span>
                 )}
@@ -155,7 +148,7 @@ function Project3DCard({
 
               {/* Title & App Icon */}
               <div className="flex items-start gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                <div className="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                   <Icon size={24} className="text-white" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -279,8 +272,8 @@ function Project3DCard({
             </div>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   )
 }
 
@@ -326,9 +319,9 @@ export default function Projects() {
 
       {/* Floating 3D Ambient Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 left-1/4 w-[550px] h-[550px] bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 -right-32 w-[600px] h-[600px] bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-[140px]" />
-        <div className="absolute -bottom-32 left-1/3 w-[500px] h-[500px] bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-[140px]" />
+        <div className="absolute -top-24 left-1/4 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 left-1/3 w-80 h-80 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -536,11 +529,11 @@ export default function Projects() {
         {/* ========================================================
             PART 2: INTERACTIVE CONTROLS (SEARCH & CATEGORY TABS)
         ======================================================== */}
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-8 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none mb-6 sm:mb-10">
+        <div className="bg-white/95 dark:bg-slate-800/95 rounded-3xl p-4 sm:p-8 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none mb-6 sm:mb-10">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
             
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
+            <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
               {[
                 { key: "all", label: "All Projects", count: ALL_PROJECTS.length, icon: Layers },
                 { key: "mobile", label: "AI & Mobile Apps", count: ALL_PROJECTS.filter((p) => p.category === "mobile").length, icon: Smartphone },
@@ -624,7 +617,7 @@ export default function Projects() {
                 Swipe cards →
               </span>
             </div>
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8 scrollbar-none">
+            <div className="flex overflow-x-auto overscroll-x-contain snap-x snap-proximity gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8 scrollbar-none">
               {filteredProjects.map((project, index) => (
                 <div
                   key={project.id}

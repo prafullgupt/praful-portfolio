@@ -63,6 +63,9 @@ export default function TechCursor() {
   const orbPos = useRef({ x: -100, y: -100 });
   const lastSpawnPos = useRef({ x: -100, y: -100 });
   const tokenIndexRef = useRef(0);
+  const isVisibleRef = useRef(false);
+  const isHoveredRef = useRef(false);
+  const hudTextRef = useRef("<Senior.Dev />");
 
   const tokensRef = useRef<CodeToken[]>([]);
   const wavesRef = useRef<ClickWave[]>([]);
@@ -106,7 +109,8 @@ export default function TechCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
 
-      if (!isVisible) {
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
         setIsVisible(true);
         orbPos.current = { x: e.clientX, y: e.clientY };
       }
@@ -140,46 +144,54 @@ export default function TechCursor() {
         });
       }
 
-      // Context-aware developer HUD based on hovered elements
+      // Context-aware developer HUD based on hovered elements (only update React state on actual transitions)
       const target = e.target as HTMLElement | null;
       if (target) {
-        // Projects section / cards
+        let nextHud = "<Senior.Dev />";
+        let nextHovered = false;
         if (target.closest("[data-project]") || target.closest(".project-card")) {
-          setHudText("repo.inspect()");
-          setIsHovered(true);
+          nextHud = "repo.inspect()";
+          nextHovered = true;
         } else if (target.closest("a")) {
           const href = target.closest("a")?.getAttribute("href") || "";
           if (href.includes("play.google.com") || href.includes("creditmitra")) {
-            setHudText("<CreditMitra />");
+            nextHud = "<CreditMitra />";
           } else if (href.includes("github.com")) {
-            setHudText("git.clone()");
+            nextHud = "git.clone()";
           } else if (href.includes("linkedin")) {
-            setHudText("profile.connect()");
+            nextHud = "profile.connect()";
           } else {
-            setHudText("navigate.to()");
+            nextHud = "navigate.to()";
           }
-          setIsHovered(true);
+          nextHovered = true;
         } else if (target.closest("button")) {
-          setHudText("exec.run()");
-          setIsHovered(true);
+          nextHud = "exec.run()";
+          nextHovered = true;
         } else if (target.closest("input") || target.closest("textarea")) {
-          setHudText("stdin.write()");
-          setIsHovered(true);
+          nextHud = "stdin.write()";
+          nextHovered = true;
         } else if (target.closest("#skills") || target.closest("[data-skill]")) {
-          setHudText("stack.load()");
-          setIsHovered(true);
+          nextHud = "stack.load()";
+          nextHovered = true;
         } else if (target.closest("#experience")) {
-          setHudText("role.seniorSE()");
-          setIsHovered(true);
-        } else {
-          setHudText("<Senior.Dev />");
-          setIsHovered(false);
+          nextHud = "role.seniorSE()";
+          nextHovered = true;
+        }
+
+        if (nextHud !== hudTextRef.current) {
+          hudTextRef.current = nextHud;
+          setHudText(nextHud);
+        }
+        if (nextHovered !== isHoveredRef.current) {
+          isHoveredRef.current = nextHovered;
+          setIsHovered(nextHovered);
         }
       }
     };
 
     const handleMouseDown = (e: MouseEvent) => {
       setIsClicked(true);
+      hudTextRef.current = "status: 200 OK";
       setHudText("status: 200 OK");
 
       // Shockwave developer ripple
@@ -195,19 +207,23 @@ export default function TechCursor() {
     const handleMouseUp = () => {
       setIsClicked(false);
       setTimeout(() => {
-        if (!isHovered) {
+        if (!isHoveredRef.current) {
+          hudTextRef.current = "<Senior.Dev />";
           setHudText("<Senior.Dev />");
         }
       }, 350);
     };
 
     const handleMouseLeave = () => {
+      isVisibleRef.current = false;
+      isHoveredRef.current = false;
       setIsVisible(false);
       setIsHovered(false);
       setIsClicked(false);
     };
 
     const handleMouseEnter = (e: MouseEvent) => {
+      isVisibleRef.current = true;
       setIsVisible(true);
       mousePos.current = { x: e.clientX, y: e.clientY };
       orbPos.current = { x: e.clientX, y: e.clientY };
@@ -225,7 +241,7 @@ export default function TechCursor() {
       const orb = orbPos.current;
 
       // Elastic Spring Lerp for Developer Orb
-      const ease = isHovered ? 0.22 : 0.15;
+      const ease = isHoveredRef.current ? 0.22 : 0.15;
       orb.x += (mouse.x - orb.x) * ease;
       orb.y += (mouse.y - orb.y) * ease;
 
@@ -311,7 +327,7 @@ export default function TechCursor() {
       document.removeEventListener("mouseenter", handleMouseEnter);
       cancelAnimationFrame(rafRef.current);
     };
-  }, [isTouchDevice, isVisible, isHovered]);
+  }, [isTouchDevice]);
 
   if (isTouchDevice) return null;
 

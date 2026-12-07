@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, CheckCircle2, Github, Layers, Play, Sparkles } from "lucide-react"
 import { ALL_PROJECTS } from "@/lib/projects-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Production Projects & Architectural Case Studies",
@@ -36,13 +37,13 @@ export default function ProjectsPage() {
   }
 
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 dark:bg-purple-950/70 border border-purple-200 dark:border-purple-800/60 text-purple-600 dark:text-purple-400 text-xs font-bold mb-4">
             <Layers size={14} />
@@ -165,6 +166,7 @@ export default function ProjectsPage() {
           ))}
         </div>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

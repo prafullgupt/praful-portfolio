@@ -17,7 +17,7 @@ import {
 import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 import CodeBlock from "@/app/components/CodeBlock"
-import GoogleAd from "@/app/components/GoogleAd"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
@@ -118,13 +118,13 @@ export default async function BlogDetailPage({
   }
 
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -317,7 +317,7 @@ export default async function BlogDetailPage({
                 )}
               </section>
 
-              {idx === 1 && <GoogleAd slot="2435282524" className="my-8" />}
+              {idx === 1 && <SponsoredAdSection variant="inline" className="my-8" />}
             </div>
           ))}
         </div>
@@ -427,6 +427,7 @@ export default async function BlogDetailPage({
           </div>
         </section>
       </article>
+      <SponsoredAdSection />
     </main>
   )
 }

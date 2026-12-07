@@ -111,6 +111,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/games" className="text-slate-400 hover:text-purple-400 transition-colors">
+                  Play 15 Mini-Games
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-slate-400 hover:text-blue-400 transition-colors">
                   Contact Me
                 </Link>

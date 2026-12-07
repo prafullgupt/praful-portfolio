@@ -19,6 +19,7 @@ import {
   personalInfo,
 } from "@/lib/data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Praful Gupta — Senior Software Engineer & Team Leader",
@@ -47,13 +48,13 @@ export default function AboutPage() {
   }
 
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-14">
         <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center gap-8">
           <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden border-4 border-blue-500/30 shadow-xl flex-shrink-0">
             <picture>
@@ -241,6 +242,7 @@ export default function AboutPage() {
           </ul>
         </section>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

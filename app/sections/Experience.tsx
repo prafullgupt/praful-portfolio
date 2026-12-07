@@ -93,7 +93,7 @@ export default function Experience() {
             </div>
 
             {/* Role / Company Selectors */}
-            <div className="flex flex-row lg:flex-col gap-3 overflow-x-auto snap-x snap-mandatory pb-2 lg:pb-0 scrollbar-none">
+            <div className="flex flex-row lg:flex-col gap-3 overflow-x-auto overscroll-x-contain snap-x snap-proximity pb-2 lg:pb-0 scrollbar-none">
               {experiences.map((exp, idx) => {
                 const isActive = exp.id === activeId
                 return (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Contact from "@/app/sections/Contact"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 
 export const metadata: Metadata = buildPageMetadata({
@@ -27,6 +28,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
       <Contact />
+      <SponsoredAdSection />
     </main>
   )
 }

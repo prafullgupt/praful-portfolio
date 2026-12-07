@@ -51,6 +51,20 @@ export const env = {
     ownerPhone: process.env.NEXT_PUBLIC_OWNER_PHONE || "+91 7417319939",
     ownerLocation: process.env.NEXT_PUBLIC_OWNER_LOCATION || "Noida / Delhi NCR, India",
   },
+
+  // 5. Meta (Facebook) Pixel & Domain Verification
+  meta: {
+    pixelId: (process.env.NEXT_PUBLIC_META_PIXEL_ID || "").trim(),
+    domainVerification: (process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION || "").trim(),
+    isConfigured: Boolean(
+      process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() &&
+      /^\d+$/.test(process.env.NEXT_PUBLIC_META_PIXEL_ID.trim())
+    ),
+    hasDomainVerification: Boolean(
+      process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION?.trim() &&
+      !process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION.includes("your_")
+    ),
+  },
 } as const;
 
 export default env;

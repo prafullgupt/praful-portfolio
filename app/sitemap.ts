@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { BLOG_POSTS } from "@/lib/blog-data"
 import { DEVELOPER_TOOLS } from "@/lib/tools-data"
 import { ALL_PROJECTS } from "@/lib/projects-data"
+import { MINI_GAMES } from "@/lib/games-data"
 import { siteUrl } from "@/lib/MetaInfo"
 
 export const dynamic = "force-static"
@@ -33,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/games`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/projects`,
@@ -94,5 +101,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...blogRoutes, ...toolRoutes, ...projectRoutes]
+  const gameRoutes: MetadataRoute.Sitemap = MINI_GAMES.map((game) => ({
+    url: `${baseUrl}/games/${game.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }))
+
+  return [...staticRoutes, ...blogRoutes, ...toolRoutes, ...projectRoutes, ...gameRoutes]
 }

@@ -15,6 +15,7 @@ import {
 } from "lucide-react"
 import { ALL_PROJECTS } from "@/lib/projects-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
   return ALL_PROJECTS.map((project) => ({
@@ -75,13 +76,13 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <main className="pt-24 pb-20 bg-white dark:bg-gray-900 min-h-screen transition-colors">
+    <main className="pt-24 bg-white dark:bg-gray-900 min-h-screen transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -272,6 +273,7 @@ export default async function ProjectDetailPage({
           </div>
         </section>
       </div>
+      <SponsoredAdSection />
     </main>
   )
 }

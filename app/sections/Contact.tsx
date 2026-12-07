@@ -196,9 +196,9 @@ export default function Contact() {
 
       {/* Floating 3D Ambient Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 right-1/4 w-[550px] h-[550px] bg-blue-600/15 rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 -left-32 w-[600px] h-[600px] bg-purple-600/15 rounded-full blur-[140px]" />
-        <div className="absolute -bottom-32 right-1/3 w-[500px] h-[500px] bg-emerald-600/15 rounded-full blur-[140px]" />
+        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 -left-24 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 right-1/3 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

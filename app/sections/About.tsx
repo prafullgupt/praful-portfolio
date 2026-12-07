@@ -180,9 +180,9 @@ export default function About() {
 
       {/* Floating 3D Ambient Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-24 -right-24 w-[500px] h-[500px] bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 -left-24 w-[500px] h-[500px] bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-[140px]" />
-        <div className="absolute -bottom-24 right-1/4 w-[600px] h-[600px] bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-[140px]" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 -left-24 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 right-1/4 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -363,7 +363,7 @@ export default function About() {
         {/* ========================================================
             PART 2: INTERACTIVE TABS (CAREER PILLARS & ACHIEVEMENTS)
         ======================================================== */}
-        <div className="bg-slate-50/80 dark:bg-slate-800/80 backdrop-blur-2xl rounded-3xl p-4 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none">
+        <div className="bg-slate-50/95 dark:bg-slate-800/95 rounded-3xl p-4 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none">
           
           {/* Tab Selector Bar */}
           <div className="flex items-center justify-center sm:justify-start gap-2 overflow-x-auto pb-4 mb-8 border-b border-slate-200 dark:border-slate-700/80 scrollbar-none">
