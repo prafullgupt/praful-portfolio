@@ -75,10 +75,10 @@ const INTENTS: IntentDefinition[] = [
   // 4. Current Company & Job
   {
     patterns: [
-      /\b(current job|where do you work|where does he work|company name|current company|present company|kahan kaam karte|kahan job hai|company kaun si|samcint|कहाँ काम करते|कंपनी)\b/i,
+      /\b(current job|where do you work|where does he work|company name|current company|present company|kahan kaam karte|kahan job hai|company kaun si|samcint|harshit|कहाँ काम करते|कंपनी)\b/i,
     ],
-    en: "Praful is currently working as a Senior Software Engineer at Samcint Solutions Private Limited, leading the CreditMitra FinTech project.",
-    hi: "प्रफुल वर्तमान में Samcint Solutions Private Limited में सीनियर सॉफ्टवेयर इंजीनियर के पद पर कार्यरत हैं और CreditMitra प्रोजेक्ट को लीड कर रहे हैं।",
+    en: "Praful is currently working as a Senior Software Engineer at Samcint Solutions Private Limited (2026 - Present), leading the CreditMitra FinTech project. Previously he served as Team Leader at Harshit Infosolutions Pvt. Ltd. (2023 - 2026).",
+    hi: "प्रफुल वर्तमान में Samcint Solutions Private Limited (2026 - Present) में सीनियर सॉफ्टवेयर इंजीनियर के पद पर कार्यरत हैं और CreditMitra प्रोजेक्ट को लीड कर रहे हैं। इससे पहले वे Harshit Infosolutions Pvt. Ltd. (2023 - 2026) में टीम लीडर रहे।",
   },
 
   // 5. Designation / Role

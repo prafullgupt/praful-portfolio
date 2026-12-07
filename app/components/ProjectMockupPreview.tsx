@@ -115,6 +115,193 @@ export default function ProjectMockupPreview({ project }: ProjectMockupPreviewPr
           </div>
         )
 
+      case "medcare-flutter-app":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className="rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-cyan-500 p-3 text-white shadow">
+              <div className="flex items-center justify-between text-[10px] opacity-90 mb-1">
+                <span>Flutter 3 • Dart</span>
+                <span className="px-1.5 py-0.5 rounded bg-black/25 font-bold">
+                  Android &amp; iOS
+                </span>
+              </div>
+              <p className="text-sm font-extrabold">Dr. Token #14 • OPD Live</p>
+              <p className="text-[10px] text-white/85 mt-0.5">
+                GoRouter + Riverpod • Impeller 120fps
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <p className="text-slate-500 dark:text-slate-400">Next Slot</p>
+                <p className="font-extrabold text-blue-600 dark:text-blue-400">10:45 AM Today</p>
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <p className="text-slate-500 dark:text-slate-400">Rx &amp; Lab PDF</p>
+                <p className="font-extrabold text-emerald-600 dark:text-emerald-400">Biometric Sync</p>
+              </div>
+            </div>
+          </div>
+        )
+
+      case "hospital-management-system":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className="rounded-2xl bg-gradient-to-br from-sky-600 via-teal-600 to-emerald-600 p-3 text-white shadow">
+              <div className="flex items-center justify-between text-[10px] opacity-90 mb-1">
+                <span>Clinical Command Desk</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-400/25 text-emerald-100 font-bold">
+                  OPD Active
+                </span>
+              </div>
+              <p className="text-sm font-extrabold">EMR • Ward • Pharmacy ERP</p>
+              <p className="text-[10px] text-white/85 mt-0.5">
+                RBAC Secured • Auto Discharge Billing
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <p className="text-slate-500 dark:text-slate-400">IPD / ICU Beds</p>
+                <p className="font-extrabold text-teal-600 dark:text-teal-400">Live Occupancy</p>
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <p className="text-slate-500 dark:text-slate-400">Lab &amp; Rx</p>
+                <p className="font-extrabold text-blue-600 dark:text-blue-400">Digital Sync</p>
+              </div>
+            </div>
+          </div>
+        )
+
+      case "ondot-card-control":
+      case "cardvalet-fiserv":
+      case "securlock-equip":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className={`rounded-2xl bg-gradient-to-br ${project.gradient} p-3 text-white shadow`}>
+              <div className="flex items-center justify-between text-[10px] opacity-90 mb-1">
+                <span>Payment Card Shield</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-400/25 text-emerald-200 font-bold">
+                  Card Active
+                </span>
+              </div>
+              <p className="text-sm font-extrabold">•••• •••• •••• 4829</p>
+              <p className="text-[10px] text-white/80 mt-0.5">
+                Instant Lock • Geo-Fence • Alerts ON
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <p className="text-slate-500 dark:text-slate-400">Intl. Txns</p>
+                <p className="font-extrabold text-rose-600 dark:text-rose-400">Blocked</p>
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <p className="text-slate-500 dark:text-slate-400">Spend Limit</p>
+                <p className="font-extrabold text-emerald-600 dark:text-emerald-400">Protected</p>
+              </div>
+            </div>
+          </div>
+        )
+
+      case "finnhub-btc-chart":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className="rounded-2xl bg-slate-950 border border-slate-800 p-3 text-white">
+              <div className="flex items-center justify-between text-[10px] mb-1">
+                <span className="font-bold text-amber-400">BINANCE:BTCUSDT</span>
+                <span className="inline-flex items-center gap-1 text-emerald-400 font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  WS Live
+                </span>
+              </div>
+              <p className="text-base font-extrabold text-white">Skia GPU Stream</p>
+              <div className="mt-2 h-10 rounded-lg bg-slate-900/90 border border-slate-800 px-2 flex items-end gap-1 overflow-hidden">
+                {[35, 48, 42, 62, 58, 76, 70, 88, 82, 95].map((h, i) => (
+                  <span
+                    key={i}
+                    style={{ height: `${h}%` }}
+                    className="flex-1 rounded-t bg-gradient-to-t from-emerald-500/70 to-cyan-400"
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800">
+                <p className="text-slate-500 dark:text-slate-400">Renderer</p>
+                <p className="font-extrabold text-slate-900 dark:text-white">RN Skia 2.9</p>
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800">
+                <p className="text-slate-500 dark:text-slate-400">Tick Buffer</p>
+                <p className="font-extrabold text-emerald-600 dark:text-emerald-400">200 Points</p>
+              </div>
+            </div>
+          </div>
+        )
+
+      case "browser-3d-arcade":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className="rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 p-3 text-white">
+              <div className="flex items-center justify-between text-[10px] mb-1">
+                <span className="font-bold uppercase">Browser Arcade</span>
+                <span className="px-1.5 py-0.5 rounded bg-black/25 font-bold">21 Games</span>
+              </div>
+              <p className="text-sm font-extrabold">3D Car, Moto, Ludo &amp; Chess</p>
+              <p className="text-[10px] text-white/85">HTML5 Canvas 3D + Web Audio SFX</p>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-200">
+                3D Racing + Nitro
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-200">
+                1v1 &amp; 4P Ludo AI
+              </div>
+            </div>
+          </div>
+        )
+
+      case "finance-dev-tools-hub":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className="rounded-2xl bg-gradient-to-br from-sky-500 to-teal-600 p-3 text-white">
+              <div className="flex items-center justify-between text-[10px] mb-1">
+                <span className="font-bold uppercase">100% Client-Side</span>
+                <span className="px-1.5 py-0.5 rounded bg-black/25 font-bold">18 Tools</span>
+              </div>
+              <p className="text-sm font-extrabold">Tax, EMI, SIP, GST &amp; Dev Utils</p>
+              <p className="text-[10px] text-white/85">Instant browser math &amp; exports</p>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-200">
+                FY 25-26 Tax Calc
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-200">
+                JWT / JSON / QR
+              </div>
+            </div>
+          </div>
+        )
+
+      case "bilingual-ai-portfolio":
+        return (
+          <div className="space-y-2.5 text-left">
+            <div className="rounded-2xl bg-gradient-to-br from-blue-700 to-purple-700 p-3 text-white">
+              <div className="flex items-center justify-between text-[10px] mb-1">
+                <span className="font-bold uppercase">Voice AI + SEO</span>
+                <span className="px-1.5 py-0.5 rounded bg-black/25 font-bold">Hindi &amp; EN</span>
+              </div>
+              <p className="text-sm font-extrabold">AI Assistant &amp; Scope Estimator</p>
+              <p className="text-[10px] text-white/85">Next.js 15 App Router Static Export</p>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-200">
+                Web Speech Voice
+              </div>
+              <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-200">
+                15 Engineering Blogs
+              </div>
+            </div>
+          </div>
+        )
+
       default:
         return (
           <div className="space-y-2.5 text-left">

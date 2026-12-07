@@ -11,6 +11,7 @@ import {
   Lightbulb,
   Play,
   ShieldAlert,
+  Smartphone,
   TrendingUp,
 } from "lucide-react"
 import { ALL_PROJECTS } from "@/lib/projects-data"
@@ -70,7 +71,7 @@ export default async function ProjectDetailPage({
     name: project.name,
     applicationCategory: project.category === "mobile" ? "MobileApplication" : "WebApplication",
     description: project.description,
-    url: project.playStoreUrl || project.webUrl || `${siteUrl}/projects/${project.id}`,
+    url: project.playStoreUrl || project.appStoreUrl || project.webUrl || `${siteUrl}/projects/${project.id}`,
     author: {
       "@type": "Person",
       name: "Praful Gupta",
@@ -139,6 +140,17 @@ export default async function ProjectDetailPage({
               >
                 <Play size={14} className="fill-slate-900" />
                 <span>View on Google Play</span>
+              </a>
+            )}
+            {project.appStoreUrl && (
+              <a
+                href={project.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/90 hover:bg-black border border-white/25 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 transition-transform"
+              >
+                <Smartphone size={14} />
+                <span>View on App Store</span>
               </a>
             )}
             {project.webUrl && (

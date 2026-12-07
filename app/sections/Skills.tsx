@@ -418,10 +418,10 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* Responsive Controls Bar: Filter Pills + Clearable Search */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8">
+          {/* Responsive Controls Bar: Filter Pills (Top) + Search Bar (Bottom) */}
+          <div className="space-y-4 mb-8">
             {/* Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 xl:pb-0 xl:flex-wrap scrollbar-none">
+            <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 md:pb-0 md:overflow-visible md:flex-wrap scrollbar-none">
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
@@ -458,27 +458,33 @@ export default function Skills() {
               })}
             </div>
 
-            {/* Quick Live Search Filter */}
-            <div className="relative w-full xl:w-72 flex-shrink-0">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search skill (e.g. React, Kotlin)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search technical skills"
-                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="Clear skill search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white"
-                >
-                  <X size={14} />
-                </button>
-              )}
+            {/* Quick Live Search Filter Below */}
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative w-full sm:max-w-md flex-1">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search skill (e.g. React, Kotlin)..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search technical skills"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear skill search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                Showing {filteredCategories.reduce((sum, c) => sum + c.skills.length, 0)} of {totalSkillsCount} skills
+              </span>
             </div>
           </div>
 

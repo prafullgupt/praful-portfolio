@@ -199,7 +199,7 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile Quick Menu Drawer (Resources & Services only; remaining tabs are in the bottom dock) */}
+        {/* Mobile Quick Menu Drawer (Tools, Resources & Services; main tabs are in the bottom dock) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -212,7 +212,7 @@ export default function Navbar() {
                   : "bg-slate-950/95 border-slate-800 text-slate-100"
               }`}
             >
-              <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+              <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">
                 {mobileTopLinks.map((link) => {
                   const Icon = MOBILE_NAV_ICONS[link.href] || Compass
                   const active = isRouteActive(link.href)

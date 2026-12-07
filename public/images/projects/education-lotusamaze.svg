@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-lotus" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    
+    <linearGradient id="proj-gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-lotus)"/>
+  
+    <!-- Stylized Lotus Petals + Learning Book -->
+    <path d="M128 46 C148 76 154 112 128 148 C102 112 108 76 128 46 Z" fill="#FFFFFF"/>
+    <path d="M62 84 C96 86 118 110 124 148 C88 140 66 118 62 84 Z" fill="#FCE7F3"/>
+    <path d="M194 84 C160 86 138 110 132 148 C168 140 190 118 194 84 Z" fill="#FCE7F3"/>
+    <rect x="46" y="156" width="164" height="44" rx="14" fill="#0F172A"/>
+    <text x="128" y="185" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#38BDF8" text-anchor="middle">LOTUS IT</text>
+    
+  <rect width="256" height="256" rx="56" fill="url(#proj-gloss)"/>
+</svg>

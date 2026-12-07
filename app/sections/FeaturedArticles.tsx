@@ -24,7 +24,7 @@ export default function FeaturedArticles() {
               </span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mt-2 leading-relaxed">
-              Deep-dive articles on React Native 60fps engineering, FinTech &amp; payment security, Multimodal AI Vision integration, and Next.js SEO architecture.
+              Deep-dive articles on React Native &amp; Flutter architecture, FinTech &amp; payment security, Multimodal AI Vision integration, and Next.js SEO engineering.
             </p>
           </div>
 

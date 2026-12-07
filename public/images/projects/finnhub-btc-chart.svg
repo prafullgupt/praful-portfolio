@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-btc" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="btc-area" x1="36" y1="120" x2="36" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    
+    <linearGradient id="proj-gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-btc)"/>
+  
+    <!-- Subtly Glowing Live Skia Chart Area -->
+    <path d="M36 184 L74 166 L104 176 L142 130 L176 144 L218 88 V218 H36 Z" fill="url(#btc-area)"/>
+    <path d="M36 184 L74 166 L104 176 L142 130 L176 144 L218 88" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="218" cy="88" r="9" fill="#34D399" stroke="#FFFFFF" stroke-width="3"/>
+    <!-- Gold Bitcoin Badge -->
+    <circle cx="88" cy="88" r="44" fill="#F59E0B"/>
+    <circle cx="88" cy="88" r="35" stroke="#FEF08A" stroke-width="3"/>
+    <text x="88" y="104" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="900" fill="#FFFFFF" text-anchor="middle">&#x20BF;</text>
+    
+  <rect width="256" height="256" rx="56" fill="url(#proj-gloss)"/>
+</svg>

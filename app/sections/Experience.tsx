@@ -307,8 +307,25 @@ export default function Experience() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                               >
-                                <span>{proj.link.includes("play.google.com") ? "Play Store App" : "Explore Project"}</span>
+                                <span>
+                                  {proj.link.includes("play.google.com")
+                                    ? "Play Store App"
+                                    : proj.link.includes("apps.apple.com")
+                                    ? "App Store App"
+                                    : "Explore Project"}
+                                </span>
                                 <ArrowRight size={13} />
+                              </a>
+                            )}
+                            {(proj as any).appStoreLink && (
+                              <a
+                                href={(proj as any).appStoreLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                              >
+                                <span>App Store</span>
+                                <ExternalLink size={13} />
                               </a>
                             )}
                             {(proj as any).webLink && (

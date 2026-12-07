@@ -33,14 +33,15 @@ export const navLinks = [
 
 export const mobileDockLinks = [
   { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
-  { name: "Tools", href: "/tools" },
   { name: "Games", href: "/games" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
 export const mobileTopLinks = [
+  { name: "Tools", href: "/tools" },
   { name: "Resources", href: "/resources" },
   { name: "Services", href: "/services" },
 ];
@@ -100,8 +101,8 @@ export const experiences = [
     id: 1,
     company: "Samcint Solutions Private Limited",
     role: "Senior Software Engineer",
-    period: "2024 - Present",
-    location: "Noida / Bengaluru, India",
+    period: "2026 - Present",
+    location: "Hyderabad / Bengaluru, India",
     description: "Spearheading mobile and web application engineering for CreditMitra, an instant personal loan and financial services digital platform. Driving end-to-end architecture, secure API integrations, loan lifecycle flows, and Play Store release cycles.",
     responsibilities: [
       "Architecting and developing CreditMitra Android application with React Native, Core Java, and secure FinTech protocols",
@@ -125,7 +126,7 @@ export const experiences = [
     id: 2,
     company: "Harshit Infosolutions Pvt. Ltd.",
     role: "Team Leader (Senior Application Developer)",
-    period: "2023 - 2024",
+    period: "2023 - 2026",
     location: "Noida, India",
     description: `Served as the Team Leader for KetoBalanced, FastBetter, YogaRise, and Calmate fitness apps, leading a dynamic team in delivering personalized and innovative health and wellness solutions. Each app addresses different aspects of fitness and well-being.`,
     responsibilities: [
@@ -179,7 +180,24 @@ export const experiences = [
       "Working on payment card security and mobile banking features",
     ],
     technologies: ["Core Java", "Android Studio", "Kotlin", "Git", "Jenkins", "JIRA"],
-    projects: [],
+    projects: [
+      {
+        name: "ONDOT CARD CONTROL",
+        description: "Instant debit & credit card control app allowing cardholders to lock/unlock cards in real time, configure spend alerts, and manage payment security.",
+        link: "https://apps.apple.com/us/app/ondot-card-control/id1392676940",
+      },
+      {
+        name: "CardValet",
+        description: "Fiserv payment card management app featuring card ON/OFF controls, GPS location restrictions, merchant rules, and instant transaction notifications.",
+        link: "https://apps.apple.com/us/app/cardvalet/id849898083",
+      },
+      {
+        name: "SecurLOCK Equip",
+        description: "Enterprise card security application controlling how, where, and when cards are used across ATM, online, in-store, and international channels.",
+        link: "https://play.google.com/store/apps/details?id=com.fis.mobile.android",
+        appStoreLink: "https://apps.apple.com/us/app/securlock-equip/id1069254695",
+      },
+    ],
     image: "/images/office_icon.png",
   },
   {

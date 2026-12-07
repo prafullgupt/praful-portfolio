@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-sainik" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="55%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    
+    <linearGradient id="proj-gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-sainik)"/>
+  
+    <!-- Academic Shield + Video Play Badge -->
+    <path d="M128 38 L200 66 V126 C200 172 170 206 128 220 C86 206 56 172 56 126 V66 L128 38 Z" fill="#FFFFFF"/>
+    <path d="M128 54 L184 76 V124 C184 162 160 190 128 202 C96 190 72 162 72 124 V76 L128 54 Z" fill="#1E3A8A"/>
+    <polygon points="114,96 158,124 114,152" fill="#FBBF24"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#proj-gloss)"/>
+</svg>

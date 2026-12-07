@@ -21,6 +21,7 @@ export interface BlogPost {
   excerpt: string
   category:
     | "React Native"
+    | "Flutter & Dart"
     | "AI Engineering"
     | "Android Architecture"
     | "Next.js & Web"
@@ -326,6 +327,202 @@ export default config;`,
       {
         q: "How does navigation flow handle deep links cleanly?",
         a: "With Expo Router, file paths inside app/ double as universal URL routes automatically. Combine your custom URI scheme (myapp://) and verified HTTPS App Links / Universal Links so clicking a link routes directly after AuthGate confirms the user session.",
+      },
+    ],
+  },
+  {
+    slug: "flutter-complete-production-setup-clean-architecture-guide",
+    title:
+      "Flutter Complete Production Guide (Android & iOS): Environment Setup, Clean Architecture, State Flow & Store Release",
+    excerpt:
+      "End-to-end production engineering blueprint for Flutter 3 & Dart apps on Android and iOS—covering SDK & multi-flavor setup, Clean Architecture layers, Riverpod/BLoC state flow, GoRouter auth guards, Dio token refresh, and Play/App Store releases.",
+    category: "Flutter & Dart",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "12 min read",
+    featured: true,
+    gradient: "from-sky-500 via-blue-600 to-cyan-500",
+    tags: [
+      "Flutter",
+      "Dart",
+      "Clean Architecture",
+      "Riverpod",
+      "GoRouter",
+      "Android & iOS",
+    ],
+    keyTakeaways: [
+      "Always verify Android Studio SDKs, Xcode, CocoaPods, and JDK versions upfront with `flutter doctor -v`, and pin your project SDK cleanly using FVM (Flutter Version Management).",
+      "Separate your app cleanly into `core/` infrastructure and `features/<domain>/` with explicit `data`, `domain`, and `presentation` layers so business logic stays independent of widgets.",
+      "Centralize navigation, deep links, and session redirects using `GoRouter` + an authentication notifier backed by `flutter_secure_storage` rather than scattered `Navigator.push` calls.",
+      "Build isolated `dev`, `staging`, and `prod` flavors via `--dart-define-from-file` + `--obfuscate --split-debug-info` for safe Play Console and App Store Connect releases.",
+    ],
+    sections: [
+      {
+        id: "flutter-sdk-setup",
+        heading: "1. Flutter SDK Setup, Android & iOS Tooling & App Flavors",
+        paragraphs: [
+          "Shipping a production Flutter app cleanly to both Google Play and the Apple App Store starts with reproducible SDK and native build tooling. Install Flutter via FVM (`fvm use stable`) so every developer and CI runner compiles with the exact same Dart & Impeller engine version.",
+          "Configure isolated environment flavors (`dev`, `staging`, `prod`) using `--dart-define-from-file` plus distinct Android `applicationIdSuffix` and iOS Bundle IDs so QA can install staging and live Play Store builds side-by-side on the same device.",
+        ],
+        code: {
+          language: "bash",
+          filename: "flutter-setup.sh",
+          snippet: `# Verify Android Studio, Xcode, CocoaPods & connected emulators
+flutter doctor -v
+
+# Create production project with explicit reverse-domain package ID
+flutter create --org com.praful.medcare --platforms=android,ios medcare_app
+cd medcare_app
+
+# Install essential production packages
+flutter pub add flutter_riverpod go_router dio flutter_secure_storage
+
+# Run development build with environment variables JSON
+flutter run --flavor dev --dart-define-from-file=env/dev.json`,
+        },
+        callout: {
+          type: "tip",
+          title: "Impeller Enabled by Default",
+          text: "Modern Flutter renders iOS and modern Android GPUs via Impeller, eliminating cold shader-compilation jank on first-time page transitions and chart animations.",
+        },
+      },
+      {
+        id: "flutter-clean-architecture",
+        heading: "2. Feature-First Clean Architecture & Folder Structure",
+        paragraphs: [
+          "The fastest way a growing Flutter codebase becomes unmaintainable is mixing `http` API calls, JSON parsing, and snackbar logic directly inside StatefulWidget `build()` methods. Adopt a clean 3-layer structure inside every domain feature (`auth`, `appointments`, `payments`, `profile`).",
+          "The `domain` layer holds pure Dart entities and repository contracts; `data` implements API/local caching using DTO models; and `presentation` only renders immutable UI state cleanly via Riverpod or BLoC.",
+        ],
+        code: {
+          language: "text",
+          filename: "lib-architecture-tree.txt",
+          snippet: `lib/
+├── main_dev.dart & main_prod.dart      # Flavor entrypoints + ProviderScope
+├── core/
+│   ├── config/env_config.dart          # String.fromEnvironment configs
+│   ├── network/dio_client.dart         # Auth & logging interceptors
+│   ├── router/app_router.dart          # GoRouter + AuthRedirect guard
+│   └── storage/secure_vault.dart       # Keychain / Android Keystore wrapper
+├── features/
+│   ├── auth/
+│   │   ├── data/                       # auth_api.dart, user_dto.dart, repo_impl
+│   │   ├── domain/                     # user_entity.dart, auth_repository.dart
+│   │   └── presentation/               # auth_controller.dart, login_screen.dart
+│   └── appointments/
+│       ├── data/                       # clinic_remote_ds.dart, booking_dto.dart
+│       ├── domain/                     # slot_entity.dart, book_slot_usecase.dart
+│       └── presentation/               # slot_picker_page.dart, widgets/`,
+        },
+      },
+      {
+        id: "state-and-app-flow",
+        heading: "3. State Management (Riverpod / BLoC) & Deterministic App Flow",
+        paragraphs: [
+          "From Splash screen to authenticated dashboard tabs, keep startup deterministic: initialize config & crash reporting inside a safe `runZonedGuarded` boundary, restore tokens from `FlutterSecureStorage`, validate the session state once, and let `GoRouter` steer users automatically between `/login` and `/home`.",
+          "Using typed `AsyncValue` (in Riverpod) or sealed Event/State classes (in BLoC) enforces exhaustive handling of `loading`, `error`, and `data` branches across every screen—eliminating uncaught null exceptions in production.",
+        ],
+        code: {
+          language: "dart",
+          filename: "app_router.dart",
+          snippet: `final appRouterProvider = Provider<GoRouter>((ref) {
+  final authState = ref.watch(authSessionProvider);
+
+  return GoRouter(
+    initialLocation: '/home',
+    redirect: (context, state) {
+      final isLoading = authState.isLoading;
+      final isLoggedIn = authState.valueOrNull != null;
+      final goingToAuth = state.matchedLocation.startsWith('/auth');
+
+      if (isLoading) return null; // Hold native splash
+      if (!isLoggedIn && !goingToAuth) return '/auth/login';
+      if (isLoggedIn && goingToAuth) return '/home';
+      return null;
+    },
+    routes: [
+      GoRoute(path: '/auth/login', builder: (_, __) => const LoginScreen()),
+      GoRoute(path: '/home', builder: (_, __) => const HomeDashboardScreen()),
+    ],
+  );
+});`,
+        },
+      },
+      {
+        id: "dio-network-security",
+        heading: "4. Production Networking (Dio), Auto Token Refresh & Secure Storage",
+        paragraphs: [
+          "In real-world FinTech and healthcare Flutter apps, an expired short-lived JWT should never kick the user back to the login screen mid-checkout. Wrap `Dio` with `QueuedInterceptorsWrapper` so multiple simultaneous 401 responses trigger exactly one refresh request before replaying queued API calls cleanly.",
+          "Never store JWTs or PIN preferences inside plain `SharedPreferences`—always use `FlutterSecureStorage` configured with Android `EncryptedSharedPreferences` and iOS Keychain accessibility flags.",
+        ],
+        code: {
+          language: "dart",
+          filename: "auth_interceptor.dart",
+          snippet: `class AuthInterceptor extends QueuedInterceptor {
+  final FlutterSecureStorage _storage;
+  final Dio _tokenDio;
+
+  AuthInterceptor(this._storage, this._tokenDio);
+
+  @override
+  Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    final token = await _storage.read(key: 'access_token');
+    if (token != null) options.headers['Authorization'] = 'Bearer $token';
+    handler.next(options);
+  }
+
+  @override
+  Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
+    if (err.response?.statusCode == 401) {
+      final refreshed = await _refreshTokenSafely();
+      if (refreshed) {
+        final clone = await _tokenDio.fetch(err.requestOptions);
+        return handler.resolve(clone);
+      }
+    }
+    handler.next(err);
+  }
+}`,
+        },
+        callout: {
+          type: "warning",
+          title: "Encrypt Sensitive Screens & Disable Backup",
+          text: "For banking, lending, and EMR apps on Android, set `android:allowBackup=\"false\"` in AndroidManifest.xml and enforce SSL certificate pinning alongside FLAG_SECURE on sensitive screens.",
+        },
+      },
+      {
+        id: "performance-and-releases",
+        heading: "5. 60/120fps Optimization, Obfuscation & Play / App Store Releases",
+        paragraphs: [
+          "Before cutting a store build, profile widget rebuilds in Flutter DevTools, mark immutable widget trees `const`, isolate heavy scroll lists inside `RepaintBoundary` & `ListView.builder` with explicit `itemExtent` where row heights are uniform, and compress high-res images.",
+          "Finally, always build obfuscated release artifacts (`--obfuscate --split-debug-info`) and upload Android ProGuard/R8 mapping files + debug symbols to Firebase Crashlytics so every production stack trace remains human-readable.",
+        ],
+        code: {
+          language: "bash",
+          filename: "release-builds.sh",
+          snippet: `# Obfuscated Android App Bundle (.aab) for Google Play Console
+flutter build appbundle --release --flavor prod \\
+  --dart-define-from-file=env/prod.json \\
+  --obfuscate --split-debug-info=build/symbols/android
+
+# Obfuscated iOS archive (.ipa) for App Store Connect / TestFlight
+flutter build ipa --release --flavor prod \\
+  --dart-define-from-file=env/prod.json \\
+  --obfuscate --split-debug-info=build/symbols/ios`,
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Should I use Riverpod or BLoC for a large Flutter app?",
+        a: "Both work great in production. BLoC shines in large enterprise squads that value strict Event -> State traceability and code-review conventions, while Riverpod excels with compile-safe dependency injection and concise async providers.",
+      },
+      {
+        q: "Does one Flutter codebase really work well for both Android and iOS?",
+        a: "Yes—over 90–95% of UI and domain logic stays shared in Dart, while adaptive components (NavigationBar vs CupertinoTabBar, platform permissions, biometric prompts) tailor ergonomics cleanly to each OS.",
+      },
+      {
+        q: "How do I reduce Flutter release APK / AAB size cleanly?",
+        a: "Deliver split App Bundles (`flutter build appbundle`) instead of universal APKs, prune unused vector/font subsets (`--tree-shake-icons` is enabled on release), and lazy-load heavy Lottie/image assets.",
       },
     ],
   },

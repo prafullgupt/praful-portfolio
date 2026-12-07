@@ -1,319 +1,54 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState } from "react"
 import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
-import { useTheme } from "@/app/context/ThemeContext"
+import { motion } from "framer-motion"
 import { ALL_PROJECTS, type ProjectItem } from "@/lib/projects-data"
 import ProjectLogo from "@/app/components/ProjectLogo"
+import { Project3DCard, ProjectSpecsModal } from "@/app/components/ProjectCard"
 import {
-  Smartphone,
   Globe,
   Bot,
   Sparkles,
-  ExternalLink,
   Github,
   Play,
   ArrowUpRight,
-  Search,
-  CheckCircle2,
-  ShieldCheck,
-  Zap,
-  Layers,
-  Star,
-  Info,
-  X,
-  Code2,
-  SlidersHorizontal,
+  ArrowRight,
   Flame,
-  Award
+  Layers,
 } from "lucide-react"
 
-// Project data imported from @/lib/projects-data
+const HOME_FEATURED_IDS = [
+  "creditmitra-fintech",
+  "calmate-ai",
+  "ayuryog-wellness",
+  "fastmate-ai",
+  "ketobalanced",
+  "ondot-card-control",
+] as const
 
-// ============================================
-// REAL 3D TILT PROJECT CARD WITH SPECULAR LIGHT
-// ============================================
-function Project3DCard({
-  project,
-  index,
-  onOpenDetails
-}: {
-  project: ProjectItem
-  index: number
-  onOpenDetails: (p: ProjectItem) => void
-}) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [rotateX, setRotateX] = useState(0)
-  const [rotateY, setRotateY] = useState(0)
-  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 })
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
-
-    // Real physics 3D angle calculation
-    const rotX = -((y - centerY) / centerY) * 10
-    const rotY = ((x - centerX) / centerX) * 10
-
-    setRotateX(rotX)
-    setRotateY(rotY)
-    setGlare({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-      opacity: 0.25
-    })
-  }
-
-  const handleMouseLeave = () => {
-    setRotateX(0)
-    setRotateY(0)
-    setGlare((prev) => ({ ...prev, opacity: 0 }))
-  }
-
-  return (
-    <div className="h-full">
-      <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          perspective: 1200,
-          transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-          transition: "transform 0.18s ease-out",
-        }}
-        className="relative h-full rounded-3xl group will-change-transform"
-      >
-        {/* Dynamic 3D Specular Light Glare */}
-        <div
-          className="absolute inset-0 pointer-events-none rounded-3xl transition-opacity duration-300 z-30 overflow-hidden"
-          style={{
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,${glare.opacity}), transparent 60%)`
-          }}
-        />
-
-        {/* Ambient Colored Glow on Hover */}
-        <div
-          className="hidden lg:block absolute -inset-1 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-lg -z-10 pointer-events-none"
-          style={{ background: project.glowColor }}
-        />
-
-        {/* Card Main Body */}
-        <div
-          className="h-full bg-white dark:bg-slate-800/95 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col justify-between overflow-hidden transition-shadow duration-300"
-        >
-          {/* Top 3D Header Window Frame */}
-          <div
-            className={`relative p-5 sm:p-6 bg-slate-900 bg-gradient-to-br ${project.gradient} text-white overflow-hidden`}
-          >
-            {/* Geometric Pattern Overlay */}
-            <div className="absolute inset-0 opacity-15 pointer-events-none">
-              <div
-                className="w-full h-full"
-                style={{
-                  backgroundImage: `radial-gradient(circle at 2px 2px, rgba(255,255,255,0.4) 1px, transparent 0)`,
-                  backgroundSize: '16px 16px'
-                }}
-              />
-            </div>
-
-            {/* Ambient Orbs */}
-            <div className="absolute -top-10 -right-10 w-28 h-28 bg-white/15 rounded-full blur-xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-black/20 rounded-full blur-lg pointer-events-none" />
-
-            <div className="relative z-10">
-              {/* Upper Bar: Badge + Live Status */}
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 text-[11px] font-bold tracking-wide uppercase text-white border border-white/20">
-                  <Sparkles size={11} className="text-amber-300" />
-                  {project.badge}
-                </span>
-
-                {project.isLive ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 text-emerald-200 text-[10px] font-extrabold border border-emerald-400/40">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    LIVE
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/30 text-white/95 text-[10px] font-bold border border-white/25">
-                    Enterprise
-                  </span>
-                )}
-              </div>
-
-              {/* Title & App Logo */}
-              <div className="flex items-start gap-3.5">
-                <ProjectLogo
-                  project={project}
-                  size="md"
-                  className="group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg sm:text-xl font-extrabold text-white leading-tight truncate">
-                      {project.name}
-                    </h3>
-                    {project.rating && (
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-black/35 text-amber-200 border border-amber-300/35 flex-shrink-0">
-                        {project.rating}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-white/80 font-medium mt-1 truncate">
-                    {project.company} {project.period && `• ${project.period}`}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Card Middle: Description & Highlights */}
-          <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between" style={{ transform: "translateZ(15px)" }}>
-            <div>
-              <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-3">
-                {project.description}
-              </p>
-
-              {/* Key Bullet Highlights */}
-              <div className="space-y-1.5 mb-5">
-                {project.highlights.slice(0, 2).map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <CheckCircle2 size={13} className="text-emerald-500 flex-shrink-0" />
-                    <span className="truncate">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tech Stack Pills */}
-            <div style={{ transform: "translateZ(25px)" }}>
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.technologies.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 border border-slate-200/50 dark:border-slate-600/40"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                {project.technologies.length > 4 && (
-                  <span className="px-2 py-1 text-[10px] font-bold rounded-lg bg-slate-100/70 dark:bg-slate-700/40 text-slate-400 dark:text-slate-400">
-                    +{project.technologies.length - 4}
-                  </span>
-                )}
-              </div>
-
-              {/* Bottom Action Bar */}
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onOpenDetails(project)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors py-1.5 px-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50"
-                  >
-                    <Info size={14} />
-                    <span>Quick Specs</span>
-                  </button>
-                  <Link
-                    href={`/projects/${project.id}`}
-                    className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline px-1.5"
-                  >
-                    Case Study
-                  </Link>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors shadow-sm"
-                      title="View GitHub Repository"
-                    >
-                      <Github size={15} />
-                    </a>
-                  )}
-
-                  {project.playStoreUrl && (
-                    <a
-                      href={project.playStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95"
-                    >
-                      <Play size={12} className="fill-white" />
-                      <span>Play Store</span>
-                    </a>
-                  )}
-
-                  {project.webUrl && (
-                    <a
-                      href={project.webUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all hover:scale-105 active:scale-95"
-                    >
-                      <span>Live Site</span>
-                      <ArrowUpRight size={13} />
-                    </a>
-                  )}
-
-                  {!project.playStoreUrl && !project.webUrl && (
-                    <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-400">
-                      Private Enterprise
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// ============================================
-// MAIN FEATURED PROJECTS SECTION COMPONENT
-// ============================================
 export default function Projects() {
-  const { darkMode } = useTheme()
-  const [activeTab, setActiveTab] = useState<"all" | "mobile" | "web" | "enterprise">("all")
-  const [searchQuery, setSearchQuery] = useState<string>("")
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
 
-  // Filter projects by category and search query
-  const filteredProjects = ALL_PROJECTS.filter((p) => {
-    const matchesTab = activeTab === "all" || p.category === activeTab
-    const q = searchQuery.toLowerCase().trim()
-    const matchesSearch =
-      q === "" ||
-      p.name.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q) ||
-      p.company.toLowerCase().includes(q) ||
-      p.badge.toLowerCase().includes(q) ||
-      p.technologies.some((t) => t.toLowerCase().includes(q))
-
-    return matchesTab && matchesSearch
-  })
-
+  const featuredProjects = HOME_FEATURED_IDS.map((id) =>
+    ALL_PROJECTS.find((p) => p.id === id)
+  ).filter((p): p is ProjectItem => Boolean(p))
   const flagshipMobile = ALL_PROJECTS.find((p) => p.id === "calmate-ai")
   const flagshipWeb = ALL_PROJECTS.find((p) => p.id === "ayuryog-wellness")
 
   return (
-    <section id="projects" className="py-14 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden">
+    <section
+      id="projects"
+      className="py-14 sm:py-28 bg-slate-50 dark:bg-gray-900 transition-colors duration-500 relative overflow-hidden"
+    >
       {/* 3D Geometric Mesh Pattern */}
       <div className="absolute inset-0 opacity-15 pointer-events-none">
         <div
           className="w-full h-full"
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #6366f1 1.2px, transparent 0)`,
-            backgroundSize: '48px 48px'
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, #6366f1 1.2px, transparent 0)",
+            backgroundSize: "48px 48px",
           }}
         />
       </div>
@@ -326,7 +61,6 @@ export default function Projects() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
         {/* Section Header */}
         <motion.div
           initial={false}
@@ -347,7 +81,10 @@ export default function Projects() {
           </motion.div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
-            Featured <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">Engineering Projects</span>
+            Featured{" "}
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
+              Engineering Projects
+            </span>
           </h2>
 
           <div className="flex items-center justify-center gap-2 mb-4">
@@ -359,14 +96,12 @@ export default function Projects() {
           </div>
 
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Production-grade mobile apps on Google Play, high-traffic SSR web platforms, and enterprise solutions architected over 8+ years of engineering leadership.
+            Production-grade FinTech &amp; banking card-control apps, React Native &amp; Flutter (Android/iOS) mobile products, enterprise ERP/CRM systems, and Next.js web platforms built over 8+ years of engineering leadership.
           </p>
         </motion.div>
 
-        {/* ========================================================
-            PART 1: 3D DUAL FLAGSHIP SPOTLIGHT (TOP HERO CARDS)
-        ======================================================== */}
-        <div className="mb-10 sm:mb-18">
+        {/* PART 1: 3D DUAL FLAGSHIP SPOTLIGHT (TOP HERO CARDS) */}
+        <div className="mb-10 sm:mb-16">
           <div className="flex items-center gap-2 mb-6 px-1">
             <Flame className="w-5 h-5 text-amber-500" />
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
@@ -378,7 +113,6 @@ export default function Projects() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            {/* Flagship 1: Calmate AI */}
             {flagshipMobile && (
               <motion.div
                 initial={false}
@@ -387,7 +121,6 @@ export default function Projects() {
                 transition={{ duration: 0.6 }}
                 className="relative rounded-3xl p-6 sm:p-8 bg-slate-900 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 border border-emerald-500/30 shadow-2xl shadow-emerald-500/10 overflow-hidden text-white flex flex-col justify-between"
               >
-                {/* 3D Ambient Glow Sphere */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="relative z-10">
@@ -432,7 +165,10 @@ export default function Projects() {
                 <div className="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {flagshipMobile.technologies.slice(0, 4).map((tech) => (
-                      <span key={tech} className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">
+                      <span
+                        key={tech}
+                        className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200"
+                      >
                         {tech}
                       </span>
                     ))}
@@ -453,7 +189,6 @@ export default function Projects() {
               </motion.div>
             )}
 
-            {/* Flagship 2: Ayuryog Wellness Platform */}
             {flagshipWeb && (
               <motion.div
                 initial={false}
@@ -462,7 +197,6 @@ export default function Projects() {
                 transition={{ duration: 0.6 }}
                 className="relative rounded-3xl p-6 sm:p-8 bg-slate-900 bg-gradient-to-br from-purple-950/80 via-slate-900 to-slate-950 border border-purple-500/30 shadow-2xl shadow-purple-500/10 overflow-hidden text-white flex flex-col justify-between"
               >
-                {/* 3D Ambient Glow Sphere */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="relative z-10">
@@ -498,7 +232,7 @@ export default function Projects() {
                       <p className="text-sm sm:text-base font-bold text-purple-300">Next.js 14 App Router</p>
                     </div>
                     <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                      <p className="text-[11px] text-slate-400">SEO & Speed</p>
+                      <p className="text-[11px] text-slate-400">SEO &amp; Speed</p>
                       <p className="text-sm sm:text-base font-bold text-emerald-400">Sub-Second TTFB</p>
                     </div>
                   </div>
@@ -507,7 +241,10 @@ export default function Projects() {
                 <div className="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {flagshipWeb.technologies.slice(0, 4).map((tech) => (
-                      <span key={tech} className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">
+                      <span
+                        key={tech}
+                        className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200"
+                      >
                         {tech}
                       </span>
                     ))}
@@ -543,245 +280,56 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* ========================================================
-            PART 2: INTERACTIVE CONTROLS (SEARCH & CATEGORY TABS)
-        ======================================================== */}
-        <div className="bg-white/95 dark:bg-slate-800/95 rounded-3xl p-4 sm:p-8 border border-slate-200/80 dark:border-slate-700 shadow-xl shadow-slate-200/40 dark:shadow-none mb-6 sm:mb-10">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-            
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
-              {[
-                { key: "all", label: "All Projects", count: ALL_PROJECTS.length, icon: Layers },
-                { key: "mobile", label: "AI & Mobile Apps", count: ALL_PROJECTS.filter((p) => p.category === "mobile").length, icon: Smartphone },
-                { key: "web", label: "Web Platforms", count: ALL_PROJECTS.filter((p) => p.category === "web").length, icon: Globe },
-                { key: "enterprise", label: "Enterprise Systems", count: ALL_PROJECTS.filter((p) => p.category === "enterprise").length, icon: ShieldCheck }
-              ].map((tab) => {
-                const Icon = tab.icon
-                const isActive = activeTab === tab.key
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setActiveTab(tab.key as any)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex-shrink-0 cursor-pointer ${
-                      isActive
-                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 scale-[1.02]"
-                        : "bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-                    }`}
-                  >
-                    <Icon size={14} />
-                    <span>{tab.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      isActive ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-600 text-slate-500 dark:text-slate-400"
-                    }`}>
-                      {tab.count}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+        {/* PART 2: TOP 6 FEATURED PROJECTS */}
+        <div>
+          <div className="flex items-center justify-between mb-4 px-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <Layers size={14} className="text-blue-500" />
+              Top {featuredProjects.length} Highlighted Projects
+            </span>
+            <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 md:hidden">
+              Swipe cards →
+            </span>
+          </div>
 
-            {/* Instant Real-Time Search Box */}
-            <div className="relative w-full lg:w-72 flex-shrink-0">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search projects, stacks, tags..."
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+          <div className="flex overflow-x-auto overscroll-x-contain snap-x snap-proximity gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8 scrollbar-none">
+            {featuredProjects.map((project) => (
+              <div
+                key={project.id}
+                className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-start flex-shrink-0"
+              >
+                <Project3DCard
+                  project={project}
+                  onOpenDetails={(p) => setSelectedProject(p)}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* See More -> Opens Full Filterable /projects Page */}
+          <div className="mt-10 sm:mt-12 flex flex-col items-center justify-center gap-3 text-center">
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:opacity-95 text-white text-sm sm:text-base font-extrabold shadow-xl shadow-blue-500/25 transition-all hover:scale-[1.03] active:scale-[0.98]"
+            >
+              <Layers size={18} />
+              <span>See More Projects ({ALL_PROJECTS.length} Total)</span>
+              <ArrowRight
+                size={18}
+                className="group-hover:translate-x-1 transition-transform"
               />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
+            </Link>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Filter by Personal Projects, Mobile Apps, Web Platforms &amp; Enterprise Systems on the Projects page
+            </p>
           </div>
         </div>
-
-        {/* ========================================================
-            PART 3: 3D PROJECT GRID
-        ======================================================== */}
-        {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 bg-white/50 dark:bg-slate-800/40 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
-              No projects found matching &ldquo;{searchQuery}&rdquo;.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("")
-                setActiveTab("all")
-              }}
-              className="mt-3 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div>
-            <div className="flex items-center justify-between mb-3 px-1 md:hidden">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                {filteredProjects.length} Projects
-              </span>
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
-                Swipe cards →
-              </span>
-            </div>
-            <div className="flex overflow-x-auto overscroll-x-contain snap-x snap-proximity gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8 scrollbar-none">
-              {filteredProjects.map((project, index) => (
-                <div
-                  key={project.id}
-                  className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-start flex-shrink-0"
-                >
-                  <Project3DCard
-                    project={project}
-                    index={index}
-                    onOpenDetails={(p) => setSelectedProject(p)}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
       </div>
 
-      {/* ========================================================
-          PART 4: INTERACTIVE 3D SPECIFICATION MODAL
-      ======================================================== */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-md"
-            />
-
-            {/* Modal Dialog */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-10"
-            >
-              {/* Header */}
-              <div className={`p-6 sm:p-8 bg-slate-900 bg-gradient-to-br ${selectedProject.gradient} text-white relative`}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  className="absolute top-5 right-5 p-2 rounded-full bg-black/20 hover:bg-black/40 text-white transition-colors"
-                >
-                  <X size={18} />
-                </button>
-
-                <div className="inline-block px-3 py-1 rounded-full bg-black/25 text-xs font-bold uppercase tracking-wider mb-3">
-                  {selectedProject.badge}
-                </div>
-                <div className="flex items-center gap-4">
-                  <ProjectLogo project={selectedProject} size="md" />
-                  <div className="min-w-0">
-                    <h3 className="text-xl sm:text-3xl font-extrabold leading-tight">{selectedProject.name}</h3>
-                    <p className="text-xs sm:text-sm text-white/80 mt-1">
-                      {selectedProject.company} {selectedProject.period && `• ${selectedProject.period}`}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div className="p-6 sm:p-8 max-h-[70vh] overflow-y-auto">
-                <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">
-                  System Architecture & Overview
-                </h4>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
-                  {selectedProject.description}
-                </p>
-
-                <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">
-                  Key Technical Deliverables
-                </h4>
-                <div className="space-y-2.5 mb-6">
-                  {selectedProject.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                      <CheckCircle2 size={16} className="text-emerald-500 flex-shrink-0 mt-0.5" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">
-                  Production Tech Stack
-                </h4>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {selectedProject.technologies.map((t) => (
-                    <span
-                      key={t}
-                      className="px-3 py-1 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-600"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Modal Footer Actions */}
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-700 flex flex-wrap items-center justify-end gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(null)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
-                  >
-                    Close Specs
-                  </button>
-
-                  <Link
-                    href={`/projects/${selectedProject.id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-600 text-white text-xs font-bold hover:opacity-90 transition-opacity"
-                  >
-                    <span>Full Case Study</span>
-                    <ArrowUpRight size={14} />
-                  </Link>
-
-                  {selectedProject.playStoreUrl && (
-                    <a
-                      href={selectedProject.playStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-bold shadow-md shadow-emerald-500/25 hover:scale-105 active:scale-95 transition-transform"
-                    >
-                      <Play size={13} className="fill-white" />
-                      <span>Open on Google Play</span>
-                    </a>
-                  )}
-
-                  {selectedProject.webUrl && (
-                    <a
-                      href={selectedProject.webUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-md shadow-blue-500/25 hover:scale-105 active:scale-95 transition-transform"
-                    >
-                      <span>Visit Live Platform</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      <ProjectSpecsModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   )
 }

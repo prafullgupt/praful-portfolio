@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="flt-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="55%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="flt-gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#flt-bg)"/>
+  <circle cx="204" cy="48" r="44" fill="#38BDF8" fill-opacity="0.18"/>
+  <!-- Styled Flutter-inspired Clean Vector Ribbons -->
+  <polygon points="134,42 54,122 80,148 186,42" fill="#38BDF8"/>
+  <polygon points="134,116 92,158 118,184 186,116" fill="#7DD3FC"/>
+  <polygon points="92,158 134,200 186,200 118,132" fill="#0EA5E9"/>
+  <!-- Android + iOS Medical Care Badge -->
+  <circle cx="178" cy="176" r="34" fill="#FFFFFF"/>
+  <rect x="172" y="156" width="12" height="40" rx="5" fill="#10B981"/>
+  <rect x="158" y="170" width="40" height="12" rx="5" fill="#10B981"/>
+  <rect width="256" height="256" rx="56" fill="url(#flt-gloss)"/>
+</svg>
