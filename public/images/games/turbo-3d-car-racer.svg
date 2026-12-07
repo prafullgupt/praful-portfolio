@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-car" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="car-body" x1="48" y1="108" x2="208" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4D4D"/>
+      <stop offset="60%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-car)"/>
+  
+    <!-- Perspective Highway -->
+    <polygon points="92,98 164,98 232,256 24,256" fill="#0F172A" fill-opacity="0.88"/>
+    <polygon points="88,98 94,98 34,256 20,256" fill="#38BDF8"/>
+    <polygon points="162,98 168,98 236,256 222,256" fill="#38BDF8"/>
+    <polygon points="124,104 132,104 136,144 120,144" fill="#FDE047" rx="3"/>
+    <polygon points="122,162 134,162 139,212 117,212" fill="#FDE047"/>
+    <!-- Nitro Flames -->
+    <ellipse cx="92" cy="198" rx="14" ry="20" fill="#22D3EE" fill-opacity="0.75"/>
+    <ellipse cx="164" cy="198" rx="14" ry="20" fill="#22D3EE" fill-opacity="0.75"/>
+    <!-- Rear Wing Spoiler + Sports Car -->
+    <rect x="54" y="88" width="148" height="16" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+    <path d="M54 152 C58 124 80 102 104 100 H152 C176 102 198 124 202 152 L208 180 C208 190 200 196 190 196 H66 C56 196 48 190 48 180 Z" fill="url(#car-body)"/>
+    <!-- Windshield & Racing Stripes -->
+    <path d="M84 134 L96 106 H160 L172 134 Z" fill="#0F172A"/>
+    <path d="M94 110 H162 L156 130 H100 Z" fill="#38BDF8" fill-opacity="0.35"/>
+    <rect x="116" y="138" width="9" height="58" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+    <rect x="131" y="138" width="9" height="58" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+    <!-- LED Headlights / Taillights Glow -->
+    <rect x="60" y="156" width="28" height="12" rx="6" fill="#FEF08A"/>
+    <rect x="168" y="156" width="28" height="12" rx="6" fill="#FEF08A"/>
+    <rect x="96" y="176" width="64" height="10" rx="5" fill="#1E293B"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

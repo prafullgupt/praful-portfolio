@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, Gamepad2, Sparkles, Trophy } from "lucide-react"
 import { MINI_GAMES } from "@/lib/games-data"
+import GameLogo from "@/app/components/games/GameLogo"
 
 export default function FeaturedGames() {
   const previewGames = MINI_GAMES.slice(0, 6)
@@ -89,7 +90,7 @@ export default function FeaturedGames() {
             >
               <div>
                 <div className={`p-4 sm:p-5 bg-slate-900 bg-gradient-to-br ${game.accentGradient} text-white`}>
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold mb-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold mb-3">
                     <span className="px-2.5 py-0.5 rounded-full bg-black/25 border border-white/20">
                       {game.category}
                     </span>
@@ -97,9 +98,21 @@ export default function FeaturedGames() {
                       {game.badge}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-extrabold leading-snug">
-                    {game.name}
-                  </h3>
+                  <div className="flex items-center gap-3.5">
+                    <GameLogo
+                      game={game}
+                      size="md"
+                      className="group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-base sm:text-lg font-extrabold leading-snug line-clamp-2">
+                        {game.name}
+                      </h3>
+                      <p className="text-[11px] text-white/80 font-medium mt-0.5 truncate">
+                        {game.difficulty} • {game.controls}
+                      </p>
+                    </div>
+                  </div>
                 </div>
                 <div className="p-4 sm:p-5">
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-blast" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-blast)"/>
+  
+    <!-- Board Backdrop -->
+    <rect x="34" y="34" width="188" height="188" rx="28" fill="#0F172A" fill-opacity="0.65"/>
+    <!-- Block Grid (Cyan L, Pink Bar, Amber Cube, Emerald Block) -->
+    <rect x="48" y="48" width="48" height="48" rx="11" fill="#06B6D4" stroke="#A5F3FC" stroke-width="3"/>
+    <rect x="48" y="102" width="48" height="48" rx="11" fill="#06B6D4" stroke="#A5F3FC" stroke-width="3"/>
+    <rect x="102" y="102" width="48" height="48" rx="11" fill="#06B6D4" stroke="#A5F3FC" stroke-width="3"/>
+
+    <rect x="102" y="48" width="48" height="48" rx="11" fill="#EC4899" stroke="#FBCFE8" stroke-width="3"/>
+    <rect x="156" y="48" width="48" height="48" rx="11" fill="#EC4899" stroke="#FBCFE8" stroke-width="3"/>
+
+    <rect x="48" y="156" width="48" height="48" rx="11" fill="#F59E0B" stroke="#FDE68A" stroke-width="3"/>
+    <rect x="102" y="156" width="48" height="48" rx="11" fill="#F59E0B" stroke="#FDE68A" stroke-width="3"/>
+
+    <rect x="156" y="102" width="48" height="48" rx="11" fill="#10B981" stroke="#A7F3D0" stroke-width="3"/>
+    <rect x="156" y="156" width="48" height="48" rx="11" fill="#10B981" stroke="#A7F3D0" stroke-width="3"/>
+    <!-- Burst Spark -->
+    <circle cx="153" cy="100" r="14" fill="#FFFFFF" fill-opacity="0.9"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-bike" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D946EF"/>
+      <stop offset="55%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-bike)"/>
+  
+    <!-- Neon Horizon Arc -->
+    <circle cx="128" cy="96" r="56" fill="#F472B6" fill-opacity="0.28"/>
+    <path d="M24 202 L128 118 L232 202" stroke="#22D3EE" stroke-width="5" stroke-opacity="0.5"/>
+    <line x1="20" y1="214" x2="236" y2="214" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+    <!-- Rear & Front Wheels -->
+    <g transform="rotate(-12 128 138)">
+      <circle cx="80" cy="176" r="30" fill="#0F172A" stroke="#22D3EE" stroke-width="7"/>
+      <circle cx="80" cy="176" r="12" fill="#E879F9"/>
+      <circle cx="182" cy="166" r="28" fill="#0F172A" stroke="#22D3EE" stroke-width="7"/>
+      <circle cx="182" cy="166" r="11" fill="#E879F9"/>
+      <!-- Superbike Frame -->
+      <path d="M74 166 L108 118 L174 122 L192 152 L144 162 L96 170 Z" fill="#F0ABFC"/>
+      <path d="M98 122 C122 104 164 106 184 126 L160 144 H104 Z" fill="#0F172A"/>
+      <!-- Cyber Rider Helmet & Visor -->
+      <circle cx="132" cy="84" r="21" fill="#FFFFFF"/>
+      <path d="M134 74 C146 74 152 82 150 92 L130 90 Z" fill="#06B6D4"/>
+      <path d="M108 122 C116 98 140 94 148 114 L126 130 Z" fill="#EC4899"/>
+      <!-- Nitro Flame -->
+      <path d="M52 162 L22 172 L48 182 Z" fill="#22D3EE"/>
+    </g>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

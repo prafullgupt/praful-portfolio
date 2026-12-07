@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-chess" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="knight-gold" x1="76" y1="48" x2="184" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-chess)"/>
+  
+    <!-- Subtle Checkered Base -->
+    <rect x="36" y="160" width="46" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.15"/>
+    <rect x="128" y="160" width="46" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.15"/>
+    <rect x="82" y="114" width="46" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+    <rect x="174" y="114" width="46" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+    <!-- Hero Chess Knight -->
+    <path d="M74 206 H182 L176 184 H80 Z" fill="url(#knight-gold)"/>
+    <path d="M88 184 C88 142 114 134 114 114 C96 118 82 126 70 118 C64 112 72 94 86 78 C96 66 108 58 112 46 L126 56 C148 56 172 74 176 110 C180 140 166 168 168 184 Z" fill="url(#knight-gold)"/>
+    <circle cx="104" cy="84" r="6" fill="#0F172A"/>
+    <circle cx="182" cy="64" r="14" fill="#38BDF8" fill-opacity="0.85"/>
+    <path d="M182 54 V74 M172 64 H192" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

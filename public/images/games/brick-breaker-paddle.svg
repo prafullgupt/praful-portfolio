@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-brick" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-brick)"/>
+  
+    <!-- Neon Brick Rows -->
+    <rect x="36" y="46" width="54" height="24" rx="7" fill="#FB7185"/>
+    <rect x="101" y="46" width="54" height="24" rx="7" fill="#FBBF24"/>
+    <rect x="166" y="46" width="54" height="24" rx="7" fill="#34D399"/>
+
+    <rect x="36" y="80" width="54" height="24" rx="7" fill="#38BDF8"/>
+    <rect x="166" y="80" width="54" height="24" rx="7" fill="#C084FC"/>
+    <!-- Energy Trail + Ball -->
+    <line x1="128" y1="124" x2="96" y2="178" stroke="#67E8F9" stroke-width="6" stroke-dasharray="8 8" stroke-linecap="round"/>
+    <circle cx="128" cy="122" r="16" fill="#FFFFFF" stroke="#22D3EE" stroke-width="5"/>
+    <!-- Glass Paddle -->
+    <rect x="52" y="190" width="152" height="24" rx="12" fill="#22D3EE" stroke="#FFFFFF" stroke-width="4"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

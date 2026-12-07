@@ -11,6 +11,7 @@ export interface GameItem {
   controls: string
   badge: string
   iconName: string
+  iconImage: string
   accentGradient: string
   instructions: string[]
   tips: string[]
@@ -30,6 +31,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Arrows / WASD / Touch Steer",
     badge: "3D Racing",
     iconName: "zap",
+    iconImage: "/images/games/turbo-3d-car-racer.svg",
     accentGradient: "from-cyan-600 via-blue-700 to-indigo-700",
     instructions: [
       "Press Start 3D Race and steer left or right using Arrow keys, A/D, or the mobile touch buttons/swipe.",
@@ -59,6 +61,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Arrows / WASD / Touch Lean",
     badge: "3D Superbike",
     iconName: "sparkles",
+    iconImage: "/images/games/moto-3d-bike-rush.svg",
     accentGradient: "from-fuchsia-600 via-purple-700 to-cyan-600",
     instructions: [
       "Tap Start 3D Race and lean left/right smoothly to thread between highway lanes.",
@@ -87,6 +90,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Roll Dice & Tap Token",
     badge: "1v1 & 4P Ludo",
     iconName: "trophy",
+    iconImage: "/images/games/ludo-arena-ai.svg",
     accentGradient: "from-rose-500 via-amber-500 to-emerald-500",
     instructions: [
       "Choose 1v1 Fast Ludo or 4-Player Ludo and tap Roll Dice.",
@@ -115,6 +119,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Piece & Target Square",
     badge: "Smart Chess AI",
     iconName: "sparkles",
+    iconImage: "/images/games/chess-master-ai.svg",
     accentGradient: "from-slate-700 via-indigo-700 to-blue-700",
     instructions: [
       "Select Vs Smart AI (you play White) or 2 Players pass-and-play.",
@@ -143,6 +148,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Select Piece & Tap Grid",
     badge: "10x10 Combo",
     iconName: "layers",
+    iconImage: "/images/games/block-blast-puzzle.svg",
     accentGradient: "from-cyan-500 via-blue-600 to-purple-600",
     instructions: [
       "Choose one of the 3 shapes from the tray below the board.",
@@ -171,6 +177,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Cell & Number Pad",
     badge: "Logic 9x9",
     iconName: "grid",
+    iconImage: "/images/games/sudoku-classic-9x9.svg",
     accentGradient: "from-emerald-600 via-teal-600 to-cyan-600",
     instructions: [
       "Pick Easy, Medium, or Hard difficulty to generate a fresh 9x9 board.",
@@ -199,6 +206,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap or Click Cell",
     badge: "AI & 2P",
     iconName: "grid",
+    iconImage: "/images/games/tic-tac-toe-ai.svg",
     accentGradient: "from-blue-600 via-indigo-600 to-cyan-500",
     instructions: [
       "Choose Smart AI mode (solo) or 2 Players (pass-and-play).",
@@ -232,6 +240,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Cards to Flip",
     badge: "3D Flip",
     iconName: "sparkles",
+    iconImage: "/images/games/memory-card-match.svg",
     accentGradient: "from-purple-600 via-pink-600 to-rose-500",
     instructions: [
       "Tap any face-down tile to reveal its symbol.",
@@ -260,6 +269,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Arrows / WASD / D-Pad",
     badge: "Classic",
     iconName: "zap",
+    iconImage: "/images/games/snake-arcade.svg",
     accentGradient: "from-emerald-500 via-teal-600 to-cyan-600",
     instructions: [
       "Press Start and steer using Arrow keys, WASD, or the mobile D-Pad below the board.",
@@ -288,6 +298,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Arrows / Swipe / Pad",
     badge: "Brainiac",
     iconName: "layers",
+    iconImage: "/images/games/2048-sliding-puzzle.svg",
     accentGradient: "from-amber-500 via-orange-600 to-red-500",
     instructions: [
       "Slide all tiles up, down, left, or right using Arrow keys or direction controls.",
@@ -316,6 +327,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Grid Cells",
     badge: "30s Reflex",
     iconName: "bug",
+    iconImage: "/images/games/whack-a-bug.svg",
     accentGradient: "from-rose-600 via-red-600 to-orange-500",
     instructions: [
       "Hit Start Sprint to begin the 30-second countdown.",
@@ -344,6 +356,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Reveal / Flag Mode",
     badge: "8x8 Grid",
     iconName: "flag",
+    iconImage: "/images/games/minesweeper-classic.svg",
     accentGradient: "from-slate-700 via-blue-700 to-indigo-700",
     instructions: [
       "Tap any tile to begin—your first tile is always safe.",
@@ -372,6 +385,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Glowing Pads",
     badge: "Recall",
     iconName: "cpu",
+    iconImage: "/images/games/simon-says-sequence.svg",
     accentGradient: "from-cyan-500 via-blue-600 to-indigo-600",
     instructions: [
       "Tap Start Round and watch the sequence of highlighted color pads carefully.",
@@ -400,6 +414,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Weapon Card",
     badge: "Quick Duel",
     iconName: "trophy",
+    iconImage: "/images/games/rock-paper-scissors-pro.svg",
     accentGradient: "from-violet-600 via-purple-600 to-pink-600",
     instructions: [
       "Pick Rock, Paper, or Scissors for each duel.",
@@ -428,6 +443,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Type & Submit",
     badge: "Dev Quiz",
     iconName: "code",
+    iconImage: "/images/games/word-scramble-dev.svg",
     accentGradient: "from-indigo-600 via-blue-600 to-sky-500",
     instructions: [
       "Inspect the scrambled letters and category hint shown on screen.",
@@ -456,6 +472,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Target Zone",
     badge: "ms Timer",
     iconName: "gauge",
+    iconImage: "/images/games/reaction-time-tester.svg",
     accentGradient: "from-emerald-600 via-green-600 to-teal-500",
     instructions: [
       "Tap Start Test—the pad turns amber Wait state.",
@@ -484,6 +501,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap 1 of 4 Options",
     badge: "45s Timed",
     iconName: "calculator",
+    iconImage: "/images/games/speed-math-sprint.svg",
     accentGradient: "from-sky-500 via-blue-600 to-indigo-600",
     instructions: [
       "Tap Start Sprint to launch a 45-second round.",
@@ -512,6 +530,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Tap Adjacent Tile",
     badge: "Solvable 4x4",
     iconName: "shuffle",
+    iconImage: "/images/games/sliding-15-puzzle.svg",
     accentGradient: "from-teal-500 via-emerald-600 to-green-600",
     instructions: [
       "Tap any tile touching the empty slot to slide it into place.",
@@ -540,6 +559,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Number Input / Submit",
     badge: "Logic O(log N)",
     iconName: "search",
+    iconImage: "/images/games/number-guess-hi-lo.svg",
     accentGradient: "from-orange-500 via-amber-600 to-yellow-500",
     instructions: [
       "Enter a number between 1 and 100 and submit.",
@@ -568,6 +588,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Keyboard Typing",
     badge: "Live WPM",
     iconName: "keyboard",
+    iconImage: "/images/games/typing-speed-wpm.svg",
     accentGradient: "from-fuchsia-600 via-purple-600 to-indigo-600",
     instructions: [
       "Click inside the typing box and start typing the highlighted text immediately.",
@@ -596,6 +617,7 @@ export const MINI_GAMES: GameItem[] = [
     controls: "Move / Drag Paddle",
     badge: "HTML5 Canvas",
     iconName: "gamepad",
+    iconImage: "/images/games/brick-breaker-paddle.svg",
     accentGradient: "from-cyan-600 via-blue-600 to-purple-600",
     instructions: [
       "Press Launch Ball to start the Canvas game loop.",

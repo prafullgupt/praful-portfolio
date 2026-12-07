@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-wpm" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C026D3"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-wpm)"/>
+  
+    <!-- Terminal Screen + Mechanical Keycaps -->
+    <rect x="34" y="42" width="188" height="88" rx="18" fill="#0F172A" stroke="#E879F9" stroke-width="4"/>
+    <text x="64" y="98" font-family="monospace" font-size="40" font-weight="900" fill="#34D399">&gt;_</text>
+    <rect x="132" y="66" width="14" height="38" rx="4" fill="#FDE047"/>
+    <!-- Keycaps Row -->
+    <rect x="36" y="146" width="54" height="58" rx="12" fill="#FFFFFF"/>
+    <rect x="101" y="146" width="54" height="58" rx="12" fill="#FFFFFF"/>
+    <rect x="166" y="146" width="54" height="58" rx="12" fill="#FFFFFF"/>
+    <text x="63" y="187" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" fill="#0F172A" text-anchor="middle">W</text>
+    <text x="128" y="187" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" fill="#7C3AED" text-anchor="middle">P</text>
+    <text x="193" y="187" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" fill="#0F172A" text-anchor="middle">M</text>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-bug" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-bug)"/>
+  
+    <!-- Arcade Burrow -->
+    <ellipse cx="128" cy="196" rx="78" ry="22" fill="#0F172A" fill-opacity="0.78"/>
+    <!-- Cyber Bug Popping Up -->
+    <path d="M84 188 V140 C84 106 104 86 128 86 C152 86 172 106 172 140 V188 Z" fill="#10B981"/>
+    <circle cx="128" cy="112" r="28" fill="#059669"/>
+    <circle cx="114" cy="108" r="9" fill="#FFFFFF"/>
+    <circle cx="142" cy="108" r="9" fill="#FFFFFF"/>
+    <circle cx="115" cy="108" r="4" fill="#0F172A"/>
+    <circle cx="141" cy="108" r="4" fill="#0F172A"/>
+    <line x1="114" y1="86" x2="98" y2="62" stroke="#A7F3D0" stroke-width="6" stroke-linecap="round"/>
+    <line x1="142" y1="86" x2="158" y2="62" stroke="#A7F3D0" stroke-width="6" stroke-linecap="round"/>
+    <!-- Mallet Hit Starburst -->
+    <g transform="rotate(24 184 74)">
+      <rect x="150" y="42" width="56" height="32" rx="10" fill="#FDE047"/>
+      <rect x="172" y="72" width="12" height="52" rx="6" fill="#FEF3C7"/>
+    </g>
+    <polygon points="136,46 144,60 160,56 150,70 162,82 144,78 134,92 132,74 116,70 132,60" fill="#FDE047"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Flame, Gamepad2, Search, Sparkles, Trophy, X } from "lucide-react"
 import type { GameItem } from "@/lib/games-data"
+import GameLogo from "./GameLogo"
 
 interface GamesListClientProps {
   games: GameItem[]
@@ -52,21 +53,24 @@ export default function GamesListClient({ games, categories }: GamesListClientPr
       {/* Daily Challenge + Local Arcade Stats Banner */}
       {dailyChallengeGame && (
         <div className="rounded-3xl p-5 sm:p-6 bg-slate-900 bg-gradient-to-r from-indigo-950 via-slate-900 to-purple-950 border border-indigo-500/35 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                <Trophy size={12} /> Daily Challenge Pick
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-400/30">
-                <Flame size={12} /> Your Arcade XP: {totalXp}
-              </span>
+          <div className="flex items-start sm:items-center gap-4">
+            <GameLogo game={dailyChallengeGame} size="lg" />
+            <div className="space-y-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                  <Trophy size={12} /> Daily Challenge Pick
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-400/30">
+                  <Flame size={12} /> Your Arcade XP: {totalXp}
+                </span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                Today&apos;s Spotlight: {dailyChallengeGame.name}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300">
+                {dailyChallengeGame.tagline}
+              </p>
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-white">
-              Today&apos;s Spotlight: {dailyChallengeGame.name}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
-              {dailyChallengeGame.tagline}
-            </p>
           </div>
           <Link
             href={`/games/${dailyChallengeGame.slug}`}
@@ -162,9 +166,21 @@ export default function GamesListClient({ games, categories }: GamesListClientPr
                         {personalBest > 0 ? `Best: ${personalBest}` : game.badge}
                       </span>
                     </div>
-                    <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
-                      {game.name}
-                    </h2>
+                    <div className="flex items-start gap-3.5">
+                      <GameLogo
+                        game={game}
+                        size="md"
+                        className="group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <h2 className="text-base sm:text-lg font-extrabold leading-snug line-clamp-2">
+                          {game.name}
+                        </h2>
+                        <p className="text-[11px] text-white/80 font-medium mt-1 truncate">
+                          {game.difficulty} • {game.shortName}
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
                   <div className="p-5 sm:p-6">

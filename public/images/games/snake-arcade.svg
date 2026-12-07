@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-snake" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-snake)"/>
+  
+    <!-- Winding Neon Snake -->
+    <path d="M52 184 H116 C132 184 140 176 140 160 V106 C140 90 148 82 164 82 H186" stroke="#4ADE80" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 184 H116 C132 184 140 176 140 160 V106 C140 90 148 82 164 82 H186" stroke="#22C55E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 14"/>
+    <!-- Snake Head & Eyes -->
+    <circle cx="190" cy="82" r="20" fill="#4ADE80"/>
+    <circle cx="194" cy="74" r="4.5" fill="#0F172A"/>
+    <circle cx="194" cy="90" r="4.5" fill="#0F172A"/>
+    <!-- Red Energy Apple -->
+    <circle cx="196" cy="176" r="24" fill="#EF4444"/>
+    <ellipse cx="188" cy="168" rx="7" ry="4" fill="#FCA5A5" transform="rotate(-30 188 168)"/>
+    <path d="M196 152 C198 140 208 136 212 140 C208 146 202 150 196 152 Z" fill="#4ADE80"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

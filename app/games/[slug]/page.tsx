@@ -12,6 +12,7 @@ import {
 import { MINI_GAMES, getGameBySlug } from "@/lib/games-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 import GameArena from "@/app/components/games/GameArena"
+import GameLogo from "@/app/components/games/GameLogo"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
@@ -65,6 +66,7 @@ export default async function GameDetailPage({
         "@type": "VideoGame",
         name: game.name,
         url: `${siteUrl}/games/${game.slug}`,
+        image: `${siteUrl}${game.iconImage}`,
         genre: game.category,
         playMode: "SinglePlayer",
         gamePlatform: "Web Browser",
@@ -135,9 +137,18 @@ export default async function GameDetailPage({
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
-            {game.name}
-          </h1>
+          <div className="flex items-start gap-4 mb-3">
+            <GameLogo
+              game={game}
+              size="lg"
+              className="ring-slate-200 dark:ring-slate-700"
+            />
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {game.name}
+              </h1>
+            </div>
+          </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {game.description}
           </p>
@@ -242,16 +253,23 @@ export default async function GameDetailPage({
                 href={`/games/${rel.slug}`}
                 className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-5 hover:border-blue-500/50 transition-colors flex flex-col justify-between"
               >
-                <div>
-                  <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400">
-                    {rel.category}
-                  </span>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 mb-1.5">
-                    {rel.shortName}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
-                    {rel.tagline}
-                  </p>
+                <div className="flex items-start gap-3">
+                  <GameLogo
+                    game={rel}
+                    size="sm"
+                    className="ring-slate-200 dark:ring-slate-700"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400">
+                      {rel.category}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 mb-1 truncate">
+                      {rel.shortName}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                      {rel.tagline}
+                    </p>
+                  </div>
                 </div>
                 <span className="mt-3 text-xs font-bold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1">
                   Play now <ArrowRight size={12} />

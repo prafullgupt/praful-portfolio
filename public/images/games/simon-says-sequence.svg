@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-simon" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-simon)"/>
+  
+    <circle cx="128" cy="128" r="94" fill="#020617"/>
+    <!-- 4 Quadrants -->
+    <path d="M122 44 A84 84 0 0 0 44 122 H122 Z" fill="#10B981"/>
+    <path d="M134 44 A84 84 0 0 1 212 122 H134 Z" fill="#EF4444"/>
+    <path d="M44 134 A84 84 0 0 0 122 212 V134 Z" fill="#F59E0B"/>
+    <path d="M212 134 A84 84 0 0 1 134 212 V134 Z" fill="#06B6D4"/>
+    <!-- Center Core -->
+    <circle cx="128" cy="128" r="34" fill="#0F172A" stroke="#E2E8F0" stroke-width="5"/>
+    <circle cx="128" cy="128" r="14" fill="#38BDF8"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

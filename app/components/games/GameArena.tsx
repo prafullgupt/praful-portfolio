@@ -6,6 +6,7 @@ import { ArrowRight, Flame, Gamepad2, Play, Sparkles, Trophy, Volume2, VolumeX, 
 import { getGameBySlug } from "@/lib/games-data"
 import GoogleAd, { type AdSlotStatus } from "@/app/components/GoogleAd"
 import ShareButtons from "@/app/components/ShareButtons"
+import GameLogo from "./GameLogo"
 import { isGameSoundEnabled, setGameSoundEnabled } from "./gameSfx"
 import {
   TicTacToeGame,
@@ -147,9 +148,14 @@ export default function GameArena({ slug }: { slug: string }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Interactive Browser Arcade
-        </span>
+        <div className="flex items-center gap-2 min-w-0">
+          {gameMeta && (
+            <GameLogo game={gameMeta} size="xs" className="w-6 h-6 rounded-md shadow-none" />
+          )}
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+            {gameTitle} • Arcade
+          </span>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           {lastScore > 0 && (
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold">
@@ -189,10 +195,14 @@ export default function GameArena({ slug }: { slug: string }) {
       {!adDone ? (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/80 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white flex items-center justify-center shadow">
-                <Gamepad2 size={18} />
-              </div>
+            <div className="flex items-center gap-3">
+              {gameMeta ? (
+                <GameLogo game={gameMeta} size="sm" />
+              ) : (
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white flex items-center justify-center shadow">
+                  <Gamepad2 size={18} />
+                </div>
+              )}
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-cyan-400">
                   Loading {gameTitle}

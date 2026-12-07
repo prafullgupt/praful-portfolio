@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-ludo" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-ludo)"/>
+  
+    <!-- Ludo 4 Quadrant Board Card -->
+    <rect x="30" y="30" width="196" height="196" rx="34" fill="#FFFFFF"/>
+    <rect x="40" y="40" width="84" height="84" rx="18" fill="#EF4444"/>
+    <rect x="132" y="40" width="84" height="84" rx="18" fill="#22C55E"/>
+    <rect x="40" y="132" width="84" height="84" rx="18" fill="#3B82F6"/>
+    <rect x="132" y="132" width="84" height="84" rx="18" fill="#F59E0B"/>
+    <!-- Quadrant Token Dots -->
+    <circle cx="66" cy="66" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="98" cy="98" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="158" cy="66" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="190" cy="98" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="66" cy="190" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="190" cy="190" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <!-- Center Home Crown + 3D Dice showing 6 -->
+    <rect x="86" y="86" width="84" height="84" rx="20" fill="#0F172A" fill-opacity="0.16" transform="translate(4 6)"/>
+    <rect x="86" y="86" width="84" height="84" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+    <circle cx="108" cy="108" r="8" fill="#DC2626"/>
+    <circle cx="148" cy="108" r="8" fill="#DC2626"/>
+    <circle cx="108" cy="128" r="8" fill="#DC2626"/>
+    <circle cx="148" cy="128" r="8" fill="#DC2626"/>
+    <circle cx="108" cy="148" r="8" fill="#DC2626"/>
+    <circle cx="148" cy="148" r="8" fill="#DC2626"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

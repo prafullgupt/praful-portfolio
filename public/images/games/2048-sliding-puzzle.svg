@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-2048" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-2048)"/>
+  
+    <rect x="34" y="34" width="188" height="188" rx="28" fill="#1E293B" fill-opacity="0.45"/>
+    <!-- Small 512 & 1024 Tiles -->
+    <rect x="46" y="46" width="76" height="68" rx="14" fill="#FDE68A"/>
+    <text x="84" y="90" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" fill="#78350F" text-anchor="middle">512</text>
+    <rect x="134" y="46" width="76" height="68" rx="14" fill="#FB923C"/>
+    <text x="172" y="90" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="900" fill="#FFFFFF" text-anchor="middle">1024</text>
+    <!-- Hero 2048 Tile -->
+    <rect x="46" y="126" width="164" height="82" rx="16" fill="#F59E0B" stroke="#FEF08A" stroke-width="4"/>
+    <text x="128" y="181" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" fill="#FFFFFF" text-anchor="middle">2048</text>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-math" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+    
+    <linearGradient id="gloss" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg-math)"/>
+  
+    <rect x="38" y="38" width="84" height="84" rx="20" fill="#FFFFFF"/>
+    <rect x="134" y="38" width="84" height="84" rx="20" fill="#FDE047"/>
+    <rect x="38" y="134" width="84" height="84" rx="20" fill="#FB7185"/>
+    <rect x="134" y="134" width="84" height="84" rx="20" fill="#34D399"/>
+    <path d="M80 62 V98 M62 80 H98" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M158 80 H194" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M64 160 L96 192 M96 160 L64 192" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <path d="M158 168 H194 M158 186 H194" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
+    
+  <rect width="256" height="256" rx="56" fill="url(#gloss)"/>
+</svg>
