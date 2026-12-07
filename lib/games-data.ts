@@ -19,6 +19,175 @@ export interface GameItem {
 
 export const MINI_GAMES: GameItem[] = [
   {
+    slug: "turbo-3d-car-racer",
+    name: "Turbo 3D Highway Car Racer",
+    shortName: "3D Car Racer",
+    category: "Arcade",
+    tagline: "Race a 3D sports car down a neon highway, weave past traffic, trigger Nitro boost, and stack near-miss combos.",
+    description:
+      "60fps pseudo-3D perspective highway car racing game built on HTML5 Canvas with dynamic curved roads, oncoming traffic, Nitro boost pickups, near-miss +30 bonuses, and responsive desktop/touch steering.",
+    difficulty: "Medium",
+    controls: "Arrows / WASD / Touch Steer",
+    badge: "3D Racing",
+    iconName: "zap",
+    accentGradient: "from-cyan-600 via-blue-700 to-indigo-700",
+    instructions: [
+      "Press Start 3D Race and steer left or right using Arrow keys, A/D, or the mobile touch buttons/swipe.",
+      "Hold Space / Up Arrow / NITRO button to fire twin turbo thrusters and boost speed up to 295 km/h.",
+      "Collect ⚡ Nitro & ★ Star pickups and pass close to traffic cars for +30 Near Miss bonuses while keeping your 3 ♥ shields intact.",
+    ],
+    tips: [
+      "Anticipate upcoming curves by watching where the distant skyline horizon shifts.",
+      "Save Nitro bursts for straightaways with clear middle-lane sightlines.",
+    ],
+    faqs: [
+      {
+        q: "Does 3D Car Racer work on mobile phones?",
+        a: "Yes. Use the dedicated Steer Left, NITRO, and Steer Right thumb buttons below the road or drag directly across the highway canvas.",
+      },
+    ],
+  },
+  {
+    slug: "moto-3d-bike-rush",
+    name: "Moto 3D Neon Bike Rush",
+    shortName: "3D Bike Rush",
+    category: "Arcade",
+    tagline: "Lean a cyber superbike through high-speed 3D highway traffic at 320 km/h with Nitro exhaust trails.",
+    description:
+      "Fast-paced 3D perspective motorcycle racing game featuring dynamic rider lean physics, cyber-night highway curves, tight lane-splitting near misses, Nitro pickups, and 3-shield survival mode.",
+    difficulty: "Hard",
+    controls: "Arrows / WASD / Touch Lean",
+    badge: "3D Superbike",
+    iconName: "sparkles",
+    accentGradient: "from-fuchsia-600 via-purple-700 to-cyan-600",
+    instructions: [
+      "Tap Start 3D Race and lean left/right smoothly to thread between highway lanes.",
+      "Use NITRO / Spacebar for blazing 320 km/h acceleration and 1.8x score velocity.",
+      "Grab glowing ★ Stars (+60) and ⚡ Nitro Orbs (+35% boost) while protecting your 3 shields.",
+    ],
+    tips: [
+      "Bikes have a sleeker hitbox than cars—use quick center-to-shoulder weaves to farm near-miss combos safely.",
+    ],
+    faqs: [
+      {
+        q: "How do I recharge Nitro mid-race?",
+        a: "Nitro slowly regenerates automatically when off-boost, and cyan ⚡ Nitro pickups instantly restore +35%.",
+      },
+    ],
+  },
+  {
+    slug: "ludo-arena-ai",
+    name: "Classic Ludo Arena (1v1 & 4-Player AI)",
+    shortName: "Ludo Arena",
+    category: "Strategy & Math",
+    tagline: "Roll the dice, unlock tokens on 6, capture rival pieces on unsafe tiles, and race all 4 tokens home!",
+    description:
+      "Full 15x15 classic Ludo board featuring both 1v1 Fast Duel and 4-Player AI Bot matches, safe ★ star squares, opponent capture bonus rolls, and automatic turn handling.",
+    difficulty: "Adaptive",
+    controls: "Roll Dice & Tap Token",
+    badge: "1v1 & 4P Ludo",
+    iconName: "trophy",
+    accentGradient: "from-rose-500 via-amber-500 to-emerald-500",
+    instructions: [
+      "Choose 1v1 Fast Ludo or 4-Player Ludo and tap Roll Dice.",
+      "Roll a 6 to unlock a Red token from Home Yard onto the starting star square.",
+      "Land on rival tokens (outside ★ safe stars) to send them back to yard and earn a bonus roll!",
+    ],
+    tips: [
+      "Park tokens on ★ safe stars whenever an opponent token is chasing closely behind.",
+    ],
+    faqs: [
+      {
+        q: "Do I get an extra roll on a 6 or capture?",
+        a: "Yes—rolling a 6, capturing an opponent piece, or reaching the center Home triangle awards a bonus roll.",
+      },
+    ],
+  },
+  {
+    slug: "chess-master-ai",
+    name: "Grandmaster Chess (Vs Smart AI & 2P)",
+    shortName: "Chess Master",
+    category: "Strategy & Math",
+    tagline: "Play full legal Chess against a tactical AI opponent or a friend—with castling, checkmate, and promotion.",
+    description:
+      "Complete 8x8 browser Chess engine enforcing legal check guards, kingside/queenside castling, pawn promotion, checkmate & stalemate detection, and 2-ply tactical AI search.",
+    difficulty: "Hard",
+    controls: "Tap Piece & Target Square",
+    badge: "Smart Chess AI",
+    iconName: "sparkles",
+    accentGradient: "from-slate-700 via-indigo-700 to-blue-700",
+    instructions: [
+      "Select Vs Smart AI (you play White) or 2 Players pass-and-play.",
+      "Tap any piece to view legal destination dots and capture highlights.",
+      "Protect your King—illegal moves that expose your King to check are automatically prevented.",
+    ],
+    tips: [
+      "Control the central squares (e4, d4, e5, d5) and castle early to safeguard your King.",
+    ],
+    faqs: [
+      {
+        q: "Does Chess Master support castling and pawn promotion?",
+        a: "Yes, both kingside and queenside castling (when path and king are unattacked) plus automatic Queen promotion are supported.",
+      },
+    ],
+  },
+  {
+    slug: "block-blast-puzzle",
+    name: "Block Blast 10x10 Grid Puzzle",
+    shortName: "Block Puzzle",
+    category: "Puzzle",
+    tagline: "Fit polyomino blocks onto the 10x10 board and clear full rows & columns for massive combo scores.",
+    description:
+      "Addictive 10x10 spatial block-fitting puzzle with live valid/invalid placement preview, multi-line simultaneous clear combos, and rotating 3-piece trays.",
+    difficulty: "Medium",
+    controls: "Select Piece & Tap Grid",
+    badge: "10x10 Combo",
+    iconName: "layers",
+    accentGradient: "from-cyan-500 via-blue-600 to-purple-600",
+    instructions: [
+      "Choose one of the 3 shapes from the tray below the board.",
+      "Tap (or hover to preview) any open spot on the 10x10 grid to drop the piece.",
+      "Fill entire horizontal rows or vertical columns of 10 cells to clear them for combo points.",
+    ],
+    tips: [
+      "Keep a 3x3 open corner ready in case the giant 3x3 square block spawns in the next tray.",
+    ],
+    faqs: [
+      {
+        q: "When does the puzzle end?",
+        a: "The run finishes when none of the remaining pieces in your 3-piece tray can fit on the board.",
+      },
+    ],
+  },
+  {
+    slug: "sudoku-classic-9x9",
+    name: "Classic 9x9 Sudoku (Easy / Medium / Hard)",
+    shortName: "Sudoku 9x9",
+    category: "Puzzle",
+    tagline: "Solve freshly generated 9x9 Sudoku boards with conflict alerts, pencil notes, hints, and speed timer.",
+    description:
+      "Mathematically guaranteed valid 9x9 Sudoku generator across three difficulty levels with peer/matching-digit highlights, pencil note mode, error conflict highlights, and instant hints.",
+    difficulty: "Adaptive",
+    controls: "Tap Cell & Number Pad",
+    badge: "Logic 9x9",
+    iconName: "grid",
+    accentGradient: "from-emerald-600 via-teal-600 to-cyan-600",
+    instructions: [
+      "Pick Easy, Medium, or Hard difficulty to generate a fresh 9x9 board.",
+      "Tap an empty square and choose digits 1–9 so every row, column, and 3x3 box contains 1–9 once.",
+      "Toggle Notes ON to jot down candidate digits before locking in your answer.",
+    ],
+    tips: [
+      "Scan 3x3 boxes where a single digit appears in two neighboring bands to pinpoint the third placement fast.",
+    ],
+    faqs: [
+      {
+        q: "Are all Sudoku puzzles solvable?",
+        a: "Yes—every board is derived from a verified complete 9x9 grid using valid row/column/digit permutations.",
+      },
+    ],
+  },
+  {
     slug: "tic-tac-toe-ai",
     name: "Tic-Tac-Toe vs Smart AI",
     shortName: "Tic-Tac-Toe",

@@ -6,17 +6,17 @@ import GamesListClient from "@/app/components/games/GamesListClient"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "15 Free Interactive Browser Mini-Games & Brain Arcade",
+  title: `${MINI_GAMES.length} Free Browser Games — 3D Racing, Ludo, Chess, Sudoku & Puzzles`,
   description:
-    "Play 15 free interactive browser games built by Praful Gupta: Tic-Tac-Toe AI, 2048 Merge, Neon Snake, Minesweeper, Whack-a-Bug, Cyber Brick Breaker, Simon Memory, Speed Math, Typing WPM, and more.",
+    `Play ${MINI_GAMES.length} free interactive browser games built by Praful Gupta: Turbo 3D Car Racer, Moto 3D Bike Rush, Classic Ludo, Chess AI, Sudoku 9x9, Block Blast Puzzle, 2048, Neon Snake, Typing WPM, and more.`,
   path: "/games",
   keywords: [
-    "free online browser games",
-    "play 2048 online",
-    "snake arcade game",
-    "tic tac toe minimax ai",
-    "developer typing speed test",
-    "minesweeper online",
+    "play Ludo online free",
+    "play Chess against AI online",
+    "free 9x9 Sudoku online",
+    "10x10 block puzzle game",
+    "free online 3D car racing game",
+    "free 3D bike racing browser game",
   ],
 })
 
@@ -26,10 +26,10 @@ export default function GamesIndexPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Interactive Browser Mini-Games Arcade (15 Games)",
+    name: `Interactive Browser Mini-Games Arcade (${MINI_GAMES.length} Games)`,
     url: `${siteUrl}/games`,
     description:
-      "15 free zero-install arcade, brain, puzzle, and strategy browser games running directly on mobile and desktop.",
+      `${MINI_GAMES.length} free zero-install 3D racing, arcade, brain, puzzle, and strategy browser games running directly on mobile and desktop.`,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: MINI_GAMES.map((game, index) => ({
@@ -71,6 +71,9 @@ export default function GamesIndexPage() {
             <span>Instant Browser Play • No Downloads • Local High-Score Saving</span>
           </div>
         </div>
+
+        {/* Top Inline AdSense Banner Above Arcade Grid */}
+        <SponsoredAdSection variant="inline" className="mb-8" />
 
         <GamesListClient games={MINI_GAMES} categories={categories} />
 

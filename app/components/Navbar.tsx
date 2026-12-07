@@ -3,36 +3,45 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import {
   BookOpen,
+  Briefcase,
   Compass,
+  FolderDown,
+  Gamepad2,
   Github,
   Home,
   Layers,
   Linkedin,
   Mail,
+  Menu,
   Moon,
   Sun,
   User,
   Wrench,
+  X,
   type LucideIcon,
 } from "lucide-react"
-import { personalInfo, navLinks } from "@/lib/data"
+import { personalInfo, navLinks, mobileDockLinks, mobileTopLinks } from "@/lib/data"
 import { useTheme } from "@/app/context/ThemeContext"
 
 const MOBILE_NAV_ICONS: Record<string, LucideIcon> = {
   "/": Home,
   "/about": User,
   "/projects": Layers,
-  "/blog": BookOpen,
   "/tools": Wrench,
+  "/games": Gamepad2,
+  "/blog": BookOpen,
+  "/resources": FolderDown,
+  "/services": Briefcase,
   "/contact": Mail,
 }
 
 export default function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { darkMode, toggleDarkMode } = useTheme()
 
   const isLightMode = !darkMode
@@ -44,6 +53,10 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [pathname])
 
   const isRouteActive = (href: string) => {
     if (href === "/") return normalizedPath === "/"
@@ -66,7 +79,7 @@ export default function Navbar() {
         <nav aria-label="Primary Navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-[72px]">
             {/* Left: Photo + Name (plus desktop social icons) */}
-            <div className="flex items-center gap-4 sm:gap-5">
+            <div className="flex items-center gap-3 sm:gap-4">
               <Link
                 href="/"
                 className="flex items-center gap-2.5 text-lg sm:text-xl font-bold active:scale-95 transition-transform"
@@ -91,13 +104,13 @@ export default function Navbar() {
                     isLightMode
                       ? "from-blue-600 via-indigo-600 to-purple-600"
                       : "from-blue-400 via-purple-400 to-pink-400"
-                  } bg-clip-text text-transparent transition-all duration-300 tracking-tight`}
+                  } bg-clip-text text-transparent transition-all duration-300 tracking-tight whitespace-nowrap`}
                 >
                   {personalInfo.name}
                 </span>
               </Link>
 
-              <div className="hidden lg:flex items-center gap-1">
+              <div className="hidden xl:flex items-center gap-1">
                 <SocialIcon
                   href={personalInfo.github}
                   icon={<Github size={18} />}
@@ -114,9 +127,9 @@ export default function Navbar() {
             </div>
 
             {/* Right (Desktop): Pill Navigation Menu + Theme Toggle */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2.5">
               <div
-                className={`flex items-center backdrop-blur-md border rounded-full px-2 py-1.5 transition-all duration-300 ${
+                className={`flex items-center backdrop-blur-md border rounded-full px-1.5 py-1 transition-all duration-300 ${
                   isLightMode
                     ? "bg-slate-100/90 border-slate-200/80"
                     : "bg-white/5 border-white/10"
@@ -128,7 +141,7 @@ export default function Navbar() {
                     <Link
                       key={link.name}
                       href={link.href}
-                      className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 ${
+                      className={`relative px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-colors duration-200 whitespace-nowrap ${
                         isActive
                           ? isLightMode
                             ? "text-slate-900 font-semibold"
@@ -162,8 +175,20 @@ export default function Navbar() {
               />
             </div>
 
-            {/* Right (Phone View Only): Native App Dark/Light Mode Icon Button */}
-            <div className="flex items-center lg:hidden">
+            {/* Right (Phone View Only): Quick Hub Menu + Theme Toggle */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
+                  isLightMode
+                    ? "bg-slate-100/90 border-slate-200/90 text-slate-700"
+                    : "bg-white/10 border-white/15 text-slate-200"
+                }`}
+                aria-label={mobileMenuOpen ? "Close quick navigation menu" : "Open quick navigation menu"}
+              >
+                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
               <ThemeToggleButton
                 darkMode={darkMode}
                 toggleDarkMode={toggleDarkMode}
@@ -173,6 +198,46 @@ export default function Navbar() {
             </div>
           </div>
         </nav>
+
+        {/* Mobile Quick Menu Drawer (Resources & Services only; remaining tabs are in the bottom dock) */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className={`lg:hidden border-t px-4 py-3 ${
+                isLightMode
+                  ? "bg-white/95 border-slate-200 text-slate-800"
+                  : "bg-slate-950/95 border-slate-800 text-slate-100"
+              }`}
+            >
+              <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+                {mobileTopLinks.map((link) => {
+                  const Icon = MOBILE_NAV_ICONS[link.href] || Compass
+                  const active = isRouteActive(link.href)
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
+                        active
+                          ? "bg-blue-600 text-white border-blue-500"
+                          : isLightMode
+                            ? "bg-slate-50 border-slate-200 text-slate-700"
+                            : "bg-slate-900 border-slate-800 text-slate-200"
+                      }`}
+                    >
+                      <Icon size={14} />
+                      <span className="truncate">{link.name}</span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Native App Floating Bottom Tab Dock (Phone View Only) */}
@@ -187,7 +252,7 @@ export default function Navbar() {
               : "bg-slate-950/92 border-white/15 shadow-[0_12px_40px_-5px_rgba(0,0,0,0.75),0_0_20px_rgba(56,189,248,0.12)]"
           }`}
         >
-          {navLinks.map((link) => {
+          {mobileDockLinks.map((link) => {
             const Icon = MOBILE_NAV_ICONS[link.href] || Compass
             const isActive = isRouteActive(link.href)
             return (

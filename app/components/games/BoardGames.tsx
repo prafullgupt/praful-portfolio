@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState, useEffect, useCallback, useRef } from "react"
-import { RotateCcw, Flag, Trophy, Cpu, Users } from "lucide-react"
+import { RotateCcw, Flag, Trophy, Cpu, Users, Undo2 } from "lucide-react"
+import { playGameSfx } from "./gameSfx"
 
 export interface InteractiveGameProps {
   onScore?: (score: number) => void
@@ -51,38 +52,53 @@ function minimaxTtt(board: (string | null)[], isMax: boolean): number {
 export function TicTacToeGame({ onScore }: InteractiveGameProps) {
   const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null))
   const [xTurn, setXTurn] = useState(true)
-  const [vsAi, setVsAi] = useState(true)
+  const [mode, setMode] = useState<"hard" | "casual" | "2p">("hard")
   const [wins, setWins] = useState(0)
+  const [draws, setDraws] = useState(0)
 
   const winInfo = findTttWinner(board)
   const isDraw = !winInfo && board.every(Boolean)
+  const vsAi = mode !== "2p"
 
   useEffect(() => {
     if (vsAi && !xTurn && !winInfo && !isDraw) {
       const timer = setTimeout(() => {
-        let bestMove = -1
-        let bestVal = -Infinity
         const next = [...board]
-        for (let i = 0; i < 9; i++) {
-          if (!next[i]) {
+        const emptyIndices = next.map((v, idx) => (!v ? idx : -1)).filter((i) => i !== -1)
+        let chosen = -1
+
+        if (mode === "casual" && Math.random() < 0.45 && emptyIndices.length > 0) {
+          chosen = emptyIndices[Math.floor(Math.random() * emptyIndices.length)]
+        } else {
+          let bestVal = -Infinity
+          for (const i of emptyIndices) {
             next[i] = "O"
             const val = minimaxTtt(next, false)
             next[i] = null
             if (val > bestVal) {
               bestVal = val
-              bestMove = i
+              chosen = i
             }
           }
         }
-        if (bestMove !== -1) {
-          next[bestMove] = "O"
+
+        if (chosen !== -1) {
+          next[chosen] = "O"
           setBoard(next)
           setXTurn(true)
+          const aiWin = findTttWinner(next)
+          if (aiWin) playGameSfx("fail")
+          else if (next.every(Boolean)) {
+            setDraws((d) => d + 1)
+            playGameSfx("click")
+          } else {
+            playGameSfx("click")
+          }
         }
       }, 280)
       return () => clearTimeout(timer)
     }
-  }, [board, xTurn, vsAi, winInfo, isDraw])
+  }, [board, xTurn, vsAi, mode, winInfo, isDraw])
 
   const handleClick = (idx: number) => {
     if (board[idx] || winInfo || isDraw) return
@@ -95,11 +111,20 @@ export function TicTacToeGame({ onScore }: InteractiveGameProps) {
       const nextWins = wins + 1
       setWins(nextWins)
       onScore?.(nextWins * 100)
+      playGameSfx("win")
+    } else if (result?.winner === "O") {
+      playGameSfx("win")
+    } else if (next.every(Boolean)) {
+      setDraws((d) => d + 1)
+      playGameSfx("click")
+    } else {
+      playGameSfx("click")
     }
     setXTurn(!xTurn)
   }
 
-  const reset = () => {
+  const reset = (nextMode: "hard" | "casual" | "2p" = mode) => {
+    setMode(nextMode)
     setBoard(Array(9).fill(null))
     setXTurn(true)
   }
@@ -109,26 +134,31 @@ export function TicTacToeGame({ onScore }: InteractiveGameProps) {
       <div className="flex flex-wrap items-center justify-center gap-2">
         <button
           type="button"
-          onClick={() => {
-            setVsAi(true)
-            reset()
-          }}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-            vsAi
+          onClick={() => reset("casual")}
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === "casual"
               ? "bg-blue-600 text-white shadow-md shadow-blue-500/25"
               : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
           }`}
         >
-          <Cpu size={14} /> Smart AI
+          <Cpu size={14} /> Casual AI
         </button>
         <button
           type="button"
-          onClick={() => {
-            setVsAi(false)
-            reset()
-          }}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-            !vsAi
+          onClick={() => reset("hard")}
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === "hard"
+              ? "bg-blue-600 text-white shadow-md shadow-blue-500/25"
+              : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }`}
+        >
+          <Cpu size={14} /> Unbeatable AI
+        </button>
+        <button
+          type="button"
+          onClick={() => reset("2p")}
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+            mode === "2p"
               ? "bg-blue-600 text-white shadow-md shadow-blue-500/25"
               : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
           }`}
@@ -136,7 +166,7 @@ export function TicTacToeGame({ onScore }: InteractiveGameProps) {
           <Users size={14} /> 2 Players
         </button>
         <span className="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-          Session Wins: {wins}
+          Wins: {wins} • Draws: {draws}
         </span>
       </div>
 
@@ -176,7 +206,7 @@ export function TicTacToeGame({ onScore }: InteractiveGameProps) {
         </p>
         <button
           type="button"
-          onClick={reset}
+          onClick={() => reset(mode)}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-xs font-bold hover:opacity-90"
         >
           <RotateCcw size={13} /> New Round
@@ -204,6 +234,8 @@ export function MemoryMatchGame({ onScore }: InteractiveGameProps) {
   const [flipped, setFlipped] = useState<number[]>([])
   const [matched, setMatched] = useState<number[]>([])
   const [moves, setMoves] = useState(0)
+  const [elapsed, setElapsed] = useState(0)
+  const [started, setStarted] = useState(false)
   const [locked, setLocked] = useState(false)
 
   useEffect(() => {
@@ -212,8 +244,16 @@ export function MemoryMatchGame({ onScore }: InteractiveGameProps) {
 
   const isWon = matched.length === 16
 
+  useEffect(() => {
+    if (!started || isWon) return
+    const timer = setInterval(() => setElapsed((t) => t + 1), 1000)
+    return () => clearInterval(timer)
+  }, [started, isWon])
+
   const flipCard = (idx: number) => {
     if (locked || flipped.includes(idx) || matched.includes(idx)) return
+    if (!started) setStarted(true)
+    playGameSfx("click")
     const nextFlipped = [...flipped, idx]
     setFlipped(nextFlipped)
 
@@ -228,13 +268,16 @@ export function MemoryMatchGame({ onScore }: InteractiveGameProps) {
         setFlipped([])
         setLocked(false)
         if (nextMatched.length === 16) {
-          onScore?.(Math.max(100, 1200 - nextMoves * 45))
+          playGameSfx("win")
+          onScore?.(Math.max(150, 1400 - nextMoves * 40 - elapsed * 3))
+        } else {
+          playGameSfx("score")
         }
       } else {
         setTimeout(() => {
           setFlipped([])
           setLocked(false)
-        }, 650)
+        }, 620)
       }
     }
   }
@@ -244,14 +287,19 @@ export function MemoryMatchGame({ onScore }: InteractiveGameProps) {
     setFlipped([])
     setMatched([])
     setMoves(0)
+    setElapsed(0)
+    setStarted(false)
     setLocked(false)
   }
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold">
         <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
           Moves: {moves}
+        </span>
+        <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono">
+          {elapsed}s
         </span>
         <span className="px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
           Pairs: {matched.length / 2} / 8
@@ -342,6 +390,17 @@ function buildMineGrid(safeIndex: number): MineCell[] {
   return cells
 }
 
+const MINE_NUMBER_COLORS: Record<number, string> = {
+  1: "text-blue-600 dark:text-blue-400",
+  2: "text-emerald-600 dark:text-emerald-400",
+  3: "text-rose-600 dark:text-rose-400",
+  4: "text-indigo-700 dark:text-indigo-400",
+  5: "text-amber-600 dark:text-amber-400",
+  6: "text-cyan-600 dark:text-cyan-400",
+  7: "text-purple-600 dark:text-purple-400",
+  8: "text-slate-900 dark:text-slate-200",
+}
+
 export function MinesweeperGame({ onScore }: InteractiveGameProps) {
   const [grid, setGrid] = useState<MineCell[]>(() =>
     Array.from({ length: 64 }, () => ({
@@ -353,7 +412,14 @@ export function MinesweeperGame({ onScore }: InteractiveGameProps) {
   )
   const [initialized, setInitialized] = useState(false)
   const [flagMode, setFlagMode] = useState(false)
+  const [elapsed, setElapsed] = useState(0)
   const [status, setStatus] = useState<"playing" | "won" | "lost">("playing")
+
+  useEffect(() => {
+    if (!initialized || status !== "playing") return
+    const timer = setInterval(() => setElapsed((t) => t + 1), 1000)
+    return () => clearInterval(timer)
+  }, [initialized, status])
 
   const floodReveal = (cells: MineCell[], start: number) => {
     const stack = [start]
@@ -396,14 +462,17 @@ export function MinesweeperGame({ onScore }: InteractiveGameProps) {
       })
       setGrid(next)
       setStatus("lost")
+      playGameSfx("fail")
       return
     }
     floodReveal(next, idx)
     const safeRevealed = next.filter((c) => c.revealed && !c.mine).length
     if (safeRevealed === 54) {
       setStatus("won")
-      onScore?.(540)
+      playGameSfx("win")
+      onScore?.(Math.max(400, 800 - elapsed * 2))
     } else {
+      playGameSfx("click")
       onScore?.(safeRevealed * 10)
     }
     setGrid(next)
@@ -413,6 +482,7 @@ export function MinesweeperGame({ onScore }: InteractiveGameProps) {
     e?.preventDefault()
     if (!initialized || status !== "playing" || grid[idx].revealed) return
     const next = grid.map((c, i) => (i === idx ? { ...c, flagged: !c.flagged } : c))
+    playGameSfx("click")
     setGrid(next)
   }
 
@@ -426,6 +496,7 @@ export function MinesweeperGame({ onScore }: InteractiveGameProps) {
       }))
     )
     setInitialized(false)
+    setElapsed(0)
     setStatus("playing")
   }
 
@@ -435,7 +506,10 @@ export function MinesweeperGame({ onScore }: InteractiveGameProps) {
     <div className="flex flex-col items-center gap-4">
       <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
         <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-          Mines: {Math.max(0, 10 - flaggedCount)}
+          💣 {Math.max(0, 10 - flaggedCount)}
+        </span>
+        <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono">
+          {elapsed}s
         </span>
         <button
           type="button"
@@ -464,11 +538,11 @@ export function MinesweeperGame({ onScore }: InteractiveGameProps) {
             type="button"
             onClick={() => handleCellClick(i)}
             onContextMenu={(e) => toggleFlag(i, e)}
-            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center transition-colors ${
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-xs sm:text-sm font-black flex items-center justify-center transition-colors ${
               cell.revealed
                 ? cell.mine
                   ? "bg-rose-600 text-white"
-                  : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
+                  : `bg-white dark:bg-slate-800 ${MINE_NUMBER_COLORS[cell.adjacent] || ""}`
                 : cell.flagged
                   ? "bg-amber-400 text-slate-900"
                   : "bg-slate-400/70 dark:bg-slate-700 hover:bg-blue-400/70"
@@ -542,11 +616,26 @@ const TILE_COLORS: Record<number, string> = {
   2048: "bg-indigo-600 text-white",
 }
 
+function has2048MovesLeft(board: number[]): boolean {
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const val = board[r * 4 + c]
+      if (val === 0) return true
+      if (c < 3 && board[r * 4 + c + 1] === val) return true
+      if (r < 3 && board[(r + 1) * 4 + c] === val) return true
+    }
+  }
+  return false
+}
+
 export function Puzzle2048Game({ onScore }: InteractiveGameProps) {
   const [board, setBoard] = useState<number[]>(() => [
     2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ])
   const [score, setScore] = useState(0)
+  const [history, setHistory] = useState<{ board: number[]; score: number } | null>(null)
+  const [won2048, setWon2048] = useState(false)
+  const [gameOver, setGameOver] = useState(false)
   const boardRef = useRef<number[]>(board)
   const scoreRef = useRef<number>(0)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
@@ -559,6 +648,7 @@ export function Puzzle2048Game({ onScore }: InteractiveGameProps) {
 
   const move = useCallback(
     (dir: "left" | "right" | "up" | "down") => {
+      if (gameOver) return
       const prev = boardRef.current
       const next = [...prev]
       let gainedTotal = 0
@@ -581,16 +671,32 @@ export function Puzzle2048Game({ onScore }: InteractiveGameProps) {
       }
       const changed = next.some((v, idx) => v !== prev[idx])
       if (!changed) return
+
+      setHistory({ board: [...prev], score: scoreRef.current })
       const spawned = spawnTile(next)
       boardRef.current = spawned
       setBoard(spawned)
+
       if (gainedTotal > 0) {
         scoreRef.current += gainedTotal
         setScore(scoreRef.current)
         onScore?.(scoreRef.current)
+        playGameSfx("score")
+      } else {
+        playGameSfx("click")
+      }
+
+      if (!won2048 && spawned.some((v) => v >= 2048)) {
+        setWon2048(true)
+        playGameSfx("win")
+      }
+
+      if (!has2048MovesLeft(spawned)) {
+        setGameOver(true)
+        playGameSfx("fail")
       }
     },
-    [onScore]
+    [onScore, gameOver, won2048]
   )
 
   useEffect(() => {
@@ -613,20 +719,42 @@ export function Puzzle2048Game({ onScore }: InteractiveGameProps) {
     return () => window.removeEventListener("keydown", onKey)
   }, [move])
 
+  const undo = () => {
+    if (!history) return
+    boardRef.current = history.board
+    scoreRef.current = history.score
+    setBoard(history.board)
+    setScore(history.score)
+    setGameOver(false)
+    setHistory(null)
+    playGameSfx("click")
+  }
+
   const reset = () => {
     const fresh = spawnTile(spawnTile(Array(16).fill(0)))
     boardRef.current = fresh
     scoreRef.current = 0
     setBoard(fresh)
     setScore(0)
+    setHistory(null)
+    setWon2048(false)
+    setGameOver(false)
   }
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-3 text-xs font-bold">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold">
         <span className="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
           Score: {score}
         </span>
+        <button
+          type="button"
+          onClick={undo}
+          disabled={!history}
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 disabled:opacity-40"
+        >
+          <Undo2 size={13} /> Undo
+        </button>
         <button
           type="button"
           onClick={reset}
@@ -636,32 +764,54 @@ export function Puzzle2048Game({ onScore }: InteractiveGameProps) {
         </button>
       </div>
 
-      <div
-        onTouchStart={(e) => {
-          touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
-        }}
-        onTouchEnd={(e) => {
-          if (!touchStart.current) return
-          const dx = e.changedTouches[0].clientX - touchStart.current.x
-          const dy = e.changedTouches[0].clientY - touchStart.current.y
-          touchStart.current = null
-          if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return
-          if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "right" : "left")
-          else move(dy > 0 ? "down" : "up")
-        }}
-        className="grid grid-cols-4 gap-2 p-2.5 rounded-2xl bg-slate-300/80 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 touch-none"
-      >
-        {board.map((val, idx) => (
-          <div
-            key={idx}
-            className={`w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl flex items-center justify-center text-lg sm:text-xl font-black transition-all ${
-              TILE_COLORS[val] || "bg-purple-700 text-white"
-            }`}
-          >
-            {val > 0 ? val : ""}
+      <div className="relative">
+        <div
+          onTouchStart={(e) => {
+            touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          }}
+          onTouchEnd={(e) => {
+            if (!touchStart.current) return
+            const dx = e.changedTouches[0].clientX - touchStart.current.x
+            const dy = e.changedTouches[0].clientY - touchStart.current.y
+            touchStart.current = null
+            if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return
+            if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "right" : "left")
+            else move(dy > 0 ? "down" : "up")
+          }}
+          className="grid grid-cols-4 gap-2 p-2.5 rounded-2xl bg-slate-300/80 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 touch-none"
+        >
+          {board.map((val, idx) => (
+            <div
+              key={idx}
+              className={`w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl flex items-center justify-center text-lg sm:text-xl font-black transition-all ${
+                TILE_COLORS[val] || "bg-purple-700 text-white"
+              }`}
+            >
+              {val > 0 ? val : ""}
+            </div>
+          ))}
+        </div>
+
+        {gameOver && (
+          <div className="absolute inset-0 rounded-2xl bg-slate-950/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center text-white">
+            <p className="text-xl font-black mb-1">No Moves Left!</p>
+            <p className="text-xs text-slate-300 mb-4">Final Score: {score}</p>
+            <button
+              type="button"
+              onClick={reset}
+              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold"
+            >
+              Try Again
+            </button>
           </div>
-        ))}
+        )}
       </div>
+
+      {won2048 && !gameOver && (
+        <div className="px-4 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold">
+          2048 Tile Forged! Keep merging for 4096+
+        </div>
+      )}
 
       <div className="grid grid-cols-3 gap-2 w-40">
         <div />
@@ -725,6 +875,8 @@ export function Sliding15PuzzleGame({ onScore }: InteractiveGameProps) {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 15,
   ])
   const [moves, setMoves] = useState(0)
+  const [elapsed, setElapsed] = useState(0)
+  const [started, setStarted] = useState(false)
 
   useEffect(() => {
     setTiles(createSolvable15())
@@ -732,36 +884,74 @@ export function Sliding15PuzzleGame({ onScore }: InteractiveGameProps) {
 
   const solved = tiles.every((v, idx) => (idx === 15 ? v === 0 : v === idx + 1))
 
-  const clickTile = (idx: number) => {
-    if (solved) return
-    const emptyIdx = tiles.indexOf(0)
-    const r1 = Math.floor(idx / 4)
-    const c1 = idx % 4
-    const r2 = Math.floor(emptyIdx / 4)
-    const c2 = emptyIdx % 4
-    if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return
+  useEffect(() => {
+    if (!started || solved) return
+    const timer = setInterval(() => setElapsed((t) => t + 1), 1000)
+    return () => clearInterval(timer)
+  }, [started, solved])
 
-    const next = [...tiles]
-    ;[next[idx], next[emptyIdx]] = [next[emptyIdx], next[idx]]
-    const nextMoves = moves + 1
-    setTiles(next)
-    setMoves(nextMoves)
-    if (next.every((v, i) => (i === 15 ? v === 0 : v === i + 1))) {
-      onScore?.(Math.max(100, 1500 - nextMoves * 10))
+  const clickTile = useCallback(
+    (idx: number) => {
+      if (solved) return
+      const emptyIdx = tiles.indexOf(0)
+      const r1 = Math.floor(idx / 4)
+      const c1 = idx % 4
+      const r2 = Math.floor(emptyIdx / 4)
+      const c2 = emptyIdx % 4
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return
+
+      if (!started) setStarted(true)
+      const next = [...tiles]
+      ;[next[idx], next[emptyIdx]] = [next[emptyIdx], next[idx]]
+      const nextMoves = moves + 1
+      setTiles(next)
+      setMoves(nextMoves)
+      if (next.every((v, i) => (i === 15 ? v === 0 : v === i + 1))) {
+        playGameSfx("win")
+        onScore?.(Math.max(150, 1600 - nextMoves * 8 - elapsed * 2))
+      } else {
+        playGameSfx("hop")
+      }
+    },
+    [tiles, moves, solved, started, elapsed, onScore]
+  )
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (solved) return
+      const emptyIdx = tiles.indexOf(0)
+      const r = Math.floor(emptyIdx / 4)
+      const c = emptyIdx % 4
+      let target = -1
+      if (e.key === "ArrowUp" && r < 3) target = (r + 1) * 4 + c
+      else if (e.key === "ArrowDown" && r > 0) target = (r - 1) * 4 + c
+      else if (e.key === "ArrowLeft" && c < 3) target = r * 4 + (c + 1)
+      else if (e.key === "ArrowRight" && c > 0) target = r * 4 + (c - 1)
+      if (target !== -1) {
+        e.preventDefault()
+        clickTile(target)
+      }
     }
-  }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [tiles, solved, clickTile])
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-3 text-xs font-bold">
+      <div className="flex items-center gap-2.5 text-xs font-bold">
         <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
           Moves: {moves}
+        </span>
+        <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono">
+          {elapsed}s
         </span>
         <button
           type="button"
           onClick={() => {
             setTiles(createSolvable15())
             setMoves(0)
+            setElapsed(0)
+            setStarted(false)
           }}
           className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white"
         >

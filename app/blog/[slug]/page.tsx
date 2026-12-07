@@ -13,10 +13,12 @@ import {
   Lightbulb,
   ListChecks,
   Tag,
+  Wrench,
 } from "lucide-react"
 import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 import CodeBlock from "@/app/components/CodeBlock"
+import ShareButtons from "@/app/components/ShareButtons"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
@@ -203,6 +205,14 @@ export default async function BlogDetailPage({
               <span>All Articles</span>
             </Link>
           </div>
+
+          <div className="mt-4">
+            <ShareButtons
+              title={post.title}
+              path={`/blog/${post.slug}`}
+              shareText={`Great engineering guide by Praful Gupta: ${post.title}`}
+            />
+          </div>
         </header>
 
         <section className="mb-10 rounded-3xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 p-6 sm:p-7">
@@ -336,6 +346,37 @@ export default async function BlogDetailPage({
             </span>
           ))}
         </div>
+
+        <section className="mt-8 rounded-3xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/20 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              Interactive Next Step
+            </p>
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+              {post.relatedToolLabel
+                ? "Try the matching free browser utility or download starter checklists"
+                : "Download free starter kits, checklists & AI rules"}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 flex-shrink-0">
+            {post.relatedToolHref && (
+              <Link
+                href={post.relatedToolHref}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+              >
+                <Wrench size={13} />
+                <span>{post.relatedToolLabel}</span>
+              </Link>
+            )}
+            <Link
+              href="/resources"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold"
+            >
+              <span>Free Starter Kits</span>
+              <ArrowRight size={12} />
+            </Link>
+          </div>
+        </section>
 
         {post.faqs.length > 0 && (
           <section id="article-faqs" className="mt-12 scroll-mt-24">

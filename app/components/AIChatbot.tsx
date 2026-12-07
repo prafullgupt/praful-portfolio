@@ -151,13 +151,27 @@ export default function AIChatbot(): React.ReactNode {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping, isListening]);
 
-  // Focus input when opened & hide unread badge
+  // Focus input when opened (desktop) & lock body scroll on phone full-screen view
   useEffect(() => {
     if (isOpen) {
       setUnreadPing(false);
       setShowTooltip(false);
-      const timer = setTimeout(() => inputRef.current?.focus(), 350);
-      return () => clearTimeout(timer);
+      const isPhone = typeof window !== "undefined" && window.innerWidth < 768;
+      const prevOverflow = document.body.style.overflow;
+      if (isPhone) {
+        document.body.style.overflow = "hidden";
+      }
+      const timer = setTimeout(() => {
+        if (!isPhone) {
+          inputRef.current?.focus();
+        }
+      }, 350);
+      return () => {
+        clearTimeout(timer);
+        if (isPhone) {
+          document.body.style.overflow = prevOverflow;
+        }
+      };
     } else {
       stopSpeech();
     }
@@ -570,13 +584,19 @@ export default function AIChatbot(): React.ReactNode {
       {/* ====================================================
           FIXED CONTAINER FOR CHATBOT
           ==================================================== */}
-      <div className="fixed bottom-[88px] right-3 sm:right-4 lg:bottom-6 lg:right-6 z-[9990] flex flex-col items-end pointer-events-none select-none font-sans">
+      <div
+        className={`fixed z-[9990] flex flex-col pointer-events-none select-none font-sans ${
+          isOpen
+            ? "inset-0 md:inset-auto md:bottom-[88px] md:right-4 lg:bottom-6 lg:right-6 md:items-end"
+            : "bottom-[88px] right-3 sm:right-4 lg:bottom-6 lg:right-6 items-end"
+        }`}
+      >
         {/* ====================================================
-            1. EXPANDED CHAT PANEL
+            1. EXPANDED CHAT PANEL (Full-screen on phone, floating card on tablet/desktop)
             ==================================================== */}
         {isOpen && (
           <div
-            className="chat-open-anim pointer-events-auto w-[390px] max-w-[calc(100vw-32px)] h-[540px] lg:h-[590px] max-h-[calc(100vh-165px)] lg:max-h-[calc(100vh-90px)] flex flex-col rounded-3xl overflow-hidden backdrop-blur-2xl bg-slate-950/92 dark:bg-slate-950/95 border border-cyan-500/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(56,189,248,0.2)] mb-3 transition-all duration-300"
+            className="chat-open-anim pointer-events-auto w-full h-[100dvh] md:w-[390px] md:max-w-[calc(100vw-32px)] md:h-[540px] lg:h-[590px] md:max-h-[calc(100vh-165px)] lg:max-h-[calc(100vh-90px)] flex flex-col rounded-none md:rounded-3xl overflow-hidden backdrop-blur-2xl bg-slate-950/95 border-0 md:border md:border-cyan-500/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(56,189,248,0.2)] mb-0 md:mb-3 pt-[env(safe-area-inset-top)] md:pt-0 pb-[env(safe-area-inset-bottom)] md:pb-0 transition-all duration-300"
             style={{
               backgroundImage: `
                 radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
@@ -891,7 +911,7 @@ export default function AIChatbot(): React.ReactNode {
                   onKeyDown={handleKeyDown}
                   disabled={isTyping}
                   aria-label="Message Praful AI"
-                  className="flex-1 px-3.5 py-2.5 rounded-full bg-white/5 border border-white/15 focus:border-cyan-400/80 focus:ring-2 focus:ring-cyan-500/20 text-white text-xs placeholder:text-slate-400 outline-none transition-all duration-200"
+                  className="flex-1 px-3.5 py-2.5 rounded-full bg-white/5 border border-white/15 focus:border-cyan-400/80 focus:ring-2 focus:ring-cyan-500/20 text-white text-base md:text-xs placeholder:text-slate-400 outline-none transition-all duration-200"
                 />
 
                 {/* Send Button */}

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, HelpCircle, ShieldCheck } from "lu
 import { DEVELOPER_TOOLS, getToolBySlug } from "@/lib/tools-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
 import ToolWorkspace from "@/app/components/tools/ToolWorkspace"
+import ShareButtons from "@/app/components/ShareButtons"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
@@ -140,9 +141,14 @@ export default async function ToolDetailPage({
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
             {tool.name}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
             {tool.description}
           </p>
+          <ShareButtons
+            title={tool.shortName}
+            path={`/tools/${tool.slug}`}
+            shareText={`Try this free ${tool.shortName} tool (no login, 100% browser-based):`}
+          />
         </header>
 
         <section

@@ -31,5 +31,12 @@
     "eslint": "^8.0.0",
     "eslint-config-next": "^15.0.0",
     "typescript": "^5.6.0"
+  },
+  "allowScripts": {
+    "@firebase/util": false,
+    "protobufjs": false,
+    "fsevents": false,
+    "sharp": false,
+    "unrs-resolver": false
   }
 }

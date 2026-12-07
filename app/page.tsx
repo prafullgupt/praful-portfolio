@@ -8,6 +8,7 @@ import FeaturedArticles from "./sections/FeaturedArticles"
 import FeaturedTools from "./sections/FeaturedTools"
 import Education from "./sections/Education"
 import FeaturedGames from "./sections/FeaturedGames"
+import ServicesPreview from "./sections/ServicesPreview"
 import Contact from "./sections/Contact"
 import SponsoredAdSection from "./components/SponsoredAdSection"
 import TechCursor from "./components/TechCursor"
@@ -25,6 +26,7 @@ export default function Home() {
       <FeaturedTools />
       <Education />
       <FeaturedGames />
+      <ServicesPreview />
       <Contact />
       <SponsoredAdSection />
       <TechCursor />

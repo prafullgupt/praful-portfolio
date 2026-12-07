@@ -143,6 +143,9 @@ export default async function GameDetailPage({
           </p>
         </header>
 
+        {/* Top AdSense Banner Directly Above Game Stage */}
+        <SponsoredAdSection variant="inline" className="mb-6" />
+
         {/* Live Playable Game Stage */}
         <section
           aria-label={game.name}
@@ -150,9 +153,6 @@ export default async function GameDetailPage({
         >
           <GameArena slug={game.slug} />
         </section>
-
-        {/* Inline Google AdSense Ad */}
-        <SponsoredAdSection variant="inline" className="my-10" />
 
         {/* Rules & Tips */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -191,6 +191,9 @@ export default async function GameDetailPage({
             </ul>
           </section>
         </div>
+
+        {/* Inline Google AdSense Ad Below Rules */}
+        <SponsoredAdSection variant="inline" className="my-10" />
 
         {/* FAQs */}
         {game.faqs.length > 0 && (

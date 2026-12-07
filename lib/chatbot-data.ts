@@ -180,13 +180,13 @@ const INTENTS: IntentDefinition[] = [
     hi: `प्रफुल सीनियर इंजीनियरिंग लीडरशिप रोल्स और प्रोजेक्ट्स के लिए उपलब्ध हैं। आप सीधे ${CONTACT_INFO.email} पर संपर्क कर सकते हैं।\n\n[CONTACT_BUTTON]`,
   },
 
-  // 16. Blog & Developer Tools (including React Native & Expo guide)
+  // 16. Blog, Developer Tools, Games & Resources
   {
     patterns: [
-      /\b(blog|article|guide|expo|react native setup|tools|json|jwt|regex|ब्लॉग|गाइड)\b/i,
+      /\b(blog|article|guide|expo|react native setup|tools|json|jwt|regex|salary|tax|sip|gst|qr|games|car|bike|racing|ludo|chess|chase|sudoku|puzzle|resources|templates|services|cost|estimator|ब्लॉग|गाइड|गेम|टूल्स)\b/i,
     ],
-    en: "You can read 9 technical guides—including the React Native & Expo Complete Production Setup & App Flow guide—on [Engineering Blog](/blog) and try 6 browser utilities on [Developer Tools](/tools).",
-    hi: "आप [Engineering Blog](/blog) पर 9 विस्तृत टेक्निकल गाइड्स (React Native और Expo पूरा सेटअप व ऐप फ्लो सहित) पढ़ सकते हैं और [Developer Tools](/tools) पर 6 फ्री टूल्स का उपयोग कर सकते हैं।",
+    en: "Explore 15 engineering & interview guides on [Engineering Blog](/blog), 18 free finance & developer tools on [Tools Hub](/tools), 21 browser games including 3D Car & Bike Racing, Ludo, Chess, Block Puzzle & Sudoku on [Arcade](/games), free starter kits on [Resources](/resources), and our [Project Cost Estimator](/services).",
+    hi: "आप [Engineering Blog](/blog) पर 15 टेक्निकल व इंटरव्यू गाइड्स, [Tools Hub](/tools) पर 18 फ्री फाइनेंस व डेवलपर टूल्स, [Arcade](/games) पर 3D Car & Bike Racing, Ludo, Chess, Block Puzzle और Sudoku समेत 21 गेम्स, [Resources](/resources) पर फ्री स्टार्टर किट्स, और [Services](/services) पर प्रोजेक्ट कॉस्ट एस्टिमेटर का उपयोग कर सकते हैं।",
   },
 ];
 

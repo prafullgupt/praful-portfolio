@@ -15,6 +15,8 @@ import {
 } from "lucide-react"
 import { ALL_PROJECTS } from "@/lib/projects-data"
 import { buildPageMetadata, siteUrl } from "@/lib/MetaInfo"
+import ProjectMockupPreview from "@/app/components/ProjectMockupPreview"
+import ShareButtons from "@/app/components/ShareButtons"
 import SponsoredAdSection from "@/app/components/SponsoredAdSection"
 
 export function generateStaticParams() {
@@ -157,6 +159,16 @@ export default async function ProjectDetailPage({
             )}
           </div>
         </header>
+
+        <ProjectMockupPreview project={project} />
+
+        <div className="mb-8">
+          <ShareButtons
+            title={`${project.name} Case Study`}
+            path={`/projects/${project.id}`}
+            shareText={`Check out ${project.name} engineered by Praful Gupta:`}
+          />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-6">

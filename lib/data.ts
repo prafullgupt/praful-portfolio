@@ -23,9 +23,26 @@ export const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
-  { name: "Blog", href: "/blog" },
   { name: "Tools", href: "/tools" },
+  { name: "Games", href: "/games" },
+  { name: "Blog", href: "/blog" },
+  { name: "Resources", href: "/resources" },
+  { name: "Services", href: "/services" },
   { name: "Contact", href: "/contact" },
+];
+
+export const mobileDockLinks = [
+  { name: "Home", href: "/" },
+  { name: "Projects", href: "/projects" },
+  { name: "Tools", href: "/tools" },
+  { name: "Games", href: "/games" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact", href: "/contact" },
+];
+
+export const mobileTopLinks = [
+  { name: "Resources", href: "/resources" },
+  { name: "Services", href: "/services" },
 ];
 
 export const stats = [

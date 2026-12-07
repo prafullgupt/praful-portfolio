@@ -5,6 +5,7 @@ import { ArrowUp, Github, Linkedin, Mail, MapPin, ShieldCheck } from "lucide-rea
 import { personalInfo } from "@/lib/data"
 import { BLOG_POSTS } from "@/lib/blog-data"
 import { DEVELOPER_TOOLS } from "@/lib/tools-data"
+import { MINI_GAMES } from "@/lib/games-data"
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -112,7 +113,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/games" className="text-slate-400 hover:text-purple-400 transition-colors">
-                  Play 15 Mini-Games
+                  Play {MINI_GAMES.length} Mini-Games
+                </Link>
+              </li>
+              <li>
+                <Link href="/resources" className="text-slate-400 hover:text-emerald-400 transition-colors">
+                  Free Starter Kits
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="text-slate-400 hover:text-blue-400 transition-colors">
+                  Services &amp; Estimator
                 </Link>
               </li>
               <li>

@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Gamepad2, Search, Sparkles, X } from "lucide-react"
+import { ArrowRight, Flame, Gamepad2, Search, Sparkles, Trophy, X } from "lucide-react"
 import type { GameItem } from "@/lib/games-data"
 
 interface GamesListClientProps {
@@ -13,6 +13,28 @@ interface GamesListClientProps {
 export default function GamesListClient({ games, categories }: GamesListClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All")
   const [searchQuery, setSearchQuery] = useState<string>("")
+  const [savedBests, setSavedBests] = useState<Record<string, number>>({})
+  const [totalXp, setTotalXp] = useState<number>(0)
+
+  useEffect(() => {
+    try {
+      const nextBests: Record<string, number> = {}
+      for (const g of games) {
+        const val = Number(localStorage.getItem(`pg_game_best_${g.slug}`) || "0")
+        if (!Number.isNaN(val) && val > 0) nextBests[g.slug] = val
+      }
+      setSavedBests(nextBests)
+      const xp = Number(localStorage.getItem("pg_arcade_total_xp") || "0")
+      if (!Number.isNaN(xp) && xp > 0) setTotalXp(xp)
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [games])
+
+  const dailyChallengeGame = useMemo(() => {
+    const dayIndex = Math.floor(Date.now() / 86400000) % games.length
+    return games[dayIndex] || games[0]
+  }, [games])
 
   const filteredGames = games.filter((game) => {
     const matchesCat = selectedCategory === "All" || game.category === selectedCategory
@@ -27,6 +49,36 @@ export default function GamesListClient({ games, categories }: GamesListClientPr
 
   return (
     <div className="space-y-8">
+      {/* Daily Challenge + Local Arcade Stats Banner */}
+      {dailyChallengeGame && (
+        <div className="rounded-3xl p-5 sm:p-6 bg-slate-900 bg-gradient-to-r from-indigo-950 via-slate-900 to-purple-950 border border-indigo-500/35 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                <Trophy size={12} /> Daily Challenge Pick
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-400/30">
+                <Flame size={12} /> Your Arcade XP: {totalXp}
+              </span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-extrabold text-white">
+              Today&apos;s Spotlight: {dailyChallengeGame.name}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300">
+              {dailyChallengeGame.tagline}
+            </p>
+          </div>
+          <Link
+            href={`/games/${dailyChallengeGame.slug}`}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold flex-shrink-0 w-max"
+          >
+            <Gamepad2 size={15} />
+            <span>Play Daily Pick</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      )}
+
       {/* Category Filters & Search */}
       <div className="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
@@ -55,7 +107,7 @@ export default function GamesListClient({ games, categories }: GamesListClientPr
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search 15 mini-games..."
+            placeholder={`Search ${games.length} mini-games...`}
             aria-label="Search browser games"
             className="w-full pl-9 pr-8 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
           />
@@ -92,54 +144,57 @@ export default function GamesListClient({ games, categories }: GamesListClientPr
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredGames.map((game) => (
-            <article
-              key={game.slug}
-              className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className={`p-5 bg-slate-900 bg-gradient-to-br ${game.accentGradient} text-white`}>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold mb-3">
-                    <span className="px-2.5 py-1 rounded-full bg-black/25 border border-white/20">
-                      {game.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 border border-white/25">
-                      <Sparkles size={11} />
-                      {game.badge}
-                    </span>
+          {filteredGames.map((game) => {
+            const personalBest = savedBests[game.slug] || 0
+            return (
+              <article
+                key={game.slug}
+                className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className={`p-5 bg-slate-900 bg-gradient-to-br ${game.accentGradient} text-white`}>
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold mb-3">
+                      <span className="px-2.5 py-1 rounded-full bg-black/25 border border-white/20">
+                        {game.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 border border-white/25">
+                        <Sparkles size={11} />
+                        {personalBest > 0 ? `Best: ${personalBest}` : game.badge}
+                      </span>
+                    </div>
+                    <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
+                      {game.name}
+                    </h2>
                   </div>
-                  <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
-                    {game.name}
-                  </h2>
+
+                  <div className="p-5 sm:p-6">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                      {game.tagline}
+                    </p>
+                    <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                        Difficulty: {game.difficulty}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                        Controls: {game.controls}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="p-5 sm:p-6">
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                    {game.tagline}
-                  </p>
-                  <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
-                      Difficulty: {game.difficulty}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
-                      Controls: {game.controls}
-                    </span>
-                  </div>
+                <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-slate-100 dark:border-slate-700/60">
+                  <Link
+                    href={`/games/${game.slug}`}
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <Gamepad2 size={15} />
+                    <span>Play {game.shortName}</span>
+                    <ArrowRight size={14} />
+                  </Link>
                 </div>
-              </div>
-
-              <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-slate-100 dark:border-slate-700/60">
-                <Link
-                  href={`/games/${game.slug}`}
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition-colors"
-                >
-                  <Gamepad2 size={15} />
-                  <span>Play {game.shortName}</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       )}
     </div>

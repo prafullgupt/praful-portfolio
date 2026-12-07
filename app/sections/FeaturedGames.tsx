@@ -57,13 +57,13 @@ export default function FeaturedGames() {
                   Browse Full {MINI_GAMES.length}-Game Arcade Collection
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                  Tic-Tac-Toe AI, 2048, Neon Snake, Minesweeper, Whack-a-Bug, Cyber Brick Breaker, Typing WPM + 8 more!
+                  3D Car &amp; Bike Racing, Ludo Arena, Chess AI, Sudoku 9x9, Block Puzzle + 15 more!
                 </p>
               </div>
             </div>
 
             <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 group-hover:bg-blue-600 border border-white/20 text-xs sm:text-sm font-bold text-white transition-colors w-max flex-shrink-0">
-              <span>View 15 Games</span>
+              <span>View {MINI_GAMES.length} Games</span>
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </span>
           </div>

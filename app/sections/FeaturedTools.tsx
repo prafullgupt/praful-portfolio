@@ -3,6 +3,8 @@ import { ArrowRight, ShieldCheck, Wrench } from "lucide-react"
 import { DEVELOPER_TOOLS } from "@/lib/tools-data"
 
 export default function FeaturedTools() {
+  const topTools = DEVELOPER_TOOLS.slice(0, 6)
+
   return (
     <section
       id="tools"
@@ -22,7 +24,7 @@ export default function FeaturedTools() {
               </span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mt-2 leading-relaxed">
-              Practical everyday utilities for mobile &amp; web developers—running 100% locally in your browser with zero server uploads.
+              Practical everyday utilities for Indian finance, salaried tax &amp; SIP planning, mobile apps, and AI workflows—running 100% locally in your browser.
             </p>
           </div>
 
@@ -45,7 +47,7 @@ export default function FeaturedTools() {
         </div>
 
         <div className="flex overflow-x-auto overscroll-x-contain snap-x snap-proximity gap-4 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 scrollbar-none">
-          {DEVELOPER_TOOLS.map((tool) => (
+          {topTools.map((tool) => (
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}

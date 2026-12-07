@@ -26,12 +26,15 @@ export interface BlogPost {
     | "Next.js & Web"
     | "Release & DevOps"
     | "Security & FinTech"
+    | "Interview & Career"
   publishedAt: string
   updatedAt: string
   readingTime: string
   featured?: boolean
   gradient: string
   tags: string[]
+  relatedToolHref?: string
+  relatedToolLabel?: string
   keyTakeaways: string[]
   sections: BlogSection[]
   faqs: { q: string; a: string }[]
@@ -996,6 +999,276 @@ export function verifyGatewaySignature(
       {
         q: "Where do AI coding tools save the most time for mobile & web teams?",
         a: "TypeScript interface scaffolding, unit test edge cases, repetitive form validation, SVG/Tailwind UI variations, and migrating legacy components to modern hooks or App Router patterns.",
+      },
+    ],
+  },
+  {
+    slug: "top-50-react-native-interview-questions-answers-2026",
+    title:
+      "Top React Native Interview Questions & Production Answers (2026 Senior Guide)",
+    excerpt:
+      "Master the most frequently asked React Native senior interview topics: JSI & Fabric New Architecture, FlashList optimization, memory leaks, native bridges, offline sync, and secure token handling.",
+    category: "Interview & Career",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "11 min read",
+    featured: true,
+    gradient: "from-cyan-600 via-blue-600 to-indigo-700",
+    tags: ["React Native Interview", "JSI", "Fabric", "Mobile Engineering", "2026"],
+    relatedToolHref: "/tools/react-native-expo-config-generator",
+    relatedToolLabel: "Try Expo Config Generator",
+    keyTakeaways: [
+      "Explain clearly how JSI replaces asynchronous JSON bridge serialization with synchronous C++ HostObject bindings.",
+      "Demonstrate real FlashList / Reanimated UI-thread optimizations instead of theoretical memorization.",
+      "Show security awareness: Android Keystore / iOS Keychain for tokens, SSL pinning, and ProGuard verification.",
+    ],
+    sections: [
+      {
+        id: "new-architecture-jsi",
+        heading: "1. How Does the React Native New Architecture (JSI, Fabric, TurboModules) Work?",
+        paragraphs: [
+          "Interviewers expect more than buzzwords—they want to hear why the legacy Bridge bottlenecked high-frequency interactions. In the legacy architecture, JavaScript and Native threads communicated by serializing asynchronous JSON batches across a bridge, causing frame drops during rapid scroll events or gesture animations.",
+          "With JSI (JavaScript Interface), JavaScript holds direct C++ references (HostObjects) to native methods, enabling synchronous calls without JSON serialization. TurboModules load native modules lazily at startup (cutting cold-start time), while Fabric renders UI trees synchronously on the native side for smooth gesture coordination.",
+        ],
+      },
+      {
+        id: "performance-and-lists",
+        heading: "2. Optimizing 60fps Feeds, Memory Leaks & Cold Start",
+        paragraphs: [
+          "Expect follow-ups on diagnosing laggy screens. Key production answers include replacing unkeyed ScrollViews with FlashList (recycling cell views and supplying estimatedItemSize), running animations exclusively via Reanimated worklets on the UI thread, cancelling AbortController requests and event subscriptions inside useEffect cleanups, and enabling Hermes bytecode precompilation.",
+        ],
+        bullets: [
+          "Never run setState inside high-frequency onScroll events—use Reanimated useAnimatedScrollHandler instead",
+          "Compress camera photos client-side before upload to prevent OutOfMemory crashes on 3GB–4GB Android devices",
+          "Profile JS thread vs UI thread separately in React Native DevTools before guessing bottlenecks",
+        ],
+      },
+      {
+        id: "security-and-releases",
+        heading: "3. Authentication, Offline Recovery & Store Deployment Questions",
+        paragraphs: [
+          "Senior candidates are routinely asked how they prevent 401 token-refresh storms and store rejection delays. The cleanest solution uses a single-flight refresh promise queue inside an Axios interceptor backed by hardware-encrypted SecureStore, paired with dynamic app.config.ts environment separation for dev, preview APK, and production AAB builds.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Should I learn native Android (Kotlin/Java) or iOS (Swift) for React Native interviews?",
+        a: "Yes. Even on React Native teams, senior engineers are expected to debug Gradle conflicts, write custom TurboModules, inspect AndroidManifest permissions, and resolve Xcode/CocoaPods signing failures.",
+      },
+    ],
+  },
+  {
+    slug: "android-kotlin-mvvm-coroutines-interview-questions",
+    title:
+      "Android Kotlin, MVVM, Jetpack & Coroutines Senior Interview Guide",
+    excerpt:
+      "Scenario-based Android interview preparation covering Coroutines structured concurrency, StateFlow vs SharedFlow, ViewModel lifecycle leaks, Room caching, and Crashlytics debugging.",
+    category: "Interview & Career",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "9 min read",
+    gradient: "from-emerald-600 via-teal-600 to-blue-600",
+    tags: ["Android Interview", "Kotlin", "MVVM", "Coroutines", "StateFlow"],
+    relatedToolHref: "/tools/dp-px-responsive-unit-converter",
+    relatedToolLabel: "Open Android DP/PX Converter",
+    keyTakeaways: [
+      "StateFlow holds the latest state value and conflates duplicates—ideal for UI state; SharedFlow handles one-off events like navigation or snackbars.",
+      "Always rethrow CancellationException in Kotlin coroutine catch blocks so structured cancellation is never broken.",
+      "Use Room as a Single Source of Truth with Repository caching for reliable offline-first Android apps.",
+    ],
+    sections: [
+      {
+        id: "coroutines-concurrency",
+        heading: "1. Coroutines, Dispatchers & Cancellation Traps",
+        paragraphs: [
+          "A classic senior Android question asks what goes wrong when catching `Exception` inside `viewModelScope.launch`. Because `CancellationException` extends `IllegalStateException`, catching generic `Exception` without rethrowing `CancellationException` prevents parent coroutine scopes from cancelling properly when users leave a screen.",
+          "Always switch blocking I/O and JSON parsing to `Dispatchers.IO` or `Dispatchers.Default` so `Dispatchers.Main` stays free for 60fps UI rendering and zero ANR warnings.",
+        ],
+      },
+      {
+        id: "mvvm-stateflow",
+        heading: "2. StateFlow vs LiveData vs SharedFlow in Production",
+        paragraphs: [
+          "StateFlow works seamlessly with Kotlin Coroutines and Jetpack Compose, requires an initial state value, and automatically skips duplicate emissions. Combine it with `repeatOnLifecycle(Lifecycle.State.STARTED)` inside Views or `collectAsStateWithLifecycle()` in Compose so backgrounded UI stops wasting CPU cycles.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How do you prevent ViewModel memory leaks?",
+        a: "Never store references to Activity, Fragment, View, or Activity Context inside a ViewModel. Use Application context only when strictly needed, and launch asynchronous tasks inside viewModelScope.",
+      },
+    ],
+  },
+  {
+    slug: "fintech-loan-app-system-design-architecture-india",
+    title:
+      "System Design for Digital Lending & FinTech Loan Apps (KYC, Bureaus & e-Mandate)",
+    excerpt:
+      "Real-world mobile & backend architecture blueprint for Indian FinTech lending apps—covering paperless e-KYC, credit bureau checks, FOIR underwriting, Key Fact Statements, and repayment ledgers.",
+    category: "Security & FinTech",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "10 min read",
+    gradient: "from-blue-600 via-indigo-600 to-sky-500",
+    tags: ["FinTech System Design", "Digital Lending", "KYC", "CreditMitra", "RBI Guidelines"],
+    relatedToolHref: "/tools/loan-prepayment-foir-calculator",
+    relatedToolLabel: "Try Loan Prepayment & FOIR Calculator",
+    keyTakeaways: [
+      "Model loan onboarding as a resumable server-driven state machine so applicants never lose KYC progress on flaky networks.",
+      "Compute FOIR, APR, and amortization schedules deterministically on the backend using integer paise arithmetic.",
+      "Protect sensitive KYC/bank screens with FLAG_SECURE and hardware-backed token storage.",
+    ],
+    sections: [
+      {
+        id: "resumable-kyc-state-machine",
+        heading: "1. Designing a Resilient Multi-Step Loan Onboarding Flow",
+        paragraphs: [
+          "In digital lending platforms like CreditMitra, applicants move through mobile OTP verification, PAN/Aadhaar e-KYC, income/bank verification, FOIR eligibility scoring, Key Fact Statement (KFS) consent, and e-Mandate registration. Storing progress only in local mobile memory causes massive drop-offs whenever an OS kills the backgrounded app during OTP switching.",
+          "Instead, anchor each applicant session to a server-side state machine (`STEP_KYC_PENDING`, `STEP_ELIGIBLE`, `STEP_MANDATE_SIGNED`, `STEP_DISBURSED`). On app reopen, the client queries `/loan/application/current` and resumes seamlessly on the exact step.",
+        ],
+      },
+      {
+        id: "ledger-and-compliance",
+        heading: "2. Transparent Amortization, FOIR & RBI Digital Lending Hygiene",
+        paragraphs: [
+          "Lending engines evaluate Fixed Obligation to Income Ratio (FOIR)—typically checking total monthly EMIs against net take-home salary—before generating tenure offers. Always present exact monthly EMI, broken-period interest, processing fees, and APR transparently before consent, and reconcile every repayment strictly via verified server webhooks.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Why should monetary calculations never rely solely on mobile floating-point math?",
+        a: "IEEE 754 floating-point rounding discrepancies can cause ₹1 ledger mismatches over multi-year tenures. Always treat backend integer paise/decimal calculations as the authoritative source of truth.",
+      },
+    ],
+  },
+  {
+    slug: "google-play-store-rejection-fixes-data-safety-financial-policy",
+    title:
+      "How to Fix Google Play Store Rejections: Data Safety, Account Deletion & Financial Policy",
+    excerpt:
+      "Practical troubleshooting guide for fixing the top Google Play Console policy rejections—Data Safety mismatches, missing Account Deletion URLs, Sensitive Permissions, and FinTech disclosures.",
+    category: "Release & DevOps",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "8 min read",
+    gradient: "from-amber-500 via-orange-600 to-rose-600",
+    tags: ["Play Store Rejection", "Data Safety", "Account Deletion", "Android Release"],
+    relatedToolHref: "/tools/play-store-privacy-policy-generator",
+    relatedToolLabel: "Generate Play Store Privacy & Deletion Pages",
+    keyTakeaways: [
+      "Every app with user sign-up must expose both an in-app Delete Account flow and a public HTTPS web URL explaining deletion timelines.",
+      "Audit transitive dependencies (ads, analytics, crash SDKs) because Play Console automated scanners inspect compiled DEX code.",
+      "Always upload an updated privacy policy and clear non-expiring demo credentials for reviewers.",
+    ],
+    sections: [
+      {
+        id: "data-safety-and-deletion",
+        heading: "1. Resolving Data Safety & Account Deletion Policy Violations",
+        paragraphs: [
+          "Google Play automated checks routinely reject updates when SDKs embedded in your APK/AAB (such as Firebase Analytics, Crashlytics, or AdMob) collect Device IDs or Crash Logs that were accidentally left undeclared in the Data Safety questionnaire.",
+          "Similarly, if your app allows account creation (even via phone OTP), you must publish a live Account Deletion web page URL in Play Console alongside an accessible in-app deletion path.",
+        ],
+      },
+      {
+        id: "financial-and-permissions",
+        heading: "2. Fixing Financial Features & Restricted Permission Rejections",
+        paragraphs: [
+          "Avoid requesting broad permissions like `READ_SMS`, `QUERY_ALL_PACKAGES`, or `MANAGE_EXTERNAL_STORAGE` unless strictly permitted and documented with a clear in-app disclosure video. For lending or financial apps, ensure your Play Console Financial Features declaration, NBFC partner name, APR range, and minimum/maximum repayment period match your store listing screenshots word for word.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How fast can an appeal or resubmission pass after fixing Data Safety?",
+        a: "Once you sync your Data Safety form, privacy policy URL, and clean AAB bundle, typical Play Console re-reviews complete within 24 to 72 hours.",
+      },
+    ],
+  },
+  {
+    slug: "react-native-new-architecture-vs-flutter-2026",
+    title:
+      "React Native New Architecture vs Flutter in 2026: Honest Production Comparison",
+    excerpt:
+      "An engineering lead's unbiased comparison of React Native (Fabric + JSI + Expo) vs Flutter across hiring, OTA updates, FinTech native SDKs, bundle size, and web code sharing.",
+    category: "React Native",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "8 min read",
+    gradient: "from-purple-600 via-indigo-600 to-blue-600",
+    tags: ["React Native vs Flutter", "Mobile Architecture", "Expo", "Tech Stack"],
+    relatedToolHref: "/tools/react-native-expo-config-generator",
+    relatedToolLabel: "Configure React Native Expo Project",
+    keyTakeaways: [
+      "React Native with Expo + New Architecture leads when sharing TypeScript teams across Next.js web and mobile or shipping OTA JS fixes.",
+      "Flutter shines for custom canvas-heavy brand UIs where identical pixel control across OS versions matters most.",
+      "For Indian FinTech & payment integrations, verify third-party KYC/SDK wrapper maturity before locking either framework.",
+    ],
+    sections: [
+      {
+        id: "ecosystem-and-team-velocity",
+        heading: "1. Team Velocity, Hiring & Web Code Sharing",
+        paragraphs: [
+          "If your organization already builds web platforms in React and Next.js, React Native lets frontend and mobile engineers share TypeScript types, Zod validation schemas, state logic, and mental models seamlessly—dramatically reducing hiring friction.",
+          "Flutter uses Dart and its own Impeller rendering engine, offering crisp custom animations out of the box, though web/mobile logic sharing requires maintaining separate UI ecosystems.",
+        ],
+      },
+      {
+        id: "ota-and-native-sdks",
+        heading: "2. OTA Updates & Native FinTech / Camera SDKs",
+        paragraphs: [
+          "Expo Updates enables fast over-the-air JavaScript bug fixes (without touching native binaries) whenever urgent UI copy or business logic tweaks arise. Meanwhile, both frameworks allow dropping down into native Kotlin/Swift whenever proprietary KYC, biometric, or card-SDKs only ship native Android/iOS libraries.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which framework is faster in 2026?",
+        a: "With React Native's New Architecture (JSI + Fabric) and Flutter's Impeller engine, both deliver 60–120fps production performance when lists and animations are implemented properly.",
+      },
+    ],
+  },
+  {
+    slug: "in-hand-salary-tax-planning-software-engineers-india",
+    title:
+      "Software Engineer Salary Breakdown, Old vs New Tax Regime & SIP Wealth Guide (India)",
+    excerpt:
+      "Understand how CTC turns into monthly in-hand salary in India, when the New Tax Regime (₹12L 87A rebate) beats the Old Regime, and how a 10% Step-Up SIP compounds long-term wealth.",
+    category: "Interview & Career",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingTime: "7 min read",
+    gradient: "from-emerald-500 via-green-600 to-teal-700",
+    tags: ["Salary Breakdown India", "Old vs New Tax Regime", "SIP Wealth", "Career Finance"],
+    relatedToolHref: "/tools/in-hand-salary-tax-calculator-india",
+    relatedToolLabel: "Calculate Your In-Hand Salary & Tax",
+    keyTakeaways: [
+      "Always separate Employer EPF and variable bonuses from fixed Gross Salary when comparing two job offers.",
+      "Under the updated New Tax Regime, ₹75,000 standard deduction plus Section 87A keeps taxable income up to ₹12L effectively tax-free.",
+      "Automating a 10% annual Step-Up SIP after each appraisal accelerates compounding far beyond flat monthly investing.",
+    ],
+    sections: [
+      {
+        id: "ctc-vs-in-hand",
+        heading: "1. Why a Higher CTC Doesn't Always Mean Higher Monthly Cash",
+        paragraphs: [
+          "Many engineering offer letters bundle Employer EPF, retention bonuses, ESOPs, and insurance premiums inside headline CTC. Always ask HR for the fixed monthly gross split so you know your exact take-home pay before switching.",
+        ],
+      },
+      {
+        id: "tax-and-compounding",
+        heading: "2. Choosing Between New vs Old Tax Regime & Investing Appraisals",
+        paragraphs: [
+          "For most software engineers paying standard rent without heavy home-loan interest deductions, the New Tax Regime leaves more monthly cash in hand. Channeling just half of each annual salary hike into a Step-Up SIP builds substantial long-term financial independence.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I compare Old vs New Regime for my exact CTC right now?",
+        a: "Yes—open our free India In-Hand Salary & Tax Calculator or Step-Up SIP Calculator directly inside the Tools hub.",
       },
     ],
   },

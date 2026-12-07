@@ -9,11 +9,19 @@ export interface ToolFaq {
   a: string
 }
 
+export type ToolCategory =
+  | "Finance & India"
+  | "Mobile Engineering"
+  | "AI & Productivity"
+  | "Data & API"
+  | "Web & SEO"
+  | "Design & Accessibility"
+
 export interface DeveloperToolMeta {
   slug: string
   name: string
   shortName: string
-  category: "Data & API" | "Mobile Engineering" | "Web & SEO" | "Design & Accessibility"
+  category: ToolCategory
   badge: string
   tagline: string
   description: string
@@ -25,6 +33,343 @@ export interface DeveloperToolMeta {
 }
 
 export const DEVELOPER_TOOLS: DeveloperToolMeta[] = [
+  {
+    slug: "in-hand-salary-tax-calculator-india",
+    name: "India In-Hand Salary & Old vs New Tax Regime Calculator",
+    shortName: "Salary & Tax India",
+    category: "Finance & India",
+    badge: "FY 2025-26 / 26-27",
+    tagline: "Compare monthly in-hand take-home salary under India's New Tax Regime (₹12L 87A rebate) vs Old Tax Regime.",
+    description:
+      "Calculate exact monthly in-hand salary from your CTC in India. Compare New Tax Regime (₹75,000 standard deduction & Section 87A rebate up to ₹12 Lakh) against Old Tax Regime (80C, 80D, HRA) with EPF and cess breakdown.",
+    keywords: [
+      "in hand salary calculator India",
+      "old vs new tax regime calculator",
+      "CTC to in hand calculator",
+      "12 lakh tax free budget calculator",
+      "income tax calculator India software engineer",
+    ],
+    accentGradient: "from-emerald-600 via-teal-600 to-cyan-600",
+    features: [
+      "Calculates monthly & annual take-home salary from CTC instantly",
+      "Includes New Regime ₹75,000 standard deduction & ₹12L Section 87A rebate + marginal relief",
+      "Compares Old Regime with 80C, 80D, HRA/home-loan exemptions side by side",
+      "Clear recommendation showing exact yearly tax savings",
+    ],
+    guideSections: [
+      {
+        heading: "How CTC Converts to Monthly In-Hand Salary in India",
+        body: [
+          "Cost to Company (CTC) includes employer contributions like Employer EPF and gratuity that do not arrive in your monthly bank credit. Subtracting employer PF yields Gross Salary, from which Employee EPF, Professional Tax, and TDS income tax are deducted.",
+          "Under the updated New Tax Regime, salaried individuals receive a ₹75,000 standard deduction and Section 87A rebate making taxable income up to ₹12,00,000 effectively tax-free (making up to ₹12.75L gross salary zero-tax before PF deductions).",
+        ],
+        bullets: [
+          "Always verify whether Employer PF is included inside your CTC offer letter",
+          "Compare Old vs New Regime only if your combined 80C + 80D + HRA/Home Loan deductions exceed ₹4–5 Lakhs",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which tax regime is better for ₹12L–₹18L CTC?",
+        a: "For most salaried engineers without large home-loan or HRA claims, the New Tax Regime saves significantly more tax due to lower slab rates and the ₹12L Section 87A threshold.",
+      },
+      {
+        q: "Does this calculator store my salary details?",
+        a: "No. Everything runs locally in browser memory with zero backend submission.",
+      },
+    ],
+  },
+  {
+    slug: "sip-mutual-fund-wealth-calculator",
+    name: "SIP, Step-Up SIP & Lumpsum Mutual Fund Wealth Calculator",
+    shortName: "SIP Wealth Calculator",
+    category: "Finance & India",
+    badge: "Step-Up Ready",
+    tagline: "Project mutual fund corpus growth with monthly SIP, annual salary step-up %, initial lumpsum, and year-by-year table.",
+    description:
+      "Calculate long-term compounding wealth from monthly Systematic Investment Plans (SIP), yearly step-up increments, and lumpsum investments with a clear year-by-year growth schedule.",
+    keywords: [
+      "SIP calculator India",
+      "step up SIP calculator",
+      "mutual fund compounding calculator",
+      "wealth projection tool",
+    ],
+    accentGradient: "from-blue-600 via-cyan-600 to-emerald-500",
+    features: [
+      "Supports regular monthly SIP, annual Step-Up %, and initial lumpsum together",
+      "Visual Invested Principal vs Wealth Gained ratio bar",
+      "Complete year-by-year compounding schedule up to 40 years",
+      "Quick Indian SIP presets (₹5K to ₹50K/month)",
+    ],
+    guideSections: [
+      {
+        heading: "Why Adding a 10% Annual Step-Up Multiplies Long-Term Wealth",
+        body: [
+          "Flat SIPs lose purchasing power as income grows. Increasing your SIP by even 10% every year after annual appraisals accelerates compounding dramatically—often nearly doubling the final 15-year corpus compared to a static monthly SIP.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What expected return rate should I test for equity mutual funds?",
+        a: "Conservative long-term planning typically models 10%–12% annualized returns over 10+ year horizons, though real market returns fluctuate.",
+      },
+    ],
+  },
+  {
+    slug: "loan-prepayment-foir-calculator",
+    name: "Loan Prepayment Savings & Personal Loan Eligibility (FOIR) Calculator",
+    shortName: "Prepayment & FOIR",
+    category: "Finance & India",
+    badge: "FinTech Suite",
+    tagline: "See how extra EMI or lump-sum prepayments slash interest, or check maximum loan eligibility using lender FOIR ratios.",
+    description:
+      "Dual-mode FinTech utility: simulate how monthly extra payments or lump-sum prepayments shorten loan tenure, and compute personal loan eligibility based on Fixed Obligation to Income Ratio (FOIR).",
+    keywords: [
+      "loan prepayment calculator",
+      "personal loan eligibility calculator FOIR",
+      "EMI foreclosure savings",
+      "NBFC FOIR formula",
+    ],
+    accentGradient: "from-indigo-600 via-blue-600 to-sky-500",
+    features: [
+      "Simulates both extra monthly EMI top-ups and one-time principal prepayments",
+      "Displays exact months shaved off loan tenure and ₹ interest saved",
+      "Calculates lender FOIR eligibility from net monthly salary and existing EMIs",
+    ],
+    guideSections: [
+      {
+        heading: "How Lenders Use FOIR for Instant Personal Loan Approvals",
+        body: [
+          "Banks and NBFCs evaluate Fixed Obligation to Income Ratio (FOIR)—typically capping total monthly EMIs (existing + new) between 45% and 55% of net take-home salary. Reducing existing credit card EMIs or small loans immediately boosts sanctioned eligibility.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "When does loan prepayment save the most interest?",
+        a: "Making extra principal prepayments during the first third of your loan tenure maximizes savings because outstanding principal—and monthly interest share—is highest early on.",
+      },
+    ],
+  },
+  {
+    slug: "gst-freelance-invoice-generator",
+    name: "Freelancer Rate & GST Tax Invoice Generator (PDF Ready)",
+    shortName: "GST Invoice Maker",
+    category: "Finance & India",
+    badge: "Print / PDF",
+    tagline: "Create clean CGST/SGST or IGST tax invoices in INR or USD with live totals and one-click PDF export.",
+    description:
+      "Interactive invoice builder for Indian freelancers, software consultants, and agencies. Configure GSTIN details, CGST+SGST or IGST rates, multi-line milestones, and print directly to PDF.",
+    keywords: [
+      "GST invoice generator online free",
+      "freelancer invoice maker India",
+      "CGST SGST IGST calculator",
+      "software consultant PDF invoice",
+    ],
+    accentGradient: "from-amber-500 via-orange-600 to-rose-600",
+    features: [
+      "Supports CGST+SGST, IGST, or 0% Export / No-Tax invoices",
+      "Switch cleanly between INR (₹) and USD ($) billing",
+      "Dynamic line-item builder with instant subtotal, tax, and grand total",
+      "One-click Print / Save as PDF clean formatted layout",
+    ],
+    guideSections: [
+      {
+        heading: "CGST+SGST vs IGST for Software & Consulting Invoices",
+        body: [
+          "When billing a client located inside the same Indian state as your GST registration, split GST equally into CGST and SGST (e.g., 9% + 9% = 18%). For inter-state clients, apply IGST (18%). International software/consulting exports under LUT typically qualify as zero-rated.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I save the invoice as a PDF?",
+        a: "Click 'Print / Save as PDF Invoice' and select 'Save as PDF' as the destination printer in Chrome, Safari, or Edge.",
+      },
+    ],
+  },
+  {
+    slug: "play-store-privacy-policy-generator",
+    name: "Google Play Privacy Policy & Account Deletion Page Generator",
+    shortName: "Play Privacy Gen",
+    category: "Mobile Engineering",
+    badge: "Play Console",
+    tagline: "Generate Play Store-compliant Privacy Policy and mandatory Account Deletion HTML/Markdown pages in seconds.",
+    description:
+      "Generate ready-to-host HTML or Markdown Privacy Policy and Account Deletion pages tailored for Google Play Console Data Safety declarations (Firebase Analytics, Crashlytics, AdMob, Camera, Payments).",
+    keywords: [
+      "Google Play privacy policy generator",
+      "Play Store account deletion page HTML",
+      "Android app privacy policy template",
+      "Data Safety form generator",
+    ],
+    accentGradient: "from-indigo-600 via-purple-600 to-pink-600",
+    features: [
+      "Generates both Privacy Policy and mandatory Account Deletion pages",
+      "SDK toggles for Firebase Analytics, Crashlytics, AdMob, Camera, Location & Payments",
+      "Instant Markdown and standalone HTML output with copy & file download",
+    ],
+    guideSections: [
+      {
+        heading: "Why Google Play Requires a Public Account Deletion URL",
+        body: [
+          "Google Play mandates that any app allowing account creation must provide both an in-app deletion path and an external web URL explaining how users can delete their account and what data is deleted or retained.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I host the downloaded HTML directly on Vercel or GitHub Pages?",
+        a: "Yes. Download the .html file and place it in your site's public/ directory so Google Play reviewers can crawl it over HTTPS.",
+      },
+    ],
+  },
+  {
+    slug: "json-to-typescript-kotlin-converter",
+    name: "JSON to TypeScript, Zod Schema & Android Kotlin Data Class Generator",
+    shortName: "JSON → TS / Kotlin",
+    category: "Data & API",
+    badge: "Codegen",
+    tagline: "Paste any REST API JSON response to generate TypeScript interfaces, Zod schemas, or Android Kotlin data classes.",
+    description:
+      "Instant client-side model generator for mobile and full-stack developers. Convert nested JSON payloads into clean TypeScript interfaces, runtime Zod validators, or Gson/Kotlin data classes.",
+    keywords: [
+      "JSON to TypeScript generator",
+      "JSON to Kotlin data class online",
+      "JSON to Zod schema converter",
+      "Android API model generator",
+    ],
+    accentGradient: "from-cyan-500 via-blue-600 to-purple-600",
+    features: [
+      "Recursively extracts nested objects and typed arrays",
+      "Generates TypeScript interfaces, Android Kotlin @SerializedName classes, and Zod schemas",
+      "100% browser-side processing — safe for internal staging API responses",
+    ],
+    guideSections: [
+      {
+        heading: "Eliminating Manual DTO Typing Bugs Across Mobile & Web",
+        body: [
+          "Manually transcribing deeply nested API responses into Kotlin data classes or TypeScript interfaces invites silent typo bugs. Generating models directly from real staging payloads plus pairing them with Zod schemas catches unexpected backend contract drift early.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does it handle nested objects and arrays?",
+        a: "Yes. Nested objects are extracted into named interfaces/data classes and arrays infer their element type automatically.",
+      },
+    ],
+  },
+  {
+    slug: "whatsapp-link-qr-generator",
+    name: "WhatsApp Direct Chat Link & Scannable QR Code Generator",
+    shortName: "WhatsApp Link & QR",
+    category: "AI & Productivity",
+    badge: "SVG QR Export",
+    tagline: "Create wa.me direct chat links with custom welcome messages and download crisp vector QR codes offline.",
+    description:
+      "Generate click-to-chat WhatsApp URLs with pre-filled messages and instant scannable SVG QR codes for business cards, flyers, landing pages, and portfolio CTAs.",
+    keywords: [
+      "WhatsApp link generator",
+      "WhatsApp QR code generator free",
+      "wa.me link maker with message",
+      "click to chat QR code SVG",
+    ],
+    accentGradient: "from-emerald-500 via-green-600 to-teal-600",
+    features: [
+      "Builds clean URL-encoded wa.me links with country code + message",
+      "Pure client-side ISO/IEC 18004 QR code matrix generator with custom color",
+      "One-click vector SVG download & live Test Chat button",
+    ],
+    guideSections: [
+      {
+        heading: "Using Pre-Filled WhatsApp Links to Increase Lead Conversions",
+        body: [
+          "Visitors hesitate when faced with blank chat boxes. Pre-filling context like 'Hi, I saw your portfolio and want to discuss a mobile app' dramatically improves inquiry completion rates across mobile landing pages and print flyers.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do QR codes generated here expire?",
+        a: "Never. The QR encodes your direct wa.me URL directly with zero tracking redirects or expiry limits.",
+      },
+    ],
+  },
+  {
+    slug: "ai-prompt-cursor-rules-builder",
+    name: "AI Engineering Prompt & `.cursorrules` Generator",
+    shortName: "AI Prompt & Rules",
+    category: "AI & Productivity",
+    badge: "Cursor / Claude",
+    tagline: "Craft structured system prompts and `.cursorrules` files for React Native, Next.js 15, Android Kotlin, and FinTech APIs.",
+    description:
+      "Generate production-grade engineering prompts and project `.cursorrules` files tailored to your stack, workflow task, and code quality constraints.",
+    keywords: [
+      "cursorrules generator",
+      "AI coding prompt builder",
+      "Claude Code system prompt React Native",
+      "Next.js cursor rules template",
+    ],
+    accentGradient: "from-purple-600 via-fuchsia-600 to-pink-600",
+    features: [
+      "Stack presets for React Native Expo, Next.js 15, Android Kotlin & FinTech APIs",
+      "Generates ready-to-paste `.cursorrules` or task-specific review prompts",
+      "Toggleable engineering guardrails (strict TypeScript, security, error handling)",
+    ],
+    guideSections: [
+      {
+        heading: "Why `.cursorrules` Prevents AI Code Drift on Real Teams",
+        body: [
+          "AI assistants write much cleaner code when given explicit architectural constraints upfront—such as enforcing early returns, avoiding duplicate helpers, validating env variables, and separating API clients from UI components.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where do I save the generated `.cursorrules` file?",
+        a: "Save it as `.cursorrules` in the root folder of your repository so Cursor reads your architectural conventions automatically.",
+      },
+    ],
+  },
+  {
+    slug: "app-store-release-checklist-tool",
+    name: "Google Play & Apple App Store Release Readiness Auditor",
+    shortName: "Store Release Audit",
+    category: "Mobile Engineering",
+    badge: "QA Checklist",
+    tagline: "Interactive pre-submission release checklist with saved local progress to prevent store rejections.",
+    description:
+      "Audit Target SDK levels, Data Safety disclosures, Account Deletion URLs, R8/ProGuard verification, iOS PrivacyInfo.xcprivacy, and Crashlytics staged rollouts before shipping.",
+    keywords: [
+      "Google Play release checklist",
+      "App Store submission checklist",
+      "prevent Play Store rejection",
+      "PrivacyInfo.xcprivacy checklist",
+    ],
+    accentGradient: "from-blue-600 via-indigo-600 to-purple-600",
+    features: [
+      "Saves your check progress locally in browser storage automatically",
+      "Covers critical Google Play, Apple App Store, and security blockers",
+      "Real-time readiness percentage bar and instant reset",
+    ],
+    guideSections: [
+      {
+        heading: "Stopping Avoidable Store Rejections Before Review",
+        body: [
+          "Most multi-day store review delays stem from missing test credentials, mismatched Data Safety disclosures, missing iOS privacy manifests, or untested ProGuard/R8 release builds.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is my checklist state saved if I refresh the page?",
+        a: "Yes. Checked items persist automatically in your browser's localStorage.",
+      },
+    ],
+  },
   {
     slug: "react-native-expo-config-generator",
     name: "React Native & Expo Config (`app.config.ts` & `eas.json`) Generator",
@@ -481,4 +826,15 @@ export const DEVELOPER_TOOLS: DeveloperToolMeta[] = [
 
 export function getToolBySlug(slug: string): DeveloperToolMeta | undefined {
   return DEVELOPER_TOOLS.find((tool) => tool.slug === slug)
+}
+
+export function getToolCategories(): ToolCategory[] {
+  return [
+    "Finance & India",
+    "Mobile Engineering",
+    "AI & Productivity",
+    "Data & API",
+    "Web & SEO",
+    "Design & Accessibility",
+  ]
 }
